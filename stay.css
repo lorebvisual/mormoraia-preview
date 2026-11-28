@@ -155,21 +155,26 @@
   background:#43505b;color:white;display:grid;place-items:center;padding:80px 32px;
 }
 .stay-facilities-image {position:absolute;inset:0;z-index:-1;overflow:hidden}
-.stay-facilities-image img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stay-facilities-image img {
+  position:absolute;top:-17.44%;left:50%;translate:-52.55% 0;
+  width:auto;min-width:105.38%;max-width:none;height:134.89%;object-fit:cover;
+}
 .stay-facilities-image::before,.stay-facilities-image::after {content:"";position:absolute;inset:0;background:#43505b;z-index:1}
 .stay-facilities-image::before {mix-blend-mode:screen}
 .stay-facilities-image::after {mix-blend-mode:multiply}
-.stay-facilities-content {display:grid;justify-items:center;gap:clamp(24px,2.78vw,48px)}
+.stay-facilities-content {display:grid;justify-items:center;gap:48px;width:100%}
 .stay-facilities h2 {
   margin:0;text-transform:uppercase;text-align:center;
   font:400 clamp(44px,5.56vw,96px)/1.4 Boska,serif;letter-spacing:.08em;
 }
 .stay-facilities ul {
-  display:grid;grid-auto-flow:column;grid-template:repeat(4,auto)/repeat(2,minmax(0,1fr));
-  column-gap:clamp(24px,3.7vw,64px);row-gap:clamp(24px,3.82vw,66px);
-  width:min(998px,100%);margin:0;padding:0;list-style:none;text-align:center;
-  font:400 clamp(16px,1.16vw,20px)/1.4 "Satoshi UI",sans-serif;letter-spacing:.04em;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;row-gap:32px;
+  width:min(716px,100%);margin:0;padding:0 8px;list-style:none;text-align:center;
+  font:400 14px/1.4 "Satoshi UI",sans-serif;letter-spacing:.04em;
 }
+.stay-facilities li {display:grid;justify-items:center;gap:10px}
+.stay-facilities li img {display:block}
+.stay-facilities-break {display:none}
 
 @media (max-width:1024px) {
   .stay-page .hero-runway {height:100svh}
@@ -186,7 +191,11 @@
   .room-panel {padding:32px 24px 32px 36px}
   .room-scene-right .room-panel {padding-inline:24px 36px}
   .room-panel h2 {font-size:clamp(36px,6vw,64px)}
-  .stay-facilities {min-height:680px}
+  .stay-facilities {min-height:575px;align-items:start;padding:64px 24px}
+  .stay-facilities-content {gap:24px}
+  .stay-facilities h2 {font-size:min(48px,12.8vw)}
+  .stay-facilities ul {width:min(327px,100%);column-gap:11px}
+  .stay-facilities-break {display:inline}
 }
 @media (720px < width <= 1024px) and (prefers-reduced-motion:no-preference) {
   .room-scene::before {
@@ -248,9 +257,6 @@
   .room-details {gap:16px 32px}
   .room-details span {gap:12px}
   .room-panel .ds-button {width:100%}
-  .stay-facilities {min-height:643px;padding:64px 24px}
-  .stay-facilities-content {gap:24px}
-  .stay-facilities ul {grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row;gap:32px}
 }
 @media (max-width:720px) and (prefers-reduced-motion:no-preference) {
   .room-info-entrance {opacity:0}
