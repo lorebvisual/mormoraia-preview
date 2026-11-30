@@ -30,16 +30,6 @@
   --experience-unit:min(100vw / 1728,1px);
   position:relative;
   z-index:1;
-  background:white;
-}
-
-.experience-landscape {
-  position:absolute;
-  top:calc(3219 * var(--experience-unit));
-  right:0;
-  width:calc(1028 * var(--experience-unit));
-  height:auto;
-  pointer-events:none;
 }
 
 .experience-scene {
@@ -134,19 +124,11 @@
   .experience-scroll .experience-intro > * {
     filter:blur(calc(22px * var(--experience-overlap,0)));
   }
-
-  .experience-scroll .experience-list {
-    background:rgb(255 255 255 / var(--experience-overlap,0));
-  }
 }
 
 @media (max-width:1024px) {
   .experiences-page .hero-runway {
     height:calc(200svh + min(185px,24svh));
-  }
-
-  .experience-landscape {
-    display:none;
   }
 
   .experience-scene, .experience-scene:nth-of-type(even) {

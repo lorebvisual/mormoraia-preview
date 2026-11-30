@@ -14,14 +14,17 @@
   const menuLayout = menuContent.querySelector('.menu-layout');
   const menuItems = menu.querySelector('.menu-items');
   const menuGroups = new Map([...menu.querySelectorAll('[data-menu-group]')].map(group => [
-    group.dataset.menuGroup, {button:group.querySelector('button'), panel:group.querySelector('.menu-panel')}
+    group.dataset.menuGroup, {
+      row:group, title:group.querySelector('.menu-title'),
+      toggle:group.querySelector('.menu-expand'), panel:group.querySelector('.menu-panel')
+    }
   ]));
   const sections = new Map();
   let currentGroup = null;
   let currentSection = null;
 
-  function setExpanded(button, panel, expanded) {
-    button.setAttribute('aria-expanded', String(expanded));
+  function setExpanded(control, panel, expanded) {
+    control.setAttribute('aria-expanded', String(expanded));
     panel.inert = !expanded;
     panel.setAttribute('aria-hidden', String(!expanded));
   }
@@ -29,20 +32,21 @@
   function positionMenuIndicator() {
     if (!currentGroup) return;
     const gap = parseFloat(getComputedStyle(menuItems).rowGap);
-    let center = currentGroup.button.getBoundingClientRect().height / 2;
+    let center = currentGroup.title.getBoundingClientRect().height / 2;
     // The destination is the title's position after the other rows collapse.
-    for (const group of menuGroups.values()) {
-      if (group === currentGroup) break;
-      center += group.button.getBoundingClientRect().height + gap;
+    for (const row of menuItems.children) {
+      if (row === currentGroup.row) break;
+      const heading = row.querySelector('.menu-heading') || row;
+      center += heading.getBoundingClientRect().height + gap;
     }
     menuItems.style.setProperty('--menu-indicator-y', center + 'px');
   }
 
   function showGroup(group) {
     const previous = currentGroup;
-    if (previous) setExpanded(previous.button, previous.panel, false);
+    if (previous) setExpanded(previous.toggle, previous.panel, false);
     currentGroup = group;
-    if (group) setExpanded(group.button, group.panel, true);
+    if (group) setExpanded(group.toggle, group.panel, true);
     menuLayout.toggleAttribute('data-menu-active', Boolean(group));
     menuItems.dataset.indicator = group ? (previous ? 'move' : 'show') : 'hide';
     positionMenuIndicator();
@@ -52,48 +56,43 @@
   for (const group of menuGroups.values()) {
     const choices = group.panel.querySelector('.menu-choices');
     group.panel.style.setProperty('--menu-choice-count', choices.childElementCount);
-    group.button.addEventListener('click', () => showGroup(currentGroup === group ? null : group));
+    group.toggle.addEventListener('click', () => showGroup(currentGroup === group ? null : group));
+    group.title.addEventListener('pointerenter', event => {
+      if (open && desktop.matches && event.pointerType === 'mouse' && currentGroup !== group) showGroup(group);
+    });
   }
 
   function showDropdown(section) {
     if (section === currentSection || (section && (open || !desktop.matches || mast.inert))) return;
-    if (currentSection) setExpanded(currentSection.button, currentSection.panel, false);
+    if (currentSection) setExpanded(currentSection.link, currentSection.panel, false);
     currentSection = section;
-    if (section) setExpanded(section.button, section.panel, true);
+    if (section) setExpanded(section.link, section.panel, true);
     mast.classList.toggle('dropdown-open', Boolean(section));
   }
-  for (const button of quick.querySelectorAll('[data-nav-section]')) {
-    const key = button.dataset.navSection;
-    const title = document.createElement('p');
+  for (const link of quick.querySelectorAll('[data-nav-section]')) {
+    const key = link.dataset.navSection;
+    const title = document.createElement('a');
     title.className = 'mast-dropdown-title';
-    title.textContent = button.textContent;
-    title.setAttribute('aria-hidden', 'true');
+    title.href = link.href;
+    title.textContent = link.textContent;
     const list = menuGroups.get(key).panel.querySelector('.menu-choices').cloneNode(true);
     list.className = 'mast-dropdown-links';
-    if (key === 'restaurant') {
-      const reservation = list.querySelector('a');
-      reservation.textContent = 'Book';
-      reservation.href = 'mailto:info@mormoraia.it?subject=Restaurant%20reservation';
-    }
     const panel = document.createElement('div');
     panel.className = 'mast-dropdown-panel';
-    panel.id = button.getAttribute('aria-controls');
+    panel.id = link.getAttribute('aria-controls');
     panel.append(title, list);
     dropdownClip.append(panel);
-    setExpanded(button, panel, false);
-    const section = {button,panel};
-    sections.set(button, section);
-    button.addEventListener('pointerenter', event => {
+    setExpanded(link, panel, false);
+    const section = {link,panel};
+    sections.set(link, section);
+    link.addEventListener('pointerenter', event => {
       if (event.pointerType === 'mouse') showDropdown(section);
     });
-    button.addEventListener('click', event => {
-      showDropdown(currentSection === section && event.detail === 0 ? null : section);
-    });
-    button.addEventListener('keydown', event => {
+    link.addEventListener('keydown', event => {
       if (event.key !== 'ArrowDown') return;
       event.preventDefault();
       showDropdown(section);
-      if (currentSection === section) panel.querySelector('a').focus();
+      if (currentSection === section) list.querySelector('a').focus();
     });
   }
   // The backdrop follows the revealed height, including when a list wraps.
@@ -137,9 +136,8 @@
     const away = isDesktop ? pastHeader && (moved ? delta > 0 : wasAway)
       : y >= 6 && delta > 0 && (pastHeader || wasAway);
     const wasSticky = mast.classList.contains('scrolled');
-    // Desktop stays white until the top. On touch layouts, the hero header
-    // keeps its current styling as it retracts and switches on the return.
-    const sticky = isDesktop ? y > 0 && (wasSticky || pastHeader || delta < 0)
+    // Keep the hero styling on the first downward exit. Use the white header on return.
+    const sticky = isDesktop ? y > 0 && (wasSticky || (!away && delta < -6))
       : y >= 6 && (wasSticky || (!away && (pastHeader || wasAway)));
     const animate = gentleHeader.matches && wasAway !== away;
     let from;
@@ -161,7 +159,7 @@
         easing:away?'ease-in-out':'cubic-bezier(.42,.02,.32,1)'
       });
     }
-    if (!isDesktop || !pastHeader || moved) lastScroll = y;
+    if (!isDesktop || moved || y === 0) lastScroll = y;
   }
   function scheduleHeader() {
     if (!frame) frame = requestAnimationFrame(syncHeader);
@@ -195,7 +193,7 @@
     if (!anchor || (!open && !dropdown.contains(anchor))) return;
     if (open) showMenu(false);
     else {
-      currentSection?.button.focus({preventScroll:true});
+      currentSection?.link.focus({preventScroll:true});
       showDropdown(null);
     }
     if (anchor.hash && anchor.origin === location.origin && anchor.pathname === location.pathname) {
@@ -211,10 +209,10 @@
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
       if (currentSection) {
-        currentSection.button.focus({preventScroll:true});
+        currentSection.link.focus({preventScroll:true});
         showDropdown(null);
       } else if (currentGroup) {
-        currentGroup.button.focus({preventScroll:true});
+        currentGroup.toggle.focus({preventScroll:true});
         showGroup(null);
       } else if (open) showMenu(false);
       return;
@@ -222,18 +220,18 @@
     if (event.key !== 'Tab') return;
     // The dropdown is laid out beside the mast row but follows its trigger by keyboard.
     if (currentSection) {
-      const {button, panel} = currentSection;
+      const {link, panel} = currentSection;
       const links = panel.querySelectorAll('a');
       const focused = document.activeElement;
-      if (!event.shiftKey && focused === button) {
+      if (!event.shiftKey && focused === link) {
         event.preventDefault();
         links[0].focus();
       } else if (event.shiftKey && focused === links[0]) {
         event.preventDefault();
-        button.focus();
+        link.focus();
       } else if (!event.shiftKey && focused === links[links.length - 1]) {
         event.preventDefault();
-        (button.nextElementSibling || shell.querySelector('.mast-logo')).focus();
+        (link.nextElementSibling || shell.querySelector('.mast-logo')).focus();
         showDropdown(null);
       }
       return;

@@ -64,6 +64,11 @@
   gap: var(--menu-gap);
   color: var(--menu-label);
 }
+.menu-heading {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
 .menu-title {
   display: block;
   padding: 0;
@@ -75,10 +80,37 @@
   text-align: left;
   transition: color .45s var(--silk);
 }
-button.menu-title {cursor: pointer; appearance: none}
-.menu-title:is(:focus-visible, [aria-expanded="true"]) {color: var(--menu-selected)}
+.menu-title:focus-visible,
+.menu-heading:has(.menu-expand[aria-expanded="true"]) .menu-title {color: var(--menu-selected)}
+.menu-expand {
+  position: relative;
+  flex: 0 0 36px;
+  align-self: stretch;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  opacity: .65;
+  transition: opacity .3s var(--silk), color .3s var(--silk);
+}
+.menu-expand::before, .menu-expand::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 12px;
+  height: 1px;
+  translate: -50% -50%;
+  background: currentColor;
+}
+.menu-expand::after {rotate: 90deg}
+.menu-expand[aria-expanded="true"]::after {opacity: 0}
+.menu-expand:is(:hover, :focus-visible, [aria-expanded="true"]) {opacity: 1; color: var(--menu-selected)}
 @media (hover: hover) {
   .menu-title:hover {color: var(--menu-selected)}
+}
+@media (width > 1024px) and (hover: hover) {
+  .menu-heading:not(:hover) .menu-expand:not(:focus-visible) {opacity: 0}
 }
 .menu-items::before {
   content: "";
@@ -260,7 +292,7 @@ button.menu-title {cursor: pointer; appearance: none}
     transition: opacity .48s var(--silk), left .55s var(--silk), translate .65s var(--silk);
   }
   .menu-footer {flex-direction: column}
-  .menu-bottom {order: -1; flex-direction: column}
+  .menu-bottom {flex-direction: column}
   .menu-layout:not([data-menu-active]) .menu-socials {display: none}
 }
 @keyframes menu-divider-in {
@@ -316,7 +348,7 @@ button.menu-title {cursor: pointer; appearance: none}
 .mast-dropdown {display:none}
 @media (width > 1024px) {
   .masthead {isolation:isolate}
-  .quick-links button {font:inherit;letter-spacing:inherit;white-space:nowrap}
+  .quick-links a {font:inherit;letter-spacing:inherit;white-space:nowrap}
   .mast-dropdown {
     position:absolute;
     inset:100% 0 auto;
@@ -357,6 +389,7 @@ button.menu-title {cursor: pointer; appearance: none}
     letter-spacing:.08em;
     text-transform:uppercase;
   }
+  .mast-dropdown-title:hover {color:var(--menu-selected)}
   .mast-dropdown-links {
     display:flex;
     flex-wrap:wrap;
@@ -397,7 +430,7 @@ button.menu-title {cursor: pointer; appearance: none}
   .is-open .masthead:not(.scrolled,.masthead-light)::before {visibility:hidden}
 }
 @media (prefers-reduced-motion:reduce) {
-  :is(.estate-menu,.menu-title,.menu-panel,.menu-choices li,.menu-choices a,.mast-dropdown,.mast-dropdown-panel,.mast-dropdown-links li),
+  :is(.estate-menu,.menu-title,.menu-expand,.menu-panel,.menu-choices li,.menu-choices a,.mast-dropdown,.mast-dropdown-panel,.mast-dropdown-links li),
   :is(.menu-title,.menu-items,.masthead:not(.scrolled))::before,
   .menu-layout::after,.menu-panel-clip::after,
   .mast-dropdown-links a::after {transition:none!important}
