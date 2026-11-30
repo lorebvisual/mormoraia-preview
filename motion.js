@@ -10,7 +10,6 @@ function selectHeroPoster(){
 selectHeroPoster();
 compact.addEventListener('change',()=>{selectHeroPoster();film.load()});
 playWhenVisible(film);
-document.querySelectorAll('.stay-media video').forEach(playWhenVisible);
 presentHero(hero, film.poster);
 
 const photo=node(1336);
@@ -32,70 +31,7 @@ photo.addEventListener('transitionend', event => {
 });
 reveal(photo, 0, 'mask-right', photoSlot);
 sequence([1102,1103], .24, node(1100));
-const stayHeading = node(1135);
-const stayIntroTrigger = document.querySelector('.stay-intro-trigger');
-const stayIntroCopy = node(1138);
-[...stayHeading.querySelectorAll('p')].forEach((line, index) =>
-  reveal(line, index * .12, 'stay-heading-reveal', stayIntroTrigger));
-reveal(node(1137), 1.02, 'stay-intro-fade', stayIntroTrigger);
-reveal(stayIntroCopy, 1.18, 'stay-intro-fade', stayIntroTrigger);
-
-// Observe the title itself, including when scroll restoration brings it into view.
-const stayHeadingObserver = new IntersectionObserver(entries => {
-  const entry = entries.at(-1);
-  if (!entry.isIntersecting) {
-    stayHeading.classList.remove('stay-heading-in-view');
-  } else if (entry.intersectionRatio >= .8 || entry.boundingClientRect.top < (entry.rootBounds?.top ?? 0)) {
-    stayHeading.classList.add('stay-heading-in-view');
-  }
-}, {rootMargin: '0px 0px -5% 0px', threshold: [0, .8]});
-stayHeadingObserver.observe(stayHeading);
-
-const stayFrames = [node(1141), node(1159)];
-let residenceWaiting = false;
-function openStayCurtain(frame) {
-  frame.classList.add('curtain-open');
-  curtainObserver.unobserve(frame);
-}
-const curtainObserver = new IntersectionObserver(entries => {
-  if (!compact.matches || reduce.matches) return;
-  for (const {target, isIntersecting} of entries) {
-    if (target === stayFrames[0]) {
-      residenceWaiting = isIntersecting && stayIntroCopy.classList.contains('seen') &&
-        stayIntroCopy.getBoundingClientRect().bottom > 0 && Number(getComputedStyle(stayIntroCopy).opacity) < 1;
-      if (residenceWaiting) continue;
-    }
-    if (isIntersecting) openStayCurtain(target);
-  }
-}, {rootMargin: '0px 0px -14% 0px'});
-stayIntroCopy.addEventListener('transitionend', event => {
-  if (!residenceWaiting || event.propertyName !== 'opacity') return;
-  residenceWaiting = false;
-  openStayCurtain(stayFrames[0]);
-});
-function syncStayCurtains() {
-  const enabled = compact.matches && !reduce.matches;
-  node(1139).classList.toggle('stay-mobile-curtains', enabled);
-  curtainObserver.disconnect();
-  residenceWaiting = false;
-  if (enabled) {
-    for (const frame of stayFrames) {
-      if (!frame.classList.contains('curtain-open')) curtainObserver.observe(frame);
-    }
-  }
-}
-compact.addEventListener('change', syncStayCurtains);
-reduce.addEventListener('change', syncStayCurtains);
-syncStayCurtains();
-for (const details of [node(1148), document.getElementById('ds11-3180')]) {
-  [...details.children].forEach((item, index) =>
-    reveal(item, .12 + index * .18, 'stay-detail-fade', details));
-}
-sequence([1140,1158], .24);
-for (const id of [1143,1161]) {
-  const caption=node(id);
-  [...caption.children].forEach((el,i)=>reveal(el,i*.2,i===1?'line':'reveal',caption));
-}
+setupAccommodations();
 reveal(node(1689));
 [...node(1725).children].forEach((el,i)=>reveal(el,.15+i*.1,'reveal',node(1688)));
 reveal(node(1745));
@@ -656,11 +592,7 @@ function update(){
  const reduced=reduce.matches;
  updateHeroBooking(y,h);
  const pinned=(el,stage)=>clamp((parseFloat(getComputedStyle(stage).top)-el.getBoundingClientRect().top)/Math.max(1,el.offsetHeight-stage.offsetHeight));
- const staysBox=node(1139).getBoundingClientRect();
- const stagger=reduced||tabletLayout.matches?0:smooth(clamp((h*.72-staysBox.top)/(h*.55+staysBox.height*.45)));
- const distance=Math.min(90,innerWidth*.052);
- node(1140).style.transform='translate3d(0,'+(-distance*stagger)+'px,0)';
- node(1158).style.transform='translate3d(0,'+(distance*stagger)+'px,0)';
+ paintAccommodationOffset(h, h * .72);
 
  for(const [id,selector,range] of [[1761,'#ds11-3672',.33],[1762,'.story-mark',.42]]){
    const section=node(id),bounds=section.getBoundingClientRect();

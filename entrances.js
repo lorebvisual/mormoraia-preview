@@ -87,10 +87,14 @@ function paintCardEntrances(pending, height) {
 
 // Start the shared hero entrance after the first image and fonts settle.
 function presentHero(hero, source) {
-  const poster = new Image();
-  poster.src = source;
+  const ready = [document.fonts.load('400 96px Boska'), document.fonts.load('400 24px "Satoshi UI"')];
+  if (source) {
+    const poster = new Image();
+    poster.src = source;
+    ready.push(poster.decode());
+  }
   const firstPaint = Promise.race([
-    Promise.allSettled([poster.decode(), document.fonts.load('400 96px Boska'), document.fonts.load('400 24px "Satoshi UI"')]),
+    Promise.allSettled(ready),
     new Promise(resolve => setTimeout(resolve, 1000))
   ]);
   function startHero() {
@@ -110,4 +114,81 @@ function updateHeroBooking(distance, viewportHeight) {
   booking.style.setProperty('--booking-visibility', 1 - fade);
   booking.style.filter = !desktopBooking.matches && fade > 0 && fade < 1 && !reduce.matches ? 'blur(' + fade * 9 + 'px)' : 'none';
   node(1050).inert = fade >= .995;
+}
+
+function setupAccommodations() {
+  document.querySelectorAll('.stay-media video').forEach(playWhenVisible);
+  const stayHeading = node(1135);
+  const stayIntroTrigger = document.querySelector('.stay-intro-trigger');
+  const stayIntroCopy = node(1138);
+  [...stayHeading.querySelectorAll('p')].forEach((line, index) =>
+    reveal(line, index * .12, 'stay-heading-reveal', stayIntroTrigger));
+  reveal(node(1137), 1.02, 'stay-intro-fade', stayIntroTrigger);
+  reveal(stayIntroCopy, 1.18, 'stay-intro-fade', stayIntroTrigger);
+
+  // Observe the title itself, including when scroll restoration brings it into view.
+  const stayHeadingObserver = new IntersectionObserver(entries => {
+    const entry = entries.at(-1);
+    if (!entry.isIntersecting) {
+      stayHeading.classList.remove('stay-heading-in-view');
+    } else if (entry.intersectionRatio >= .8 || entry.boundingClientRect.top < (entry.rootBounds?.top ?? 0)) {
+      stayHeading.classList.add('stay-heading-in-view');
+    }
+  }, {rootMargin: '0px 0px -5% 0px', threshold: [0, .8]});
+  stayHeadingObserver.observe(stayHeading);
+
+  const stayFrames = [node(1141), node(1159)];
+  let residenceWaiting = false;
+  function openStayCurtain(frame) {
+    frame.classList.add('curtain-open');
+    curtainObserver.unobserve(frame);
+  }
+  const curtainObserver = new IntersectionObserver(entries => {
+    if (!compact.matches || reduce.matches) return;
+    for (const {target, isIntersecting} of entries) {
+      if (target === stayFrames[0]) {
+        residenceWaiting = isIntersecting && stayIntroCopy.classList.contains('seen') &&
+          stayIntroCopy.getBoundingClientRect().bottom > 0 && Number(getComputedStyle(stayIntroCopy).opacity) < 1;
+        if (residenceWaiting) continue;
+      }
+      if (isIntersecting) openStayCurtain(target);
+    }
+  }, {rootMargin: '0px 0px -14% 0px'});
+  stayIntroCopy.addEventListener('transitionend', event => {
+    if (!residenceWaiting || event.propertyName !== 'opacity') return;
+    residenceWaiting = false;
+    openStayCurtain(stayFrames[0]);
+  });
+  function syncStayCurtains() {
+    const enabled = compact.matches && !reduce.matches;
+    node(1139).classList.toggle('stay-mobile-curtains', enabled);
+    curtainObserver.disconnect();
+    residenceWaiting = false;
+    if (enabled) {
+      for (const frame of stayFrames) {
+        if (!frame.classList.contains('curtain-open')) curtainObserver.observe(frame);
+      }
+    }
+  }
+  compact.addEventListener('change', syncStayCurtains);
+  reduce.addEventListener('change', syncStayCurtains);
+  syncStayCurtains();
+  for (const details of [node(1148), document.getElementById('ds11-3180')]) {
+    [...details.children].forEach((item, index) =>
+      reveal(item, .12 + index * .18, 'stay-detail-fade', details));
+  }
+  sequence([1140,1158], .24);
+  for (const id of [1143,1161]) {
+    const caption=node(id);
+    [...caption.children].forEach((el,i)=>reveal(el,i*.2,i===1?'line':'reveal',caption));
+  }
+}
+
+function paintAccommodationOffset(height, entersAt) {
+  const bounds = node(1139).getBoundingClientRect();
+  const stagger = reduce.matches || !desktopBooking.matches ? 0
+    : smooth(clamp((entersAt - bounds.top) / (height * .55 + bounds.height * .45)));
+  const distance = Math.min(90, innerWidth * .052);
+  node(1140).style.transform = 'translate3d(0,' + (-distance * stagger) + 'px,0)';
+  node(1158).style.transform = 'translate3d(0,' + (distance * stagger) + 'px,0)';
 }

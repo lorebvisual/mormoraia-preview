@@ -1,0 +1,213 @@
+.hub-page {
+  --hub-navigation-height:94px;
+  background:#fff;
+  color:#000;
+}
+
+.hub-page #n1780 {overflow:visible}
+
+.hub-sr-only {
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+}
+
+.hub-light-page main {padding-top:var(--hub-navigation-height)}
+
+.hub-title {
+  margin:0;
+  color:#000;
+  font:700 clamp(40px,3.473vw,60px)/1.4 Boska,serif;
+  text-align:center;
+  text-transform:uppercase;
+}
+
+.hub-title > span, .hub-title > em {display:block}
+.hub-title em {font-weight:300}
+
+.offer-intro {
+  display:grid;
+  justify-items:center;
+  align-content:center;
+  min-height:max(810px,calc(100svh - var(--hub-navigation-height)));
+  gap:64px;
+  padding:120px 32px;
+  text-align:center;
+}
+
+.offer-intro-mark img {display:block}
+
+.offer-intro p, .offer-detail-copy {
+  font:400 16px/1.4 "Satoshi UI",sans-serif;
+  letter-spacing:.04em;
+}
+
+.offer-intro p {width:min(100%,500px)}
+
+.offer-card {
+  position:relative;
+  display:grid;
+  isolation:isolate;
+  overflow:clip;
+  place-items:center;
+  min-height:100svh;
+  padding:32px;
+  background:#43505b;
+  color:#fff;
+  text-align:center;
+}
+
+.offer-card:focus-visible {outline:2px solid #fff;outline-offset:-8px}
+.offer-card:focus-visible .reveal {opacity:1;translate:none}
+.offer-card:focus-visible .line {scale:none}
+.offer-card-photo {position:absolute;inset:0;z-index:-1}
+
+.offer-card-photo img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.offer-card-copy {
+  display:grid;
+  justify-items:center;
+  gap:clamp(24px,2.78vw,48px);
+}
+
+.offer-card-copy .hub-title {font-size:clamp(48px,5.556vw,96px);color:inherit}
+.offer-card-copy .hub-title > * {display:inline}
+.offer-card-copy p {font:400 20px/1.4 "Satoshi UI",sans-serif;letter-spacing:.04em}
+
+.offer-detail-content {
+  display:grid;
+  justify-items:center;
+  gap:64px;
+  padding:160px 32px;
+}
+
+.offer-breadcrumb {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:#798691;
+  font:400 14px/1.4 "Satoshi UI",sans-serif;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+}
+
+.offer-breadcrumb:hover {text-decoration:underline;text-underline-offset:4px}
+.offer-detail-copy, .offer-facts {width:min(100%,650px)}
+.offer-facts {display:grid;gap:16px}
+
+.offer-facts details {
+  display:grid;
+  padding-bottom:16px;
+  background:url(assets/offers/divider.svg) left bottom / 100% 1px no-repeat;
+  font:400 14px/1.4 "Satoshi UI",sans-serif;
+  letter-spacing:.04em;
+}
+
+.offer-facts summary {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  color:#98897b;
+  font-size:16px;
+  list-style:none;
+  cursor:pointer;
+}
+
+.offer-facts summary::-webkit-details-marker {display:none}
+.offer-facts summary img {rotate:180deg;transition:rotate .35s var(--silk)}
+.offer-facts details[open] summary img {rotate:0deg}
+.offer-facts details > :is(p,ul) {margin:16px 0 0}
+.offer-facts ul {padding-inline-start:21px}
+.offer-facts p a {text-decoration:underline;text-underline-offset:3px}
+
+.offer-book, .stay-hub-book {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px 64px;
+  background:#000;
+  color:#fff;
+  font:400 16px/1.4 "Satoshi UI",sans-serif;
+  letter-spacing:.08em;
+}
+
+.offer-gallery {
+  display:flex;
+  align-items:flex-end;
+  gap:clamp(36px,3.704vw,64px);
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  scroll-snap-type:x proximity;
+  scrollbar-width:none;
+  padding-bottom:clamp(128px,14.82vw,256px);
+}
+
+.offer-gallery::-webkit-scrollbar {display:none}
+.offer-gallery:focus-visible {outline:1px solid #98897b;outline-offset:-1px}
+
+.offer-gallery img {
+  display:block;
+  flex:none;
+  width:clamp(202.64px,17.361vw,300px);
+  height:auto;
+  scroll-snap-align:start;
+}
+
+.offer-gallery img:nth-child(even) {width:clamp(180.24px,15.45vw,267px)}
+.offer-gallery img:nth-child(n+6) {display:none}
+
+.stay-hub #n1133 {width:100%;overflow:clip}
+.stay-hub-book {display:none}
+
+.stay-hub #n1135 > p {margin:0}
+.stay-hub :is(#n1143,#n1161) .layout62:focus-visible {outline-offset:5px}
+
+@media (width > 1024px) {
+  .stay-hub :is(#n1134,#n1147,#n1165) {display:none}
+  .stay-hub :is(#n1140,#n1158) {width:50%}
+  .stay-hub :is(#n1141,#n1159) {height:100svh}
+  .stay-hub :is(#n1143,#n1161) {gap:32px;width:min(100%,420px)}
+  .stay-hub :is(#n1143,#n1161) .layout62 {font:400 clamp(28px,2.315vw,40px)/1.4 Boska,serif}
+  .stay-hub :is(#n1143,#n1161) .layout220 {font:400 20px/1.4 "Satoshi UI",sans-serif;letter-spacing:.04em}
+  .stay-hub-book {display:inline-flex;background:#fff;color:#000;padding:12px 32px;white-space:nowrap}
+}
+
+@media (max-width:1024px) {
+  .hub-page {--hub-navigation-height:96px}
+  .stay-hub main {padding-top:var(--hub-navigation-height)}
+  .hub-page .navigation:not(.is-open) .masthead:not(.scrolled) {color:#000;background:#fff}
+  .hub-page .navigation:not(.is-open) .masthead:not(.scrolled) .mast-logo img {filter:brightness(0)}
+  .hub-page .navigation:not(.is-open) .masthead:not(.scrolled) .mast-rule {background:rgb(121 134 145 / .6)}
+}
+
+@media (max-width:720px) {
+  .hub-page {--hub-navigation-height:73px}
+  .hub-title {font-size:min(48px,12.8vw)}
+
+  .offer-intro {min-height:0;gap:48px;padding:128px 32px}
+  .offer-card-copy {gap:16px}
+  .offer-card-copy .hub-title {font-size:min(48px,12.8vw)}
+  .offer-card-copy .hub-title > * {display:block}
+  .offer-card-copy p {max-width:28ch;font-size:16px}
+  .offer-detail-content {padding:64px 32px}
+  .offer-book {width:100%;padding-inline:32px}
+  .offer-gallery {gap:43.23px;padding:48px 32px;scroll-padding-inline:32px}
+  .offer-gallery img:nth-child(n+6) {display:block}
+
+  .stay-hub #n1134 {padding:64px 32px;gap:48px}
+  .stay-hub #n1135 > p {font-size:min(48px,12.8vw);white-space:normal}
+  .stay-hub #n1136 {gap:42px}
+  .stay-hub :is(#n1147,#n1165) {padding-inline:32px}
+  .stay-hub :is(#n1149,#n1166) {max-width:22ch}
+}

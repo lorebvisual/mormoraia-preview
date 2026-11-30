@@ -93,6 +93,10 @@
   letter-spacing:.04em;
 }
 
+@media (width > 1024px) {
+  .experience-copy {gap:24px}
+}
+
 .experience-copy h2 {
   margin:0;
   font:700 clamp(28px,2.78vw,48px)/1.4 Boska,serif;
