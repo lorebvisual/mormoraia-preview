@@ -67,7 +67,6 @@
 .menu-heading {
   display: flex;
   align-items: center;
-  gap: 4px;
 }
 .menu-title {
   display: block;
@@ -80,37 +79,9 @@
   text-align: left;
   transition: color .45s var(--silk);
 }
-.menu-title:focus-visible,
-.menu-heading:has(.menu-expand[aria-expanded="true"]) .menu-title {color: var(--menu-selected)}
-.menu-expand {
-  position: relative;
-  flex: 0 0 36px;
-  align-self: stretch;
-  border: 0;
-  padding: 0;
-  background: none;
-  color: inherit;
-  cursor: pointer;
-  opacity: .65;
-  transition: opacity .3s var(--silk), color .3s var(--silk);
-}
-.menu-expand::before, .menu-expand::after {
-  content: "";
-  position: absolute;
-  inset: 50% auto auto 50%;
-  width: 12px;
-  height: 1px;
-  translate: -50% -50%;
-  background: currentColor;
-}
-.menu-expand::after {rotate: 90deg}
-.menu-expand[aria-expanded="true"]::after {opacity: 0}
-.menu-expand:is(:hover, :focus-visible, [aria-expanded="true"]) {opacity: 1; color: var(--menu-selected)}
+.menu-title:is(:focus-visible, [aria-expanded="true"]) {color: var(--menu-selected)}
 @media (hover: hover) {
   .menu-title:hover {color: var(--menu-selected)}
-}
-@media (hover: hover) and (pointer: fine) {
-  .menu-expand {display: none}
 }
 .menu-items::before {
   content: "";
@@ -430,7 +401,7 @@
   .is-open .masthead:not(.scrolled,.masthead-light)::before {visibility:hidden}
 }
 @media (prefers-reduced-motion:reduce) {
-  :is(.estate-menu,.menu-title,.menu-expand,.menu-panel,.menu-choices li,.menu-choices a,.mast-dropdown,.mast-dropdown-panel,.mast-dropdown-links li),
+  :is(.estate-menu,.menu-title,.menu-panel,.menu-choices li,.menu-choices a,.mast-dropdown,.mast-dropdown-panel,.mast-dropdown-links li),
   :is(.menu-title,.menu-items,.masthead:not(.scrolled))::before,
   .menu-layout::after,.menu-panel-clip::after,
   .mast-dropdown-links a::after {transition:none!important}

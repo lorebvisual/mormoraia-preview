@@ -8,7 +8,6 @@
   const dropdown = shell.querySelector('.mast-dropdown');
   const dropdownClip = dropdown.firstElementChild;
   const desktop = matchMedia('(width > 1024px)');
-  const hoverPointer = matchMedia('(hover: hover) and (pointer: fine)');
   const compact = matchMedia('(max-width:720px)');
   const desktopTopZone = 200;
   const menuContent = menu.querySelector('.menu-content');
@@ -17,7 +16,7 @@
   const menuGroups = new Map([...menu.querySelectorAll('[data-menu-group]')].map(group => [
     group.dataset.menuGroup, {
       row:group, title:group.querySelector('.menu-title'),
-      toggle:group.querySelector('.menu-expand'), panel:group.querySelector('.menu-panel')
+      panel:group.querySelector('.menu-panel')
     }
   ]));
   const sections = new Map();
@@ -45,15 +44,9 @@
 
   function showGroup(group) {
     const previous = currentGroup;
-    if (previous) {
-      setExpanded(previous.toggle, previous.panel, false);
-      previous.title.setAttribute('aria-expanded', 'false');
-    }
+    if (previous) setExpanded(previous.title, previous.panel, false);
     currentGroup = group;
-    if (group) {
-      setExpanded(group.toggle, group.panel, true);
-      group.title.setAttribute('aria-expanded', 'true');
-    }
+    if (group) setExpanded(group.title, group.panel, true);
     menuLayout.toggleAttribute('data-menu-active', Boolean(group));
     menuItems.dataset.indicator = group ? (previous ? 'move' : 'show') : 'hide';
     positionMenuIndicator();
@@ -65,9 +58,11 @@
     group.title.setAttribute('aria-expanded', 'false');
     group.title.setAttribute('aria-controls', group.panel.id);
     group.panel.style.setProperty('--menu-choice-count', choices.childElementCount);
-    group.toggle.addEventListener('click', () => showGroup(currentGroup === group ? null : group));
-    group.title.addEventListener('pointerenter', event => {
-      if (open && hoverPointer.matches && event.pointerType !== 'touch' && currentGroup !== group) showGroup(group);
+    group.title.addEventListener('click', event => {
+      if (!open || currentGroup === group || event.defaultPrevented ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      showGroup(group);
     });
     group.title.addEventListener('keydown', event => {
       if (event.key !== 'ArrowDown') return;
@@ -204,6 +199,7 @@
   toggle.addEventListener('click', () => showMenu(!open));
   shell.querySelector('#back-to-top').addEventListener('click', () => showMenu(false, false), {capture:true});
   shell.addEventListener('click', event => {
+    if (event.defaultPrevented) return;
     const anchor = event.target.closest('a');
     if (!anchor || (!open && !dropdown.contains(anchor))) return;
     if (open) showMenu(false);
@@ -227,8 +223,7 @@
         currentSection.link.focus({preventScroll:true});
         showDropdown(null);
       } else if (currentGroup) {
-        const control = hoverPointer.matches ? currentGroup.title : currentGroup.toggle;
-        control.focus({preventScroll:true});
+        currentGroup.title.focus({preventScroll:true});
         showGroup(null);
       } else if (open) showMenu(false);
       return;
