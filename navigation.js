@@ -8,6 +8,7 @@
   const dropdown = shell.querySelector('.mast-dropdown');
   const dropdownClip = dropdown.firstElementChild;
   const desktop = matchMedia('(width > 1024px)');
+  const hoverPointer = matchMedia('(hover: hover) and (pointer: fine)');
   const compact = matchMedia('(max-width:720px)');
   const desktopTopZone = 200;
   const menuContent = menu.querySelector('.menu-content');
@@ -44,9 +45,15 @@
 
   function showGroup(group) {
     const previous = currentGroup;
-    if (previous) setExpanded(previous.toggle, previous.panel, false);
+    if (previous) {
+      setExpanded(previous.toggle, previous.panel, false);
+      previous.title.setAttribute('aria-expanded', 'false');
+    }
     currentGroup = group;
-    if (group) setExpanded(group.toggle, group.panel, true);
+    if (group) {
+      setExpanded(group.toggle, group.panel, true);
+      group.title.setAttribute('aria-expanded', 'true');
+    }
     menuLayout.toggleAttribute('data-menu-active', Boolean(group));
     menuItems.dataset.indicator = group ? (previous ? 'move' : 'show') : 'hide';
     positionMenuIndicator();
@@ -55,10 +62,18 @@
   document.fonts.ready.then(positionMenuIndicator);
   for (const group of menuGroups.values()) {
     const choices = group.panel.querySelector('.menu-choices');
+    group.title.setAttribute('aria-expanded', 'false');
+    group.title.setAttribute('aria-controls', group.panel.id);
     group.panel.style.setProperty('--menu-choice-count', choices.childElementCount);
     group.toggle.addEventListener('click', () => showGroup(currentGroup === group ? null : group));
     group.title.addEventListener('pointerenter', event => {
-      if (open && desktop.matches && event.pointerType === 'mouse' && currentGroup !== group) showGroup(group);
+      if (open && hoverPointer.matches && event.pointerType !== 'touch' && currentGroup !== group) showGroup(group);
+    });
+    group.title.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowDown') return;
+      event.preventDefault();
+      if (currentGroup !== group) showGroup(group);
+      choices.querySelector('a').focus();
     });
   }
 
@@ -212,7 +227,8 @@
         currentSection.link.focus({preventScroll:true});
         showDropdown(null);
       } else if (currentGroup) {
-        currentGroup.toggle.focus({preventScroll:true});
+        const control = hoverPointer.matches ? currentGroup.title : currentGroup.toggle;
+        control.focus({preventScroll:true});
         showGroup(null);
       } else if (open) showMenu(false);
       return;

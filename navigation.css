@@ -109,8 +109,8 @@
 @media (hover: hover) {
   .menu-title:hover {color: var(--menu-selected)}
 }
-@media (width > 1024px) and (hover: hover) {
-  .menu-heading:not(:hover) .menu-expand:not(:focus-visible) {opacity: 0}
+@media (hover: hover) and (pointer: fine) {
+  .menu-expand {display: none}
 }
 .menu-items::before {
   content: "";
