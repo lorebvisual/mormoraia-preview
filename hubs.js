@@ -7,18 +7,6 @@
 
   if (stayHub) {
     setupAccommodations();
-    let frame = 0;
-    function schedule() {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        paintAccommodationOffset(innerHeight, 0);
-      });
-    }
-    addEventListener('scroll', schedule, {passive:true});
-    addEventListener('resize', schedule);
-    reduce.addEventListener('change', schedule);
-    schedule();
     return;
   }
 
