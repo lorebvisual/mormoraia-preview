@@ -49,7 +49,43 @@ function animateEditorialPanel(panel, anchor) {
     reveal(element, 1.04 + index * .25, 'reveal', anchor));
 }
 
-// Start the shared Home and Stay entrance after the first image and fonts settle.
+function trackEditorialIntro(heading) {
+  const intro = heading.closest('.stay-intro');
+  let target = 0, progress = null, frame = 0, lastTime = 0;
+  intro.classList.add('stay-intro-motion');
+
+  function follow(now) {
+    const elapsed = lastTime ? Math.min(64, now - lastTime) : 16.7;
+    const factor = reduce.matches ? 1 : 1 - Math.exp(-elapsed / 155);
+    progress += (target - progress) * factor;
+    const settled = Math.abs(target - progress) < .001;
+    if (settled) progress = target;
+    intro.style.setProperty('--intro-first', phase(progress, 0, .82));
+    intro.style.setProperty('--intro-second', phase(progress, .09, .91));
+    intro.style.setProperty('--intro-copy', phase(progress, .58, 1));
+    lastTime = settled ? 0 : now;
+    frame = settled ? 0 : requestAnimationFrame(follow);
+  }
+
+  return height => {
+    const next = clamp((height * .98 - heading.getBoundingClientRect().top) / (height * .82));
+    if (progress !== null && next === target) return;
+    target = next;
+    progress ??= next;
+    if (!frame) frame = requestAnimationFrame(follow);
+  };
+}
+
+function paintCardEntrances(pending, height) {
+  const revealLine = (window.visualViewport?.height ?? height) * .82;
+  for (const [scene, card] of pending) {
+    if (scene.getBoundingClientRect().top > revealLine) continue;
+    card.classList.add('seen');
+    pending.delete(scene);
+  }
+}
+
+// Start the shared hero entrance after the first image and fonts settle.
 function presentHero(hero, source) {
   const poster = new Image();
   poster.src = source;

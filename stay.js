@@ -16,23 +16,7 @@
   }
 
 
-  const introHeading = document.getElementById('stay-intro-title');
-  const intro = introHeading.closest('.stay-intro');
-  let introTarget = 0, introProgress = null, introFrame = 0, introTime = 0;
-  intro.classList.add('stay-intro-motion');
-
-  function followIntro(now) {
-    const elapsed = introTime ? Math.min(64, now - introTime) : 16.7;
-    const factor = reduce.matches ? 1 : 1 - Math.exp(-elapsed / 155);
-    introProgress += (introTarget - introProgress) * factor;
-    const settled = Math.abs(introTarget - introProgress) < .001;
-    if (settled) introProgress = introTarget;
-    intro.style.setProperty('--intro-first', phase(introProgress, 0, .82));
-    intro.style.setProperty('--intro-second', phase(introProgress, .09, .91));
-    intro.style.setProperty('--intro-copy', phase(introProgress, .58, 1));
-    introTime = settled ? 0 : now;
-    introFrame = settled ? 0 : requestAnimationFrame(followIntro);
-  }
+  const updateIntro = trackEditorialIntro(document.getElementById('stay-intro-title'));
 
   const facilities = document.querySelector('.stay-facilities-content');
   [...facilities.children].forEach((element, index) =>
@@ -77,23 +61,12 @@
     frame = 0;
     const height = innerHeight;
     if (palagioGalleries.length && narrow.matches && !reduce.matches) {
-      const revealLine = (window.visualViewport?.height ?? height) * .82;
-      for (const [scene, card] of pendingRoomEntrances) {
-        // A fast scroll can pass the entire card between frames.
-        if (scene.getBoundingClientRect().top > revealLine) continue;
-        card.classList.add('seen');
-        pendingRoomEntrances.delete(scene);
-      }
+      paintCardEntrances(pendingRoomEntrances, height);
       paintPalagioParallax(palagioGalleries, height);
     }
     const stacked = !narrow.matches && !reduce.matches && (!desktop.matches || roomsV2);
     const boxes = stacked ? scenes.map(scene => scene.getBoundingClientRect()) : [];
-    const progress = clamp((height * .98 - introHeading.getBoundingClientRect().top) / (height * .82));
-    if (introProgress === null || progress !== introTarget) {
-      introTarget = progress;
-      introProgress ??= progress;
-      if (!introFrame) introFrame = requestAnimationFrame(followIntro);
-    }
+    updateIntro(height);
     updateHeroBooking(desktop.matches ? scrollY : 0, height);
     if (stacked) {
       const fadeLength = height * (desktop.matches ? .54 : .34);
@@ -136,7 +109,7 @@
       cover.addEventListener('pointerleave', hideOpenCursor);
       cover.addEventListener('pointercancel', hideOpenCursor);
       const card = scene.querySelector('.room-scene-body');
-      card.classList.add('palagio-room-entrance');
+      card.classList.add('alternating-card-entrance');
       pendingRoomEntrances.set(scene, card);
     }
     const gallery = scene.querySelector('.room-gallery');

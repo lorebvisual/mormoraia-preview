@@ -133,7 +133,7 @@ function experienceCopy(index,animate) {
   primary.firstElementChild.textContent = index ? content[2] : 'Book this experience';
   secondary.firstElementChild.textContent = index ? content[3] : 'Discover more';
   primary.href = index<2 ? 'https://visit.mormoraia.it/' : email;
-  secondary.href = [official+'experiences/',official+'experiences/',official+'experiences/','#n1761','#n1758','#n1099'][index];
+  secondary.href = ['experiences.html','experiences.html#experience-cooking-class','experiences.html#experience-truffle-hunting','#n1761','#n1758','#n1099'][index];
   if(animate&&!reduce.matches) node(1745).animate([{opacity:.05},{opacity:1}],{duration:450,easing:'ease-out'});
 }
 experiences[0][1]=node(1748).textContent.trim();node(1747).setAttribute('aria-live','polite');
