@@ -288,8 +288,9 @@
       const {top, bottom} = deck.getBoundingClientRect();
       const previousTop = restingTop;
       restingTop = top;
-      // Re-arm only after leaving the deck. An exit swipe must never land back on it.
-      if (top >= innerHeight || bottom <= 0) {
+      const captureDistance = Math.min(140, innerHeight * .18);
+      // A new approach starts beyond the entry band or after passing the whole deck.
+      if (top > captureDistance || bottom <= 0) {
         aligned = false;
         return;
       }
@@ -299,7 +300,7 @@
         return;
       }
       const approaching = Math.abs(previousTop) > distance || Math.sign(previousTop) !== Math.sign(top);
-      if (aligned || !approaching || distance > Math.min(140, innerHeight * .18)) return;
+      if (aligned || !approaching || distance > captureDistance) return;
       aligned = true;
       scrollBy({top, behavior:'smooth'});
     }
