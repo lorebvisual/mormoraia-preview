@@ -170,6 +170,25 @@
 .experience-detail-facts details > :is(p,ul) {margin:16px 0 0}
 .experience-detail-facts ul {padding-inline-start:24px}
 .experience-detail-facts p a {text-decoration:underline;text-underline-offset:3px}
+
+@media (prefers-reduced-motion:no-preference) {
+  .experience-detail-facts details[open] > :is(p,ul) {
+    animation:experience-accordion-copy .76s var(--silk) .13s both;
+  }
+  @supports selector(::details-content) and (interpolate-size:allow-keywords) {
+    .experience-detail-facts details::details-content {
+      block-size:0;
+      overflow:clip;
+      interpolate-size:allow-keywords;
+      transition:block-size .78s var(--silk),content-visibility .78s allow-discrete;
+    }
+    .experience-detail-facts details[open]::details-content {block-size:auto}
+  }
+  @keyframes experience-accordion-copy {
+    from {opacity:0;translate:0 7px}
+    to {opacity:1;translate:none}
+  }
+}
 .experience-detail-actions {display:flex;align-items:center;gap:64px}
 .experience-packages-link {
   display:inline-flex;
