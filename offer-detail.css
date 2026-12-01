@@ -194,7 +194,6 @@
   .offer-page-title .offer-title--romance {max-width:240px;margin-inline:auto}
   .offer-detail .offer-back-compact {display:inline-flex;font-size:10px}
   .offer-detail .offer-back-wide {display:none}
-  .offer-story {padding-bottom:128px}
   .offer-lead {aspect-ratio:1;min-block-size:0;max-block-size:100svh}
   .offer-lead p {font-size:24px}
   .offer-step-copy > * {max-width:560px;margin-inline:auto}
@@ -202,6 +201,8 @@
 
 @media (prefers-reduced-motion:no-preference) {
   .offer-page-rule.line {transition-duration:.95s}
+  .offer-intro-cta {opacity:0;transition:opacity .62s var(--silk) var(--delay,0s)}
+  .offer-intro-cta.seen {opacity:1}
   .offer-curtain {clip-path:inset(0 0 0 100%);transition:clip-path 1.65s var(--curtain)}
   .offer-curtain.seen {clip-path:inset(0)}
   .offer-lead-caption {opacity:0;transition:opacity .85s var(--silk) var(--delay,0s)}

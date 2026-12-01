@@ -138,7 +138,7 @@
   display:grid;
   justify-items:center;
   gap:64px;
-  padding:clamp(96px,9.259vw,160px) var(--discovery-gutter);
+  padding:96px var(--discovery-gutter) 128px;
 }
 .experience-detail-intro .discovery-heading {text-align:center}
 .experience-back {
@@ -222,23 +222,23 @@
   .experience-feature-photo.feature-curtain.seen {clip-path:inset(0)}
   .experience-feature .feature-fade,.experience-showcase .discovery-card-enter {opacity:0;transition:opacity 1.12s var(--silk) var(--delay,0s)}
   .experience-feature .feature-fade.seen,.experience-showcase .discovery-card-enter.seen,.experience-showcase .discovery-card-enter:focus-within {opacity:1}
+  .experience-feature .experience-feature-title.feature-fade {transition-duration:1.9s}
   .experience-feature-title .stay-heading-reveal {opacity:1;translate:none}
 }
 
 @media (max-width:1024px) {
-  .experiences-v2,.offers-hub {scroll-snap-type:y proximity}
   :is(.experience-showcase,.offers-showcase) {
     --discovery-screen-height:100vh;
     height:var(--discovery-screen-height);
-    scroll-snap-align:start;
   }
   @supports (height:100dvh) {
     :is(.experience-showcase,.offers-showcase) {--discovery-screen-height:100dvh}
   }
-  :is(.experience-showcase,.offers-showcase) .discovery-viewport {height:100%;overflow-y:hidden}
+  :is(.experience-showcase,.offers-showcase) .discovery-viewport {
+    height:100%;overflow-y:hidden;overscroll-behavior-x:contain;
+  }
   :is(.experience-showcase,.offers-showcase) .discovery-track {height:100%}
   :is(.experience-showcase,.offers-showcase) .discovery-card {height:100%;min-height:0;overflow:hidden}
-  :is(.experiences-v2,.offers-hub) .site-footer {scroll-snap-align:start}
   .discovery-page {--discovery-gutter:32px}
   .discovery-heading {font-size:min(48px,12.8vw)}
   .experience-feature {
@@ -259,7 +259,6 @@
     place-items:center;
     isolation:isolate;
     width:100%;
-    min-height:100svh;
     color:white;
     background:#43505b;
   }
@@ -307,7 +306,7 @@
   .experience-back {font-size:10px}
   .experience-detail-actions {flex-direction:column;gap:32px;width:min(100%,650px)}
   .experience-detail-actions .discovery-button {width:100%}
-  .experience-filmstrip {padding-bottom:48px}
+  .experience-filmstrip {padding-bottom:128px}
   .experience-filmstrip .discovery-viewport {--strip-inset:32px;scroll-padding-inline:32px}
   .experience-filmstrip .discovery-track {gap:43.23px}
 }

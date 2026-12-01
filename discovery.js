@@ -21,31 +21,39 @@
     feature.dataset.featureMotion = '';
 
     let frameId = 0;
+    function paintMobileFeature(height) {
+      const [spa, estate] = frames;
+      const pageTop = element => scrollY + element.getBoundingClientRect().top;
+      const photoTravel = height * .38;
+      const spaStart = Math.max(0, pageTop(spa) - height * .76);
+      const copyStart = Math.max(spaStart + photoTravel * .8, pageTop(copy) - height * .8);
+      const copyEnd = copyStart + height * .24;
+      const estateStart = Math.max(copyEnd - height * .04, pageTop(estate) - height * .72);
+
+      // Start the first photo at 60% even when it is already visible on load.
+      spa.style.setProperty('--feature-scale', .6 + .4 * phase(scrollY, spaStart, spaStart + photoTravel));
+      copy.style.setProperty('--feature-copy-opacity', phase(scrollY, copyStart, copyEnd));
+      estate.style.setProperty('--feature-scale', .6 + .4 * phase(scrollY, estateStart, estateStart + photoTravel));
+    }
     function paintFeature() {
       frameId = 0;
       if (reduce.matches) return;
       const height = innerHeight;
       const region = feature.getBoundingClientRect();
       if (region.bottom < 0 || region.top > height) return;
-      const desktop = desktopBooking.matches;
+      if (!desktopBooking.matches) {
+        paintMobileFeature(height);
+        return;
+      }
       const travel = smooth(clamp(scrollY / (height * .38)));
       for (const [index, frame] of frames.entries()) {
         const bounds = frame.getBoundingClientRect();
-        if (desktop) {
-          const progress = clamp((height - bounds.top) / (height + bounds.height));
-          const offset = travel * phase(progress, .18, .90) * (index ? 1 : -1) * Math.min(64, bounds.height * .08);
-          const pan = travel * (progress - .5) * Math.min(152, bounds.height * .20);
-          frame.style.setProperty('--feature-shift', offset + 'px');
-          frame.style.setProperty('--feature-pan', pan + 'px');
-          frame.style.setProperty('--feature-zoom', 1 + 2 * Math.abs(pan) / bounds.height + .025 * travel);
-        } else {
-          const progress = smooth(clamp((height * .68 - bounds.top) / (height * .48)));
-          frame.style.setProperty('--feature-scale', .6 + .4 * progress);
-        }
-      }
-      if (!desktop) {
-        const progress = smooth(clamp((height * .85 - copy.getBoundingClientRect().top) / (height * .29)));
-        copy.style.setProperty('--feature-copy-opacity', progress);
+        const progress = clamp((height - bounds.top) / (height + bounds.height));
+        const offset = travel * phase(progress, .18, .90) * (index ? 1 : -1) * Math.min(64, bounds.height * .08);
+        const pan = travel * (progress - .5) * Math.min(152, bounds.height * .20);
+        frame.style.setProperty('--feature-shift', offset + 'px');
+        frame.style.setProperty('--feature-pan', pan + 'px');
+        frame.style.setProperty('--feature-zoom', 1 + 2 * Math.abs(pan) / bounds.height + .025 * travel);
       }
     }
     function scheduleFeature() {
@@ -264,5 +272,73 @@
     selectHash();
   }
 
+  function alignMobileDeckOnEntry(deck) {
+    let restingTop, aligned;
+    function reset() {
+      restingTop = deck.getBoundingClientRect().top;
+      aligned = Math.abs(restingTop) <= 1;
+    }
+    function alignAfterScroll() {
+      if (desktopBooking.matches || reduce.matches || document.documentElement.classList.contains('menu-open') ||
+          (window.visualViewport?.scale ?? 1) > 1) {
+        reset();
+        return;
+      }
+
+      const {top, bottom} = deck.getBoundingClientRect();
+      const previousTop = restingTop;
+      restingTop = top;
+      // Re-arm only after leaving the deck. An exit swipe must never land back on it.
+      if (top >= innerHeight || bottom <= 0) {
+        aligned = false;
+        return;
+      }
+      const distance = Math.abs(top);
+      if (distance <= 1) {
+        aligned = true;
+        return;
+      }
+      const approaching = Math.abs(previousTop) > distance || Math.sign(previousTop) !== Math.sign(top);
+      if (aligned || !approaching || distance > Math.min(140, innerHeight * .18)) return;
+      aligned = true;
+      scrollBy({top, behavior:'smooth'});
+    }
+
+    addEventListener('pageshow', reset);
+    desktopBooking.addEventListener('change', reset);
+    reduce.addEventListener('change', reset);
+    reset();
+
+    if ('onscrollend' in document) {
+      document.addEventListener('scrollend', event => {
+        if (event.target === document) alignAfterScroll();
+      });
+      return;
+    }
+
+    // Older mobile browsers need to wait for both the finger and the coast.
+    let timer, touching = false, pending = false;
+    function waitForRest() {
+      clearTimeout(timer);
+      if (!pending || touching) return;
+      timer = setTimeout(() => {
+        pending = false;
+        alignAfterScroll();
+      }, 150);
+    }
+    addEventListener('scroll', () => {
+      pending = true;
+      waitForRest();
+    }, {passive:true});
+    for (const event of ['touchstart','touchend','touchcancel']) {
+      addEventListener(event, ({touches}) => {
+        touching = touches.length > 0;
+        waitForRest();
+      }, {passive:true});
+    }
+  }
+
   main.querySelectorAll('.discovery-carousel').forEach(mountCarousel);
+  const fullscreenDeck = main.querySelector('.experience-showcase,.offers-showcase');
+  if (fullscreenDeck) alignMobileDeckOnEntry(fullscreenDeck);
 })();

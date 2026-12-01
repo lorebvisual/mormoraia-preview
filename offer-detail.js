@@ -17,7 +17,7 @@
     reveal(line, index * .14, 'stay-heading-reveal', intro);
   });
   reveal(intro.querySelector('.offer-page-rule'), 1.10, 'line', intro);
-  reveal(intro.querySelector('.offer-package-button'), 2.08, 'stay-intro-fade', intro);
+  reveal(intro.querySelector('.offer-package-button'), .88, 'offer-intro-cta', intro);
   reveal(leadPhoto, 0, 'offer-curtain', lead);
   reveal(lead.querySelector('p'), 1.68, 'offer-lead-caption', lead);
 

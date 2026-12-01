@@ -1,0 +1,36 @@
+.offer-closing {
+  display:grid;
+  justify-items:center;
+  gap:32px;
+  padding:256px clamp(40px,8.333vw,144px);
+  background:#fff;
+  color:#000;
+  text-align:center;
+}
+.offer-closing > * {margin:0;max-width:900px}
+.offer-closing h2 {
+  font:italic 300 clamp(48px,4.2vw,60px)/1.4 Boska,serif;
+  text-transform:uppercase;
+}
+.offer-closing p {font:700 24px/1.4 "Satoshi UI",sans-serif}
+.offer-closing .compact-break {display:none}
+
+@media (width > 1024px) {
+  .offer-detail .offer-closing {display:none}
+}
+
+@media (max-width:1024px) {
+  .offer-closing {padding:128px 32px}
+  .offer-closing h2 {font-size:48px}
+  .offer-closing p {font-size:16px}
+  .offer-closing .compact-break {display:inline}
+}
+
+@media (prefers-reduced-motion:no-preference) {
+  .offer-closing[data-motion] h2 {opacity:var(--closing-title,0)}
+  .offer-closing-word {
+    display:inline-block;
+    opacity:var(--closing-word,0);
+    translate:0 calc((1 - var(--closing-word,0)) * 5px);
+  }
+}
