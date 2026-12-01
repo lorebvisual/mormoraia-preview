@@ -12,8 +12,9 @@
   <link rel="stylesheet" href="responsive.css?v=68">
   <link rel="stylesheet" href="navigation.css?v=15">
   <link rel="stylesheet" href="hubs.css?v=1">
+  <link rel="stylesheet" href="offer-detail.css?v=1">
   <script defer src="entrances.js?v=5"></script>
-  <script defer src="hubs.js?v=1"></script>
+  <script defer src="offer-detail.js?v=1"></script>
   <script defer src="footer.js?v=6"></script>
   <script defer src="page-scroll.js?v=41"></script>
   <script defer src="navigation.js?v=46"></script>
@@ -106,39 +107,96 @@
 </button>
 </div>
 <main id="n1780">
-  <article class="offer-detail-content" aria-labelledby="offer-title">
-    <a class="offer-breadcrumb" href="offers.html" aria-label="Back to Offers">
-      <img src="assets/offers/back.svg" alt="" width="20" height="20"> Offers
-    </a>
-    <h1 class="hub-title" id="offer-title"><span>Taste of</span> <em>Tuscany</em></h1>
-    <p class="offer-detail-copy">Stay at Mormoraia and discover what we grow and make here. Taste our organic wines and olive oil, then sit down to a dinner of traditional Tuscan dishes. Enjoy 15% off purchases at the Mormoraia wine shop, so you can bring your favourites home.</p>
-    <div class="offer-facts">
-      <details open>
-        <summary>What’s included <img src="assets/offers/angle-up.svg" alt="" width="16" height="16"></summary>
-        <ul>
-          <li>A stay in the room of your choice</li>
-          <li>Dinner for two with a traditional Tuscan menu</li>
-          <li>A tasting of Mormoraia wines and olive oil</li>
-          <li>15% off purchases at the wine shop</li>
-          <li>A surprise gift in your room</li>
-        </ul>
-      </details>
-      <details open>
-        <summary>Terms &amp; Conditions <img src="assets/offers/angle-up.svg" alt="" width="16" height="16"></summary>
-        <p>Cancellations are free up to 14 days before arrival. The full room charge applies to late cancellations and no-shows.</p>
-      </details>
+  <article class="offer-page" aria-labelledby="offer-title">
+    <div class="offer-page-intro">
+      <a class="offer-back" href="experiences.html" aria-label="Back to Experiences">
+        <img src="assets/offers/back.svg" alt="" width="12" height="12"> Experiences
+      </a>
+      <h1 class="offer-page-title" id="offer-title"><span>Taste</span> <em>of Tuscany</em></h1>
+      <div class="offer-page-rule" aria-hidden="true"></div>
+      <a class="offer-package-button ds-button" data-name="Button primary dark" href="https://www.simplebooking.it/ibe2/hotel/8435/package/65759?cur=EUR&amp;lang=EN" aria-label="Get this stay package for Taste of Tuscany">Get this stay package</a>
     </div>
-    <a class="offer-book ds-button" data-name="Button primary dark" href="https://www.simplebooking.it/ibe2/hotel/8435/package/65759?cur=EUR&amp;lang=EN" aria-label="Book Taste of Tuscany">Book</a>
+    <div class="offer-story">
+      <div class="offer-lead">
+        <picture class="offer-lead-photo">
+          <source media="(max-width:1024px)" srcset="assets/offers/detail-taste-lead-mobile.webp" width="375" height="375">
+          <img src="assets/offers/detail-taste-lead-desktop.webp" alt="A guest tasting a glass of wine" width="1728" height="650" decoding="async" fetchpriority="high">
+        </picture>
+        <p>A journey through <br class="offer-compact-break">the flavors of Mormoraia</p>
+      </div>
+      <div class="offer-info">
+        <div class="offer-info-stage">
+          <div class="offer-info-rail" aria-hidden="true"></div>
+        <section class="offer-step offer-step--about">
+          <div class="offer-step-copy">
+            <h2 class="offer-step-title">
+              <span class="offer-step-label">About the<br class="offer-compact-break"> experience</span>
+              <button type="button" class="offer-step-toggle" aria-controls="offer-panel-about" aria-expanded="false">About the experience</button>
+            </h2>
+            <div class="offer-step-panel" id="offer-panel-about">
+              <div>
+                <div class="offer-step-content">
+                  <p>Tuscany is a generous land, streaked with fragrant vineyards and olive groves with intense aromas. At Mormoraia we want you to fully experience this rich heritage with our special Taste of Tuscany package.</p>
+                  <p>The offer includes an exclusive stay in Mormoraia's elegant rooms, a dinner with a traditional Tuscan menu, and a tasting of the organic wines and olive oil produced on our farm. To bring the unique scents of our land to you, we offer a special 15% discount on products purchased in the Mormoraia wine shop.</p>
+                  <p>Tuscany is an enchanting discovery of authentic aromas and flavors: let yourself be captivated by an unparalleled food and drink experience.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <picture class="offer-step-photo">
+          <source media="(max-width:1024px)" srcset="assets/offers/detail-taste-about-mobile.webp" width="375" height="375">
+          <img src="assets/offers/detail-taste-about-desktop.webp" alt="A bottle and glass of Mormoraia wine in the cellar" width="748" height="850" decoding="async">
+        </picture>
+        </section>
+        <section class="offer-step offer-step--includes">
+          <div class="offer-step-copy">
+            <h2 class="offer-step-title">
+              <span class="offer-step-label">What includes</span>
+              <button type="button" class="offer-step-toggle" aria-controls="offer-panel-includes" aria-expanded="false">What includes</button>
+            </h2>
+            <div class="offer-step-panel" id="offer-panel-includes">
+              <div>
+                <div class="offer-step-content">
+                  <ul>
+                    <li>Stay in a room of your choice</li>
+                    <li>Dinner for two with a traditional Tuscan menu</li>
+                    <li>Tasting of Mormoraia’s wines and olive oil</li>
+                    <li>15% discount in the wine shop</li>
+                    <li>Surprise gift in the room</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <picture class="offer-step-photo">
+          <source media="(max-width:1024px)" srcset="assets/offers/detail-taste-includes-mobile.webp" width="375" height="375">
+          <img src="assets/offers/detail-taste-includes-desktop.webp" alt="Oak barrels in the winery" width="748" height="850" decoding="async">
+        </picture>
+        </section>
+        <section class="offer-step offer-step--terms">
+          <div class="offer-step-copy">
+            <h2 class="offer-step-title">
+              <span class="offer-step-label">Terms<br class="offer-compact-break"> &amp; conditions</span>
+              <button type="button" class="offer-step-toggle" aria-controls="offer-panel-terms" aria-expanded="false">Terms &amp; conditions</button>
+            </h2>
+            <div class="offer-step-panel" id="offer-panel-terms">
+              <div>
+                <div class="offer-step-content">
+                  <p>Cancellations are free up to 14 days before arrival.<br>For late cancellations or no-shows, the full room amount will be charged as a penalty.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <picture class="offer-step-photo">
+          <source media="(max-width:1024px)" srcset="assets/offers/detail-taste-terms-mobile.webp" width="375" height="375">
+          <img src="assets/offers/detail-taste-terms-desktop.webp" alt="The Mormoraia tasting room" width="748" height="850" decoding="async">
+        </picture>
+        </section>
+          <a class="offer-package-button ds-button offer-info-book" data-name="Button primary dark" href="https://www.simplebooking.it/ibe2/hotel/8435/package/65759?cur=EUR&amp;lang=EN" aria-label="Get this stay package for Taste of Tuscany">Get this stay package</a>
+        </div>
+      </div>
+    </div>
   </article>
-  <div class="offer-gallery" role="region" aria-label="Offer photographs" tabindex="0">
-    <img src="assets/offers/offer-pool.jpg" width="300" height="300" alt="The swimming pool at Mormoraia" loading="lazy" decoding="async">
-    <img src="assets/offers/offer-oil.jpg" width="267" height="400" alt="A bottle of Mormoraia extra virgin olive oil" loading="lazy" decoding="async">
-    <img src="assets/offers/offer-pool.jpg" width="300" height="300" alt="" loading="lazy" decoding="async">
-    <img src="assets/offers/offer-oil.jpg" width="267" height="400" alt="" loading="lazy" decoding="async">
-    <img src="assets/offers/offer-pool.jpg" width="300" height="300" alt="" loading="lazy" decoding="async">
-    <img src="assets/offers/offer-oil.jpg" width="267" height="400" alt="" loading="lazy" decoding="async">
-    <img src="assets/offers/offer-pool.jpg" width="300" height="300" alt="" loading="lazy" decoding="async">
-  </div>
   <footer id="n1433" class="site-footer">
         <div class="footer-stage">
           <div class="footer-insignia" aria-hidden="true">
