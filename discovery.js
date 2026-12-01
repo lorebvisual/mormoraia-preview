@@ -28,13 +28,16 @@
       const region = feature.getBoundingClientRect();
       if (region.bottom < 0 || region.top > height) return;
       const desktop = desktopBooking.matches;
+      const travel = smooth(clamp(scrollY / (height * .38)));
       for (const [index, frame] of frames.entries()) {
         const bounds = frame.getBoundingClientRect();
         if (desktop) {
           const progress = clamp((height - bounds.top) / (height + bounds.height));
-          const offset = phase(progress, .18, .90) * (index ? 1 : -1) * Math.min(64, bounds.height * .08);
+          const offset = travel * phase(progress, .18, .90) * (index ? 1 : -1) * Math.min(64, bounds.height * .08);
+          const pan = travel * (progress - .5) * Math.min(152, bounds.height * .20);
           frame.style.setProperty('--feature-shift', offset + 'px');
-          frame.style.setProperty('--feature-pan', (progress - .5) * Math.min(152, bounds.height * .20) + 'px');
+          frame.style.setProperty('--feature-pan', pan + 'px');
+          frame.style.setProperty('--feature-zoom', 1 + 2 * Math.abs(pan) / bounds.height + .025 * travel);
         } else {
           const progress = smooth(clamp((height * .68 - bounds.top) / (height * .48)));
           frame.style.setProperty('--feature-scale', .6 + .4 * progress);
@@ -159,6 +162,10 @@
 
     viewport.addEventListener('scroll', () => {
       if (stacked()) return;
+      if (viewport.clientWidth !== lastWidth) {
+        sync();
+        return;
+      }
       updateSlide(logicalIndex(frameAtCurrentPosition()));
       clearTimeout(settleTimer);
       settleTimer = setTimeout(settle, 145);

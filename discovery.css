@@ -195,7 +195,7 @@
 
 @media (width > 1024px) and (prefers-reduced-motion:no-preference) {
   .experience-feature-photo {transform:translate3d(0,var(--feature-shift,0px),0)}
-  .experience-feature-photo img {transform:translate3d(0,var(--feature-pan,0px),0) scale(1.22)}
+  .experience-feature-photo img {transform:translate3d(0,var(--feature-pan,0px),0) scale(var(--feature-zoom,1))}
   .experience-feature-photo.feature-curtain {clip-path:inset(0 100% 0 0);transition:clip-path 1.65s var(--curtain)}
   .experience-feature-estate .feature-curtain {clip-path:inset(0 0 0 100%)}
   .experience-feature-photo.feature-curtain.seen {clip-path:inset(0)}
