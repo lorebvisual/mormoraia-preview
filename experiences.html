@@ -1,36 +1,33 @@
 <!doctype html>
-<html lang="en" class="stay-page experiences-page">
+<html lang="en" class="hub-page hub-light-page discovery-page experiences-v2">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Discover six experiences at Mormoraia, from the first pour to the last course.">
+  <meta name="description" content="Find your experience at Mormoraia, from the wine cellar and cooking class to an evening for two.">
   <title>Experiences | Mormoraia</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="preload" href="assets/experiences/hero.jpg" as="image" media="(width > 720px)">
-  <link rel="preload" href="assets/experiences/hero-mobile.jpg" as="image" media="(max-width:720px)">
   <link rel="stylesheet" href="layout.css?v=10">
   <link rel="stylesheet" href="motion.css?v=30">
   <link rel="stylesheet" href="components.css?v=46">
   <link rel="stylesheet" href="responsive.css?v=68">
   <link rel="stylesheet" href="navigation.css?v=15">
-  <link rel="stylesheet" href="stay.css?v=12">
-  <link rel="stylesheet" href="experiences.css?v=3">
-  <script defer src="entrances.js?v=4"></script>
-  <script defer src="experiences.js?v=1"></script>
-  <script defer src="booking.js?v=1"></script>
+  <link rel="stylesheet" href="hubs.css?v=1">
+  <link rel="stylesheet" href="discovery.css?v=1">
+  <script defer src="entrances.js?v=5"></script>
+  <script defer src="discovery.js?v=1"></script>
   <script defer src="footer.js?v=6"></script>
-  <script defer src="page-scroll.js?v=41"></script>
+  <script defer src="page-scroll.js?v=42"></script>
   <script defer src="navigation.js?v=46"></script>
-  <noscript><style>.mast-row>*,.opening :is(#n993,#n1010,.stay-hero-rule){opacity:1}.mast-rule{transform:none}.opening #n1051{--booking-entrance:1}</style></noscript>
+  <noscript><style>.mast-row>*{opacity:1}.mast-rule{transform:none}</style></noscript>
 </head>
 <body>
 <div class="navigation">
-<header class="masthead" aria-label="Mormoraia">
+<header class="masthead masthead-light" aria-label="Mormoraia">
  <div class="mast-row">
   <div class="nav-left"><button type="button" class="burger" aria-label="Open menu" aria-controls="estate-menu" aria-expanded="false"><span></span><span></span></button><nav class="quick-links" aria-label="Sections">
    <a href="stay.html" data-nav-section="stay" aria-expanded="false" aria-controls="quick-stay">Stay</a>
    <a href="https://www.mormoraia.it/en/restaurant-mormoraia-san-gimignano/" data-nav-section="restaurant" aria-expanded="false" aria-controls="quick-restaurant">Restaurant</a>
-   <a href="experiences.html" data-nav-section="experiences" aria-expanded="false" aria-controls="quick-experiences" aria-current="page">Experiences</a>
+   <a href="experiences.html" aria-current="location" data-nav-section="experiences" aria-expanded="false" aria-controls="quick-experiences">Experiences</a>
    <a href="offers.html" data-nav-section="offers" aria-expanded="false" aria-controls="quick-offers">Offers</a>
    <a href="https://www.mormoraia.it/en/cantina-mormoraia/" data-nav-section="winery" aria-expanded="false" aria-controls="quick-winery">Winery</a>
   </nav></div>
@@ -74,15 +71,15 @@
   </div>
   <div class="menu-group" data-menu-group="experiences">
    <div class="menu-heading">
-    <a class="menu-title" href="experiences.html" aria-current="page">Experiences</a>
+    <a class="menu-title" href="experiences.html" aria-current="location">Experiences</a>
    </div>
    <div class="menu-panel" id="full-experiences" inert aria-hidden="true"><div class="menu-panel-clip"><ul class="menu-choices">
-    <li><a href="#experience-truffle-hunting">Truffle Hunting</a></li>
-    <li><a href="#experience-elopement-wedding">Elopement Wedding</a></li>
-    <li><a href="#experience-wine-tasting">Wine Tasting</a></li>
-    <li><a href="#experience-cooking-class">Cooking Class</a></li>
-    <li><a href="#experience-romantic-dinner">Romantic Dinner</a></li>
-    <li><a href="#experience-sunset-aperitif">Sunset Aperitif</a></li>
+    <li><a href="experience-truffle-hunting.html">Truffle Hunting</a></li>
+    <li><a href="experience-elopement-wedding.html">Elopement Wedding</a></li>
+    <li><a href="experience-wine-tasting.html">Wine Tasting</a></li>
+    <li><a href="experience-cooking-class.html">Cooking Class</a></li>
+    <li><a href="experience-romantic-dinner.html">Romantic Dinner</a></li>
+    <li><a href="experience-sunset-aperitif.html">Sunset Aperitif</a></li>
    </ul></div></div>
   </div>
   <div class="menu-group" data-menu-group="offers">
@@ -110,191 +107,113 @@
 </button>
 </div>
 <main id="n1780">
-  <div class="hero-runway">
-    <section id="n986" class="layout2 opening stay-hero" aria-labelledby="n993">
-      <picture>
-        <source media="(max-width:720px)" srcset="assets/experiences/hero-mobile.jpg" width="375" height="812">
-        <img class="stay-hero-media" src="assets/experiences/hero.jpg" alt="" width="1727" height="900" fetchpriority="high">
-      </picture>
-      <div id="n992" class="layout8">
-        <h1 id="n993" tabindex="-1">EXPERIENCES</h1>
-        <img class="stay-rule stay-hero-rule" src="assets/9ee91.svg" alt="" width="96" height="1">
-        <p id="n1010">Experiences at Mormoraia,<br class="mobile-copy-break"> from the first pour to the last course.</p>
+  <section class="experience-feature" aria-labelledby="experiences-title">
+    <h1 class="discovery-heading experience-feature-title" id="experiences-title"><span>An appetite</span> <em>For discovery.</em></h1>
+    <div class="experience-feature-frame experience-feature-spa">
+      <picture class="experience-feature-photo">
+          <source media="(max-width:1024px)" srcset="assets/experiences/v2-intro-spa-mobile.webp" width="311" height="288">
+          <img src="assets/experiences/v2-intro-spa.webp" width="864" height="800" alt="A treatment room at the Mormoraia spa" decoding="async">
+        </picture>
+    </div>
+    <div class="experience-feature-copy discovery-copy">
+      <p>Beyond the cypresses, the old convent comes into view.</p>
+      <p>Step into the shade of its stone arches, with the olive groves before you and the whole afternoon to yourself.</p>
+    </div>
+    <div class="experience-feature-frame experience-feature-estate">
+      <picture class="experience-feature-photo">
+          <source media="(max-width:1024px)" srcset="assets/experiences/v2-intro-estate-mobile.webp" width="311" height="288">
+          <img src="assets/experiences/v2-intro-estate.webp" width="864" height="800" alt="Mormoraia and the surrounding olive groves" decoding="async">
+        </picture>
+    </div>
+  </section>
+  <section class="discovery-carousel experience-showcase" aria-label="Find your experience">
+    <h2 class="discovery-heading"><span>Find your</span> <em>experience</em></h2>
+    <div id="experience-slides" class="discovery-viewport" role="region" aria-label="Experiences carousel" tabindex="0">
+      <div class="discovery-track">
+        <article class="discovery-card" id="experience-wine-tasting">
+          <picture class="discovery-photo">
+          <source media="(max-width:1024px)" srcset="assets/experiences/v2-wine-mobile.webp" width="375" height="812">
+          <img src="assets/experiences/v2-wine.webp" width="792" height="600" alt="A guest tasting wine in the Mormoraia cellar" decoding="async">
+        </picture>
+          <div class="discovery-card-copy">
+            <h3 class="discovery-card-title"><span>Wine</span> <em>&amp; Cellar</em></h3>
+            <div class="discovery-rule" aria-hidden="true"></div>
+            <p class="discovery-copy">The estate, by the glass.</p>
+            <a class="discovery-button ds-button" href="experience-wine-tasting.html" aria-label="Explore Wine &amp; Cellar">Explore</a>
+          </div>
+        </article>
+        <article class="discovery-card" id="experience-cooking-class">
+          <picture class="discovery-photo">
+          <source media="(max-width:1024px)" srcset="assets/experiences/v2-cooking-mobile.webp" width="375" height="812">
+          <img src="assets/experiences/v2-cooking.webp" width="792" height="600" alt="Hands shaping fresh pasta during the cooking class" decoding="async">
+        </picture>
+          <div class="discovery-card-copy">
+            <h3 class="discovery-card-title"><span>Cooking</span> <em>Class</em></h3>
+            <div class="discovery-rule" aria-hidden="true"></div>
+            <p class="discovery-copy">From antipasto to dessert.</p>
+            <a class="discovery-button ds-button" href="experience-cooking-class.html" aria-label="Explore Cooking Class">Explore</a>
+          </div>
+        </article>
+        <article class="discovery-card" id="experience-truffle-hunting">
+          <picture class="discovery-photo">
+          <source media="(max-width:1024px)" srcset="assets/experiences/v2-truffle-mobile.webp" width="375" height="812">
+          <img src="assets/experiences/v2-truffle.webp" width="792" height="600" alt="A truffle hunter showing a fresh truffle to the dog" decoding="async">
+        </picture>
+          <div class="discovery-card-copy">
+            <h3 class="discovery-card-title"><span>Truffle</span> <em>Hunting</em></h3>
+            <div class="discovery-rule" aria-hidden="true"></div>
+            <p class="discovery-copy">Into the woods with those who know them.</p>
+            <a class="discovery-button ds-button" href="experience-truffle-hunting.html" aria-label="Explore Truffle Hunting">Explore</a>
+          </div>
+        </article>
+        <article class="discovery-card" id="experience-elopement-wedding">
+          <picture class="discovery-photo">
+          <source media="(max-width:1024px)" srcset="assets/experiences/v2-elopement-mobile.webp" width="375" height="812">
+          <img src="assets/experiences/v2-elopement.webp" width="792" height="600" alt="A floral wedding arch overlooking the countryside" decoding="async">
+        </picture>
+          <div class="discovery-card-copy">
+            <h3 class="discovery-card-title"><span>Elopement</span> <em>Wedding</em></h3>
+            <div class="discovery-rule" aria-hidden="true"></div>
+            <p class="discovery-copy">A garden ceremony for two.</p>
+            <a class="discovery-button ds-button" href="experience-elopement-wedding.html" aria-label="Explore Elopement Wedding">Explore</a>
+          </div>
+        </article>
+        <article class="discovery-card" id="experience-romantic-dinner">
+          <picture class="discovery-photo">
+          <source media="(max-width:1024px)" srcset="assets/experiences/v2-dinner-mobile.webp" width="375" height="812">
+          <img src="assets/experiences/v2-dinner.webp" width="792" height="600" alt="An outdoor table set for a private dinner" decoding="async">
+        </picture>
+          <div class="discovery-card-copy">
+            <h3 class="discovery-card-title"><span>Dinner</span> <em>for Two</em></h3>
+            <div class="discovery-rule" aria-hidden="true"></div>
+            <p class="discovery-copy">An evening in the chef’s hands.</p>
+            <a class="discovery-button ds-button" href="experience-romantic-dinner.html" aria-label="Explore Dinner for Two">Explore</a>
+          </div>
+        </article>
+        <article class="discovery-card" id="experience-sunset-aperitif">
+          <picture class="discovery-photo">
+          <source media="(max-width:1024px)" srcset="assets/experiences/v2-sunset-mobile.webp" width="375" height="812">
+          <img src="assets/experiences/v2-sunset.webp" width="792" height="600" alt="Two seats looking out toward San Gimignano at sunset" decoding="async">
+        </picture>
+          <div class="discovery-card-copy">
+            <h3 class="discovery-card-title"><span>Sunset</span> <em>Aperitivo</em></h3>
+            <div class="discovery-rule" aria-hidden="true"></div>
+            <p class="discovery-copy">The hour before dinner.</p>
+            <a class="discovery-button ds-button" href="experience-sunset-aperitif.html" aria-label="Explore Sunset Aperitivo">Explore</a>
+          </div>
+        </article>
       </div>
-    <div data-name="booking-bar" id="n1050" class="layout209">
-            <div data-name="Booking Bar" id="n1051" class="layout210">
-              <button id="booking-toggle" class="ds-button layout27" type="button" aria-controls="booking-fields" aria-expanded="false"><span>Book now</span></button>
-              <div id="booking-fields">
-              <div id="dsI11-2838-11-2545" class="layout16">
-                <div id="dsI11-2838-11-2546" class="layout23">
-                  <button class="date-trigger" type="button" aria-controls="booking-dates" aria-expanded="false">Check In &amp; Check Out</button>
-                  <div data-name="calendar" id="dsI11-2838-11-2684" class="layout19">
-                    <img alt="" src="assets/b0e9e.svg" class="layout11" draggable="false">
-                  </div>
-                </div>
-                <div id="booking-dates" hidden><label>Check in<input type="date" name="arrival"></label><label>Check out<input type="date" name="departure"></label><button type="button">Done</button></div>
-                <div id="dsI11-2838-11-2553" class="layout20">
-                  <div class="layout21">
-                    <img alt="" src="assets/54254.svg" class="layout22" draggable="false">
-                  </div>
-                </div>
-              </div>
-              <div id="dsI11-2838-11-2554" class="layout16">
-                <div id="dsI11-2838-11-2555" class="layout23">
-                  <div id="dsI11-2838-11-2556" class="layout24">
-                    <p id="dsI11-2838-11-2557" class="layout25">
-                      Adults
-                    </p><input type="number" class="booking-count" min="1" step="1" name="adults" aria-label="Adults" placeholder="Type number">
-                  </div>
-                  <div data-name="User-group" id="dsI11-2838-11-2649" class="layout19">
-                    <img alt="" src="assets/87939.svg" class="layout11" draggable="false">
-                  </div>
-                </div>
-                <div id="dsI11-2838-11-2564" class="layout20">
-                  <div class="layout21">
-                    <img alt="" src="assets/54254.svg" class="layout22" draggable="false">
-                  </div>
-                </div>
-              </div>
-              <div id="dsI11-2838-11-2565" class="layout16">
-                <div id="dsI11-2838-11-2566" class="layout23">
-                  <div id="dsI11-2838-11-2567" class="layout24">
-                    <p id="dsI11-2838-11-2568" class="layout25">
-                      Children
-                    </p><input type="number" class="booking-count" min="0" step="1" name="children" aria-label="Children" placeholder="Type number">
-                  </div>
-                  <div data-name="User-group" id="dsI11-2838-11-2661" class="layout19">
-                    <img alt="" src="assets/87939.svg" class="layout11" draggable="false">
-                  </div>
-                </div>
-                <div id="dsI11-2838-11-2575" class="layout20">
-                  <div class="layout21">
-                    <img alt="" src="assets/54254.svg" class="layout22" draggable="false">
-                  </div>
-                </div>
-              </div>
-              <div id="dsI11-2838-11-2576" class="layout16">
-                <div id="dsI11-2838-11-2577" class="layout23">
-                  <div id="dsI11-2838-11-2578" class="layout24">
-                    <p id="dsI11-2838-11-2579" class="layout25">
-                      Rooms
-                    </p><input type="number" class="booking-count" min="1" step="1" name="rooms" aria-label="Rooms" placeholder="Type number">
-                  </div>
-                  <div data-name="Rooms" id="dsI11-2838-11-2667" class="layout19">
-                    <img alt="" src="assets/35161.svg" class="layout11" draggable="false">
-                  </div>
-                </div>
-                <div id="dsI11-2838-11-2589" class="layout20">
-                  <div class="layout21">
-                    <img alt="" src="assets/54254.svg" class="layout22" draggable="false">
-                  </div>
-                </div>
-              </div>
-              </div>
-              <a data-name="Button primary light" id="dsI11-2838-11-2690" class="layout27 ds-button" href="https://www.simplebooking.it/ibe/hotelbooking/search?hid=8435&amp;lang=en">
-                <span id="dsI11-2838-11-2690-11-2325" class="layout211">
-                  Book now
-                </span>
-              </a>
-            </div>
-          </div>
-  </section>
-</div>
-<div class="experience-content">
-  <section class="stay-intro experience-intro" aria-labelledby="experience-intro-title">
-    <h2 id="experience-intro-title"><span>An appetite</span><em>For discovery.</em></h2>
-    <div class="stay-intro-copy">
-      <p>On a truffle hunt, all eyes are on the dog. In a cooking class, it’s the chef’s hands you’ll want to watch. Roll up your sleeves and learn how to tell, by touch alone, when the pasta dough is ready.</p>
-      <p>Down in the cellar, get to know the estate one wine at a time. Or leave the evening open for an aperitivo at sunset and a long dinner for two.</p>
+    </div>
+    <div class="discovery-carousel-controls" aria-label="Carousel controls">
+      <button type="button" data-slide-step="-1" aria-controls="experience-slides" aria-label="Previous slide">
+        <img src="assets/experiences/v2-previous.svg" alt="" width="48" height="48">
+      </button>
+      <output class="discovery-counter" aria-live="polite" aria-atomic="true"><span data-slide-current>1</span> <em>/ 6</em></output>
+      <button type="button" data-slide-step="1" aria-controls="experience-slides" aria-label="Next slide">
+        <img src="assets/experiences/v2-next.svg" alt="" width="48" height="48">
+      </button>
     </div>
   </section>
-  <div class="experience-list">
-      <article class="experience-scene experience-wine" id="experience-wine-tasting" aria-labelledby="title-wine-tasting">
-        <div class="experience-card">
-          <picture class="experience-photo">
-            <source media="(max-width:720px)" srcset="assets/experiences/wine-mobile.jpg" width="311" height="311">
-            <img src="assets/experiences/wine.jpg" alt="A guest tasting wine in the Mormoraia cellar" width="500" height="650" loading="lazy" decoding="async">
-          </picture>
-          <div class="experience-copy">
-            <h2 id="title-wine-tasting">Wine <em>&amp; Cellar</em></h2>
-            <p><strong>The estate, by the glass.</strong></p>
-            <p>Join us at the enoteca for a tailored tasting or wine tour, and take home the bottle you liked best.</p>
-            <a class="ds-button" data-name="Button primary dark" href="https://visit.mormoraia.it/" aria-label="Book: Wine &amp; Cellar">Book</a>
-          </div>
-        </div>
-      </article>
-      <article class="experience-scene experience-cooking" id="experience-cooking-class" aria-labelledby="title-cooking-class">
-        <div class="experience-card">
-          <picture class="experience-photo">
-            <source media="(max-width:720px)" srcset="assets/experiences/cooking-mobile.jpg" width="311" height="311">
-            <img src="assets/experiences/cooking.jpg" alt="Hands shaping fresh pasta during the cooking class" width="650" height="800" loading="lazy" decoding="async">
-          </picture>
-          <div class="experience-copy">
-            <h2 id="title-cooking-class">Cooking <em>Class</em></h2>
-            <p><strong>From antipasto to dessert.</strong></p>
-            <p>Cook alongside our chef and learn how local ingredients become the dishes we serve here. Prepare a menu of traditional recipes, then sit down to enjoy what you’ve made. Take a favourite recipe home for your own table.</p>
-            <a class="ds-button" data-name="Button primary dark" href="https://visit.mormoraia.it/" aria-label="Book: Cooking Class">Book</a>
-          </div>
-        </div>
-      </article>
-      <article class="experience-scene experience-truffle" id="experience-truffle-hunting" aria-labelledby="title-truffle-hunting">
-        <div class="experience-card">
-          <picture class="experience-photo">
-            <source media="(max-width:720px)" srcset="assets/experiences/truffle-mobile.jpg" width="311" height="311">
-            <img src="assets/experiences/truffle.jpg" alt="A truffle hunter showing a fresh truffle to the dog" width="748" height="478" loading="lazy" decoding="async">
-          </picture>
-          <div class="experience-copy">
-            <h2 id="title-truffle-hunting">Truffle <em>Hunting</em></h2>
-            <p><strong>Into the woods with those who know them.</strong></p>
-            <p>Walk the estate’s woodland with a local truffle hunter and dog. Watch for the moment the dog picks up a scent. Afterwards, return to the restaurant to taste the fresh truffles with dishes from the region.</p>
-            <a class="ds-button" data-name="Button primary dark" href="mailto:info@mormoraia.it?subject=Truffle%20Hunting" aria-label="Enquire: Truffle Hunting">Enquire</a>
-          </div>
-        </div>
-      </article>
-      <article class="experience-scene experience-elopement" id="experience-elopement-wedding" aria-labelledby="title-elopement-wedding">
-        <div class="experience-card">
-          <picture class="experience-photo">
-            <source media="(max-width:720px)" srcset="assets/experiences/elopement-mobile.jpg" width="311" height="311">
-            <img src="assets/experiences/elopement.jpg" alt="A floral wedding arch overlooking the countryside" width="650" height="650" loading="lazy" decoding="async">
-          </picture>
-          <div class="experience-copy">
-            <h2 id="title-elopement-wedding">Elopement <em>Wedding</em></h2>
-            <p><strong>A garden ceremony for two.</strong></p>
-            <p>Exchange vows, or renew them, beneath a floral arch in the private garden of the Deluxe Suite, with its own pool. Our celebrant leads the ceremony. Afterwards, the chef prepares dinner for the two of you to enjoy in private.</p>
-            <a class="ds-button" data-name="Button primary dark" href="mailto:info@mormoraia.it?subject=Elopement%20Wedding" aria-label="Enquire: Elopement Wedding">Enquire</a>
-          </div>
-        </div>
-      </article>
-      <article class="experience-scene experience-dinner" id="experience-romantic-dinner" aria-labelledby="title-romantic-dinner">
-        <div class="experience-card">
-          <picture class="experience-photo">
-            <source media="(max-width:720px)" srcset="assets/experiences/dinner-mobile.jpg" width="311" height="311">
-            <img src="assets/experiences/dinner.jpg" alt="An outdoor table set for a private dinner" width="450" height="650" loading="lazy" decoding="async">
-          </picture>
-          <div class="experience-copy">
-            <h2 id="title-romantic-dinner">Dinner <em>for Two</em></h2>
-            <p><strong>An evening in the chef’s hands.</strong></p>
-            <p>Settle in at a table laid for two. The chef’s tasting menu unfolds course by course, with wine to accompany the meal.</p>
-            <a class="ds-button" data-name="Button primary dark" href="mailto:info@mormoraia.it?subject=Dinner%20for%20Two" aria-label="Enquire: Dinner for Two">Enquire</a>
-          </div>
-        </div>
-      </article>
-      <article class="experience-scene experience-sunset" id="experience-sunset-aperitif" aria-labelledby="title-sunset-aperitif">
-        <div class="experience-card">
-          <picture class="experience-photo">
-            <source media="(max-width:720px)" srcset="assets/experiences/sunset-mobile.jpg" width="311" height="311">
-            <img src="assets/experiences/sunset.jpg" alt="Two seats looking out toward San Gimignano at sunset" width="748" height="420" loading="lazy" decoding="async">
-          </picture>
-          <div class="experience-copy">
-            <h2 id="title-sunset-aperitif">Sunset <em>Aperitivo</em></h2>
-            <p><strong>The hour before dinner.</strong></p>
-            <p>Take a seat overlooking the estate. We’ll pour a glass of our wine and bring a selection of small bites as the light fades.</p>
-            <a class="ds-button" data-name="Button primary dark" href="mailto:info@mormoraia.it?subject=Sunset%20Aperitivo" aria-label="Enquire: Sunset Aperitivo">Enquire</a>
-          </div>
-        </div>
-      </article>
-    </div>
-  </div>
   <footer id="n1433" class="site-footer">
         <div class="footer-stage">
           <div class="footer-insignia" aria-hidden="true">

@@ -276,8 +276,11 @@
   new ResizeObserver(updateBackToTop).observe(document.body);
   backToTop.addEventListener('click',()=>{
     stop();
-    const heading = document.getElementById('n993');
-    heading.focus({preventScroll:true});
+    const heading = document.getElementById('n993') ?? document.querySelector('main h1');
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({preventScroll:true});
+    }
     window.scrollTo({top:0,behavior:preference.matches?'instant':'smooth'});
   });
   updateBackToTop();

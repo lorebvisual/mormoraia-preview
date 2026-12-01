@@ -1,0 +1,289 @@
+.discovery-page {
+  --discovery-gutter:clamp(32px,8.333vw,144px);
+  --discovery-button:#000;
+}
+.discovery-heading {
+  margin:0;
+  font:700 clamp(42px,4.2vw,60px)/1.4 Boska,serif;
+  text-transform:uppercase;
+}
+.discovery-heading > * {display:block}
+.discovery-heading em,.discovery-card-title em {font-weight:300}
+.discovery-copy {font:400 16px/1.4 "Satoshi UI",sans-serif;letter-spacing:.04em}
+.discovery-page .discovery-button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:46px;
+  min-width:188px;
+  padding:12px 24px;
+  color:#fff;
+  background:var(--discovery-button);
+  font:400 16px/1.4 "Satoshi UI",sans-serif;
+  letter-spacing:.08em;
+}
+.discovery-page .discovery-button:hover {background:#43505b}
+.discovery-page .discovery-button:focus-visible {outline:1px solid currentColor;outline-offset:4px}
+
+.experience-feature {
+  display:grid;
+  grid-template-areas:"spa title" "copy estate";
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:repeat(2,clamp(480px,46.296vw,864px));
+  align-items:center;
+  overflow:clip;
+}
+.experience-feature-title {grid-area:title;text-align:center;padding:32px}
+.experience-feature-copy {
+  grid-area:copy;
+  display:grid;
+  width:min(calc(100% - 64px),450px);
+  justify-self:center;
+  gap:24px;
+  text-align:center;
+}
+.experience-feature-spa {grid-area:spa}
+.experience-feature-estate {grid-area:estate}
+.experience-feature-frame {position:relative;align-self:stretch}
+.experience-feature-photo {display:block;position:absolute;inset:0;overflow:clip}
+.experience-feature-photo img,.discovery-photo img,.experience-filmstrip img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.discovery-carousel {position:relative;min-width:0}
+.discovery-viewport {overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
+.discovery-viewport::-webkit-scrollbar {display:none}
+.discovery-viewport:focus-visible {outline:1px solid #98897b;outline-offset:-2px}
+.discovery-viewport.is-dragging {cursor:grabbing;scroll-snap-type:none;user-select:none}
+.discovery-viewport.is-dragging a {pointer-events:none}
+.discovery-track {display:flex;position:relative;align-items:stretch}
+.discovery-card {position:relative;flex:none;min-width:0;scroll-snap-align:center}
+.discovery-photo {display:block;overflow:clip}
+.discovery-card-title {margin:0;font:700 48px/1.4 Boska,serif;text-transform:uppercase}
+.discovery-card-copy {display:grid;justify-items:start;gap:16px}
+.discovery-card-copy .discovery-button {margin-top:24px}
+.discovery-rule {display:none;width:96px;height:1px;background:currentColor}
+.discovery-carousel-controls {display:none}
+.discovery-cursor {
+  display:none;
+  position:fixed;
+  z-index:40;
+  width:64px;
+  height:64px;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+.discovery-cursor.is-visible {display:block}
+.discovery-cursor.is-previous {transform:translate(-50%,-50%) rotate(180deg)}
+.discovery-viewport.has-carousel-cursor {cursor:none}
+
+.experience-showcase {
+  --discovery-card-width:min(792px,45.833vw);
+  display:grid;
+  gap:clamp(64px,7.407vw,128px);
+  padding-block:clamp(64px,7.407vw,128px) clamp(100px,14.815vw,256px);
+}
+.experience-showcase > .discovery-heading {text-align:center;padding-inline:24px}
+.experience-showcase .discovery-track {
+  width:max-content;
+  gap:16px;
+  padding-inline:max(0px,calc((100% - var(--discovery-card-width)) / 2));
+}
+.experience-showcase .discovery-card {width:var(--discovery-card-width)}
+.experience-showcase .discovery-photo {aspect-ratio:792 / 600}
+.experience-showcase .discovery-card-copy {margin-top:48px}
+
+.offers-discovery-intro {
+  display:grid;
+  gap:64px;
+  justify-items:center;
+  padding:clamp(96px,9.259vw,160px) var(--discovery-gutter);
+  text-align:center;
+}
+.offers-discovery-intro .discovery-copy {
+  display:grid;
+  width:min(100%,960px);
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(32px,3.7vw,64px);
+  text-align:left;
+}
+.offers-showcase .discovery-card {
+  display:grid;
+  place-items:center;
+  width:100%;
+  min-height:100svh;
+  isolation:isolate;
+  background:#43505b;
+  color:#fff;
+}
+.offers-showcase .discovery-photo {position:absolute;inset:0;z-index:-1}
+.offers-showcase .discovery-card-copy {
+  justify-items:center;
+  gap:clamp(24px,2.778vw,48px);
+  padding:24px;
+  text-align:center;
+}
+.offers-showcase .discovery-card-title {font-size:clamp(60px,5.556vw,96px)}
+.offers-showcase .discovery-card-title > * {display:block}
+.offers-showcase .discovery-card-title .discovery-compact-title {display:none}
+.offers-showcase .discovery-rule {display:block}
+.offers-showcase .discovery-button {background:#fff;color:#000;margin-top:0}
+.offers-showcase .discovery-button:hover {background:#e3e3e3}
+
+.experience-detail-intro {
+  display:grid;
+  justify-items:center;
+  gap:64px;
+  padding:clamp(96px,9.259vw,160px) var(--discovery-gutter);
+}
+.experience-detail-intro .discovery-heading {text-align:center}
+.experience-back {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:2px 6px;
+  border-radius:2px;
+  background:#f5f4f2;
+  color:#798691;
+  font:400 14px/1.6 "Satoshi UI",sans-serif;
+  letter-spacing:.08em;
+}
+.experience-detail-intro > .discovery-copy,.experience-detail-facts {width:min(100%,650px)}
+.experience-detail-facts {display:grid;gap:16px}
+.experience-detail-facts details {padding-bottom:16px;border-bottom:1px solid #e4e6e8}
+.experience-detail-facts summary {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  list-style:none;
+  color:#98897b;
+  cursor:pointer;
+}
+.experience-detail-facts summary::-webkit-details-marker {display:none}
+.experience-detail-facts summary img {rotate:180deg;transition:rotate .4s var(--silk)}
+.experience-detail-facts details[open] summary img {rotate:0deg}
+.experience-detail-facts details > :is(p,ul) {margin:16px 0 0}
+.experience-detail-facts ul {padding-inline-start:24px}
+.experience-detail-facts p a {text-decoration:underline;text-underline-offset:3px}
+.experience-detail-actions {display:flex;align-items:center;gap:64px}
+.experience-packages-link {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:#98897b;
+  font:400 16px/1.4 "Satoshi UI",sans-serif;
+  letter-spacing:.08em;
+}
+.experience-packages-link:hover {text-decoration:underline;text-underline-offset:4px}
+.experience-filmstrip {padding-bottom:clamp(128px,14.815vw,256px)}
+.experience-filmstrip .discovery-viewport {scroll-snap-type:x proximity}
+.experience-filmstrip .discovery-track {width:max-content;align-items:end;gap:clamp(38px,3.704vw,64px)}
+.experience-filmstrip .discovery-frame {flex:none;scroll-snap-align:start;width:clamp(202.64px,17.361vw,300px)}
+.experience-filmstrip .discovery-frame img {height:auto}
+.experience-filmstrip .discovery-frame.is-portrait {width:clamp(180.24px,15.45vw,267px)}
+.experience-filmstrip .discovery-track {margin:0;padding:0;list-style:none}
+
+@media (width > 1024px) {
+  .offers-showcase .discovery-viewport {overflow:visible}
+  .offers-showcase .discovery-track {display:block}
+  .offers-showcase .discovery-card {position:sticky;top:0}
+}
+
+@media (width > 1024px) and (prefers-reduced-motion:no-preference) {
+  .experience-feature-photo {transform:translate3d(0,var(--feature-shift,0px),0)}
+  .experience-feature-photo img {transform:translate3d(0,var(--feature-pan,0px),0) scale(1.22)}
+  .experience-feature-photo.feature-curtain {clip-path:inset(0 100% 0 0);transition:clip-path 1.65s var(--curtain)}
+  .experience-feature-estate .feature-curtain {clip-path:inset(0 0 0 100%)}
+  .experience-feature-photo.feature-curtain.seen {clip-path:inset(0)}
+  .experience-feature .feature-fade,.experience-showcase .discovery-card-enter {opacity:0;transition:opacity 1.12s var(--silk) var(--delay,0s)}
+  .experience-feature .feature-fade.seen,.experience-showcase .discovery-card-enter.seen,.experience-showcase .discovery-card-enter:focus-within {opacity:1}
+  .experience-feature-title .stay-heading-reveal {opacity:1;translate:none}
+}
+
+@media (max-width:1024px) {
+  .discovery-page {--discovery-gutter:32px}
+  .discovery-heading {font-size:min(48px,12.8vw)}
+  .experience-feature {
+    grid-template-areas:"title" "spa" "copy" "estate";
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto;
+    gap:64px;
+    padding:128px var(--discovery-gutter) 64px;
+  }
+  .experience-feature-title {padding:0;text-align:left}
+  .experience-feature-copy {width:100%;justify-self:stretch;text-align:left}
+  .experience-feature-frame {aspect-ratio:311 / 288}
+  .experience-showcase {display:block;padding:0}
+  .experience-showcase > .discovery-heading {display:none}
+  .experience-showcase .discovery-track {width:100%;padding:0;gap:0}
+  .experience-showcase .discovery-card {
+    display:grid;
+    place-items:center;
+    isolation:isolate;
+    width:100%;
+    min-height:100svh;
+    color:white;
+    background:#43505b;
+  }
+  .experience-showcase .discovery-photo {position:absolute;inset:0;z-index:-1;aspect-ratio:auto}
+  .experience-showcase .discovery-rule {display:block}
+  .experience-showcase .discovery-card-copy,.offers-showcase .discovery-card-copy {
+    justify-items:center;
+    gap:24px;
+    margin:0;
+    padding:64px var(--discovery-gutter) 100px;
+    text-align:center;
+  }
+  .experience-showcase .discovery-card-title,.offers-showcase .discovery-card-title {font-size:min(48px,12.8vw)}
+  .experience-showcase .discovery-card-title > * {display:block}
+  .experience-showcase .discovery-card-copy p {max-width:26ch;font-weight:700}
+  .experience-showcase .discovery-button {background:#fff;color:#000;margin:0}
+  .experience-showcase .discovery-button:hover {background:#e3e3e3}
+  .offers-showcase .discovery-card-title .discovery-wide-title {display:none}
+  .offers-showcase .discovery-card-title .discovery-compact-title {display:block}
+  .discovery-carousel-controls {
+    display:flex;
+    position:absolute;
+    inset:auto 32px max(24px,env(safe-area-inset-bottom)) 32px;
+    z-index:2;
+    justify-content:space-between;
+    align-items:center;
+    color:#fff;
+    pointer-events:none;
+  }
+  .discovery-carousel-controls button {
+    padding:0;
+    border:0;
+    background:transparent;
+    cursor:pointer;
+    pointer-events:auto;
+  }
+  .discovery-carousel-controls button img {display:block}
+  .discovery-carousel-controls button:focus-visible {outline:1px solid white}
+  .discovery-counter {font:700 32px/1.4 Boska,serif;letter-spacing:.08em}
+  .discovery-counter em {font-weight:300}
+  .offers-discovery-intro {padding:128px var(--discovery-gutter) 64px;justify-items:start;text-align:left}
+  .offers-discovery-intro .discovery-heading > span {max-width:8ch}
+  .offers-discovery-intro .discovery-copy {grid-template-columns:1fr;gap:24px}
+  .experience-detail-intro {padding:64px var(--discovery-gutter) 128px}
+  .experience-back {font-size:10px}
+  .experience-detail-actions {flex-direction:column;gap:32px;width:min(100%,650px)}
+  .experience-detail-actions .discovery-button {width:100%}
+  .experience-filmstrip {padding-bottom:48px}
+  .experience-filmstrip .discovery-viewport {--strip-inset:32px;scroll-padding-inline:32px}
+  .experience-filmstrip .discovery-track {gap:43.23px}
+}
+
+@media (max-width:1024px) and (prefers-reduced-motion:no-preference) {
+  .experience-feature[data-feature-motion] .experience-feature-photo {scale:var(--feature-scale,.6);transform-origin:center}
+  .experience-feature[data-feature-motion] .experience-feature-copy {opacity:var(--feature-copy-opacity,0)}
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .offers-showcase .discovery-card {position:relative}
+  .discovery-rule.line {scale:1}
+}
