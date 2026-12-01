@@ -558,10 +558,6 @@
 @media (720px < width <= 1024px) {
   #n1020 {flex-direction:row;align-items:flex-start}
   #n1020 > #ds11-3262 {width:167px}
-  .site-footer {--footer-travel:clamp(430px,86svh,975px)}
-}
-@media (max-width:1280px) and (width > 1024px) {
-  .footer-address,.footer-legal-items {flex-wrap:wrap}
 }
 @media (max-width:1024px) {
   .copy-tablet,.copy-small-screen {display:inline}
@@ -579,16 +575,6 @@
   #n1011 {height:900px}
   #n1018 {font-size:min(60px,8.1vw)}
   #n1016 {width:min(92%,690px)}
-  .site-footer {
-    --footer-gap:48px;--footer-gutter:32px;
-    --footer-font:12px;--footer-leading:14px
-  }
-  .footer-information {gap:32px}
-  .footer-contact {flex-wrap:wrap;gap:32px 16px}
-  .footer-company {flex-basis:100%}
-  .footer-legal {flex-direction:column;gap:32px}
-  .footer-legal-items {width:100%;justify-content:space-between;gap:8px}
-  .footer-credit {text-align:left}
 }
 @media (max-width:720px) {
   .copy-tablet,.copy-desktop-tablet {display:none}
@@ -612,38 +598,10 @@
     --photo-mark-width:min(90.667vw,340px);
     --photo-mark-offset:-14.5px;
   }
-  .site-footer {
-    --footer-padding-block:64px;
-    --footer-gap:48px;
-    --footer-row-gap:24px;
-  }
-  .footer-insignia {height:24px}
-  .footer-insignia img {width:47px}
-  .footer-insignia {gap:min(48px,12.8vw)}
-  #n1481.footer-wordmark {width:calc(100% + 5px);height:auto}
-  .site-footer :is(.footer-information,.footer-contact,.footer-legal,.footer-legal-items,.footer-address) {
-    display:grid;grid-template-columns:minmax(0,1fr);align-items:start;justify-content:stretch;min-width:0;
-  }
-  .footer-information,.footer-contact,.footer-legal,.footer-legal-items {gap:var(--footer-row-gap)}
-  .site-footer .footer-address {gap:16px}
-  .site-footer .footer-contact > div {min-width:0}
-  .site-footer :is(.footer-address,.footer-legal-items) {overflow-wrap:anywhere}
-  .footer-separator {display:none}
-  .site-footer::after {display:none}
-  .site-footer .footer-stage {position:relative;top:auto}
-}
-@media (max-width:720px) and (prefers-reduced-motion:no-preference) {
-  .footer-row-entrance {opacity:0}
-  .footer-row-entrance.seen {opacity:1;transition:opacity .65s var(--silk)}
-  .footer-row-entrance:focus-within {opacity:1;transition:none}
 }
 
 @media (max-width:1024px) {
   #n1725 .experience-lead-photo {inset:0;width:100%;height:100%;transform:none}
-  .footer-credit {line-height:15px}
-}
-@media (max-width:720px) {
-  .footer-address {gap:16px}
 }
 
 @media (width > 1024px) {

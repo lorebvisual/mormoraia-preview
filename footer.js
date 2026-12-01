@@ -3,6 +3,7 @@
   const footerStage = footer.firstElementChild;
   const flowFooter = matchMedia('(max-width:720px)');
   const compactFooter = matchMedia('(max-width:1024px)');
+  footer.dataset.footerMotion = '';
   new ResizeObserver(() => {
     footer.style.setProperty('--footer-stage-height', footerStage.getBoundingClientRect().height + 'px');
     scheduleFooter();
@@ -47,12 +48,9 @@
       });
     };
   }
-  const drawFooter = createWordmark(node(1481));
-  const footerRows = [...footer.querySelectorAll('[data-footer-row]')].map(row => {
-    reveal(row, 0, 'footer-row-entrance');
-    const previous = row.previousElementSibling;
-    return {row, separator: previous?.matches('.footer-legal-items > .footer-separator') ? previous : null};
-  });
+  const drawFooter = createWordmark(footer.querySelector('.footer-wordmark'));
+  const footerRows = [...footer.querySelectorAll('[data-footer-row]')];
+  const desktopRows = [0, 0, 1, 1, 2];
   let footerProgress, footerTarget, footerFrame = 0, footerTime = 0;
   function paintFooter(progress) {
     const compact = compactFooter.matches;
@@ -64,16 +62,10 @@
     const wordmarkProgress = clamp((progress - wordmarkStart) / (compact ? .49 : .32));
     footer.style.setProperty('--footer-wordmark', phase(progress, wordmarkStart, compact ? .32 : .34));
     drawFooter(wordmarkProgress);
-    footer.style.setProperty('--footer-upper-rule', compact ? phase(progress, .60, .68) : phase(progress, .58, .66));
-    footer.style.setProperty('--footer-lower-rule', phase(progress, .93, 1));
-    if (!flowFooter.matches) {
-      footerRows.forEach(({row, separator}, index) => {
-        const start = .63 + index * .026;
-        const opacity = phase(progress, start, start + .13);
-        row.style.setProperty('--footer-row', opacity);
-        separator?.style.setProperty('--footer-row', opacity);
-      });
-    }
+    footerRows.forEach((row, index) => {
+      const start = compact ? .60 + index * .07 : .63 + desktopRows[index] * .10;
+      row.style.setProperty('--footer-row', phase(progress, start, start + .12));
+    });
   }
 
   // Keep the footer sequence legible after a fast flick, including in reverse.
@@ -93,7 +85,7 @@
     const mobile = flowFooter.matches;
     const lead = viewHeight * (mobile ? .90 : .70);
     // Extend the opening across the footer's entry while preserving native touch scroll.
-    const finish = mobile ? viewHeight * .07 : viewHeight - footer.offsetHeight + 1;
+    const finish = viewHeight - footer.offsetHeight + 1;
     footerTarget = reduce.matches ? 1 : clamp((lead - bounds.top) / Math.max(1, lead - finish));
     if (footerProgress === undefined || reduce.matches) {
       cancelAnimationFrame(footerFrame);
@@ -115,6 +107,7 @@
   }
   addEventListener('scroll', scheduleFooter, {passive:true});
   addEventListener('resize', scheduleFooter);
+  addEventListener('pageshow', scheduleFooter);
   function refreshFooterLayout() {
     paintFooter(footerProgress);
     scheduleFooter();

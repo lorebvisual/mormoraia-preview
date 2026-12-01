@@ -238,7 +238,6 @@
     background: white;
   }
 
-  .palagio-page .site-footer {background: white}
   .palagio-page :is(.room-position, .gallery-cursor) {display: none}
   .palagio-page .room-scene {background: transparent}
   .palagio-mobile-photo-link {cursor: pointer}

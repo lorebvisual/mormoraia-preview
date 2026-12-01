@@ -45,6 +45,8 @@
   const stage = document.querySelector('.room-detail-stage');
   const gallery = document.getElementById('room-photos');
   const template = document.getElementById('room-photo-template');
+  const footer = document.querySelector('.site-footer');
+  const mobileBooking = document.querySelector('.room-detail-book');
   const description = stage.querySelector('.room-detail-description');
   const bookingSubject = encodeURIComponent(`Il Palagio early access – ${room.name}`);
 
@@ -71,7 +73,7 @@
   gallery.append(...figures);
   const photoFrames = gallery.querySelectorAll('.room-detail-photo-image');
 
-  for (const part of document.querySelectorAll('.room-detail-explore, .room-detail-specs, .room-detail-gallery, .room-detail-book')) {
+  for (const part of document.querySelectorAll('.room-detail-explore, .room-detail-specs, .room-detail-gallery')) {
     part.hidden = false;
   }
   stage.classList.add('ready');
@@ -85,6 +87,7 @@
     const viewportHeight = innerHeight;
     const progress = clamp((viewportHeight - gallery.getBoundingClientRect().top) / (viewportHeight * .92));
     stage.style.setProperty('--room-scroll-progress', progress.toFixed(3));
+    mobileBooking.hidden = footer.getBoundingClientRect().top < viewportHeight;
     if (!reduceMotion.matches) paintPalagioParallax(photoFrames, viewportHeight);
   }
 
