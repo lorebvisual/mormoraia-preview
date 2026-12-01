@@ -86,29 +86,35 @@
     const track = root.querySelector('.discovery-track');
     const slides = [...track.children];
     const isFilmstrip = root.classList.contains('experience-filmstrip');
+    const isExperienceShowcase = root.classList.contains('experience-showcase');
+    const loops = isFilmstrip || isExperienceShowcase;
     const stackedOnDesktop = root.classList.contains('offers-showcase');
     const counter = root.querySelector('[data-slide-current]');
     const finePointer = matchMedia('(hover:hover) and (pointer:fine)');
     let index = 0, requested = null, settleTimer = 0, pointer = null;
     let cursor = null, lastWidth = 0;
 
-    function cloneSlides() {
+    function cloneSlides(side) {
       return slides.map(slide => {
         const clone = slide.cloneNode(true);
-        clone.inert = true;
+        clone.removeAttribute('id');
         clone.setAttribute('aria-hidden', 'true');
+        clone.classList.remove('discovery-card-enter');
+        clone.classList.add('discovery-loop-copy', side);
+        clone.querySelectorAll('a,button').forEach(control => { control.tabIndex = -1; });
         return clone;
       });
     }
-    if (isFilmstrip) {
-      track.prepend(...cloneSlides());
-      track.append(...cloneSlides());
+    if (loops) {
+      track.prepend(...cloneSlides('is-leading'));
+      track.append(...cloneSlides('is-trailing'));
     }
+    root.classList.toggle('is-centered-opening', isExperienceShowcase);
     const frames = [...track.children];
     const stacked = () => stackedOnDesktop && desktopBooking.matches;
     const fullscreen = () => !isFilmstrip && !desktopBooking.matches;
-    const logicalIndex = frame => isFilmstrip ? (frame + slides.length) % slides.length : frame;
-    const originalFrame = slide => slide + (isFilmstrip ? slides.length : 0);
+    const logicalIndex = frame => loops ? frame % slides.length : frame;
+    const originalFrame = slide => slide + (loops ? slides.length : 0);
 
     function positions() {
       const box = viewport.getBoundingClientRect();
@@ -137,10 +143,11 @@
       const frame = frameAtCurrentPosition();
       requested = null;
       updateSlide(logicalIndex(frame));
-      if (isFilmstrip && frame !== originalFrame(index)) moveTo(originalFrame(index), true);
+      if (loops && frame !== originalFrame(index)) moveTo(originalFrame(index), true);
     }
     function advance(direction) {
       if (stacked()) return;
+      root.classList.remove('is-centered-opening');
       const previous = requested ?? frameAtCurrentPosition();
       const candidate = previous + direction;
       requested = (candidate + frames.length) % frames.length;
@@ -149,6 +156,7 @@
     function selectHash() {
       const target = slides.findIndex(slide => slide.id && '#' + slide.id === location.hash);
       if (target === -1 || stacked()) return;
+      if (target !== 0) root.classList.remove('is-centered-opening');
       updateSlide(target);
       moveTo(originalFrame(target), true);
     }
@@ -166,7 +174,9 @@
         sync();
         return;
       }
-      updateSlide(logicalIndex(frameAtCurrentPosition()));
+      const current = frameAtCurrentPosition();
+      if (current !== originalFrame(0)) root.classList.remove('is-centered-opening');
+      updateSlide(logicalIndex(current));
       clearTimeout(settleTimer);
       settleTimer = setTimeout(settle, 145);
     }, {passive:true});
@@ -185,10 +195,14 @@
       const box = viewport.getBoundingClientRect();
       return x < box.left + box.width / 2 ? -1 : 1;
     }
+    function onPhoto(target) {
+      return target.closest(isFilmstrip ? '.discovery-frame img' : '.discovery-photo');
+    }
     function hideCursor() {
       cursor?.classList.remove('is-visible');
       viewport.classList.remove('has-carousel-cursor');
     }
+    addEventListener('scroll', hideCursor, {passive:true});
     viewport.addEventListener('pointerdown', event => {
       requested = null;
       if (event.pointerType !== 'mouse' || event.button !== 0 || stacked() || event.target.closest('a,button')) return;
@@ -207,7 +221,7 @@
         hideCursor();
         return;
       }
-      if (!desktopBooking.matches || !finePointer.matches || event.target.closest('a,button')) {
+      if (!desktopBooking.matches || !finePointer.matches || !onPhoto(event.target)) {
         hideCursor();
         return;
       }
@@ -226,7 +240,8 @@
     });
     function releasePointer(event) {
       if (pointer?.id !== event.pointerId) return;
-      const wasClick = !pointer.dragging && Math.abs(event.clientY - pointer.y) < 6 && event.type === 'pointerup';
+      const wasClick = !pointer.dragging && Math.abs(event.clientY - pointer.y) < 6 &&
+        event.type === 'pointerup' && onPhoto(event.target);
       pointer = null;
       viewport.classList.remove('is-dragging');
       if (wasClick && desktopBooking.matches) advance(cursorDirection(event.clientX));
@@ -241,7 +256,7 @@
 
     desktopBooking.addEventListener('change', () => { hideCursor();sync(); });
     new ResizeObserver(() => { if (viewport.clientWidth !== lastWidth) sync(); }).observe(viewport);
-    if (root.classList.contains('experience-showcase')) {
+    if (isExperienceShowcase) {
       addEventListener('hashchange', selectHash);
       addEventListener('experience-select', selectHash);
     }

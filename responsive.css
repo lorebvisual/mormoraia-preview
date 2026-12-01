@@ -503,36 +503,35 @@
   #n1143 > p:first-child,#n1161 > p:first-child {font-weight:500}
   #n1143 .layout62,#n1161 .layout62 {font-size:32px}
 
-  #n1139.stay-mobile-curtains > .reveal {opacity:1;translate:none;transition:none}
-  .stay-mobile-curtains :is(#n1141,#n1159) {
-    height:350px;
+  #n1139.stay-compact-motion > .reveal {opacity:1;translate:none;transition:none}
+  .stay-compact-motion :is(#n1141,#n1159) {
     --stay-video-height:650px;
-    --stay-curtain-inset:inset(0 100% 0 0);
-    --stay-curtain-hold:1.06s;
-    --stay-stretch-time:.84s;
+    --stay-curtain-edge:calc(100% * (1 - var(--stay-entry-progress,0)));
+    --stay-curtain-inset:inset(0 var(--stay-curtain-edge) 0 0);
+    height:calc(350px + 300px * var(--stay-entry-progress,0));
+    overflow-anchor:none;
   }
-  .stay-mobile-curtains #n1159 {--stay-curtain-inset:inset(0 0 0 100%)}
-  .stay-mobile-curtains :is(#n1142,#n1160) {visibility:hidden}
-  .stay-mobile-curtains .stay-media {
-    inset:0 0 auto;height:var(--stay-video-height);
-    opacity:0;clip-path:var(--stay-curtain-inset);
+  .stay-compact-motion #n1159 {--stay-curtain-inset:inset(0 0 0 var(--stay-curtain-edge))}
+  .stay-compact-motion :is(#n1142,#n1160) {visibility:hidden}
+  .stay-compact-motion .stay-media {
+    inset:0 0 auto;
+    height:var(--stay-video-height);
+    opacity:min(1,calc(2 * var(--stay-entry-progress,0)));
+    clip-path:var(--stay-curtain-inset);
   }
-  .stay-mobile-curtains :is(#n1143,#n1161) {opacity:0}
-  .stay-mobile-curtains :is(#n1143,#n1161) > :is(.reveal,.line) {
+  .stay-compact-motion :is(#n1143,#n1161) {opacity:var(--stay-entry-caption,0)}
+  .stay-compact-motion :is(#n1143,#n1161) > :is(.reveal,.line) {
     opacity:1;translate:none;scale:none;transition:none;
   }
-  .stay-mobile-curtains :is(#n1141,#n1159).curtain-open {
-    height:var(--stay-video-height);
-    transition:height var(--stay-stretch-time) var(--silk) var(--stay-curtain-hold);
+  .stay-compact-motion :is(#n1143,#n1161):focus-within {opacity:1}
+}
+@media (720px < width <= 1024px) and (prefers-reduced-motion:no-preference) {
+  #n1139.stay-compact-motion > .reveal {
+    translate:calc(var(--stay-entry-x,clamp(-128px,-22vw,-64px)) * var(--stay-entry-distance,1)) 0;
+    opacity:calc(1 - var(--stay-entry-distance,1));
+    transition:none;
   }
-  .stay-mobile-curtains .curtain-open .stay-media {
-    opacity:1;clip-path:inset(0);
-    transition:clip-path .94s var(--silk),opacity .65s var(--silk);
-  }
-  .stay-mobile-curtains .curtain-open :is(#n1143,#n1161) {
-    opacity:1;
-    transition:opacity .68s var(--silk) calc(var(--stay-curtain-hold) + var(--stay-stretch-time));
-  }
+  #n1139.stay-compact-motion > .reveal:focus-within {translate:none;opacity:1}
 }
 @media (width > 720px) and (prefers-reduced-motion:no-preference) {
   .stay-detail-fade {opacity:0;translate:0 7px}

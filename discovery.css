@@ -78,7 +78,7 @@
 }
 .discovery-cursor.is-visible {display:block}
 .discovery-cursor.is-previous {transform:translate(-50%,-50%) rotate(180deg)}
-.discovery-viewport.has-carousel-cursor {cursor:none}
+.discovery-viewport.has-carousel-cursor :is(.discovery-photo,.discovery-frame img) {cursor:none}
 
 .experience-showcase {
   --discovery-card-width:min(792px,45.833vw);
@@ -93,8 +93,9 @@
   padding-inline:max(0px,calc((100% - var(--discovery-card-width)) / 2));
 }
 .experience-showcase .discovery-card {width:var(--discovery-card-width)}
-.experience-showcase .discovery-photo {aspect-ratio:792 / 600}
+.experience-showcase .discovery-photo {aspect-ratio:792 / 500}
 .experience-showcase .discovery-card-copy {margin-top:48px}
+.experience-showcase .discovery-card-title a:focus-visible {outline:1px solid currentColor;outline-offset:4px}
 
 .offers-discovery-intro {
   display:grid;
@@ -188,6 +189,7 @@
 .experience-filmstrip .discovery-track {margin:0;padding:0;list-style:none}
 
 @media (width > 1024px) {
+  .experience-showcase.is-centered-opening .discovery-loop-copy.is-leading {visibility:hidden}
   .offers-showcase .discovery-viewport {overflow:visible}
   .offers-showcase .discovery-track {display:block}
   .offers-showcase .discovery-card {position:sticky;top:0}
@@ -205,6 +207,19 @@
 }
 
 @media (max-width:1024px) {
+  .experiences-v2,.offers-hub {scroll-snap-type:y proximity}
+  :is(.experience-showcase,.offers-showcase) {
+    --discovery-screen-height:100vh;
+    height:var(--discovery-screen-height);
+    scroll-snap-align:start;
+  }
+  @supports (height:100dvh) {
+    :is(.experience-showcase,.offers-showcase) {--discovery-screen-height:100dvh}
+  }
+  :is(.experience-showcase,.offers-showcase) .discovery-viewport {height:100%;overflow-y:hidden}
+  :is(.experience-showcase,.offers-showcase) .discovery-track {height:100%}
+  :is(.experience-showcase,.offers-showcase) .discovery-card {height:100%;min-height:0;overflow:hidden}
+  :is(.experiences-v2,.offers-hub) .site-footer {scroll-snap-align:start}
   .discovery-page {--discovery-gutter:32px}
   .discovery-heading {font-size:min(48px,12.8vw)}
   .experience-feature {

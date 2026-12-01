@@ -138,41 +138,40 @@ function setupAccommodations() {
   stayHeadingObserver.observe(stayHeading);
 
   const stayFrames = [node(1141), node(1159)];
-  let residenceWaiting = false;
-  function openStayCurtain(frame) {
-    frame.classList.add('curtain-open');
-    curtainObserver.unobserve(frame);
+  const stayCards = node(1139);
+  let frameRequest = 0;
+  let compactEntries = [];
+  function paintStayEntries() {
+    frameRequest = 0;
+    if (desktopBooking.matches || reduce.matches) return;
+    const height = innerHeight;
+    compactEntries = compactEntries.filter(frame => {
+      const top = frame.getBoundingClientRect().top;
+      // Follow the distance travelled so a fast swipe can finish the whole entrance.
+      const progress = smooth(clamp((height * 1.04 - top) / (height * .5)));
+      const previous = Number(frame.style.getPropertyValue('--stay-entry-progress'));
+      if (progress <= previous) return previous < 1;
+      frame.style.setProperty('--stay-entry-progress', progress);
+      frame.parentElement.style.setProperty('--stay-entry-distance', 1 - progress);
+      frame.style.setProperty('--stay-entry-caption', phase(progress, .64, 1));
+      return progress < 1;
+    });
   }
-  const curtainObserver = new IntersectionObserver(entries => {
-    if (!compact.matches || reduce.matches) return;
-    for (const {target, isIntersecting} of entries) {
-      if (target === stayFrames[0]) {
-        residenceWaiting = isIntersecting && stayIntroCopy.classList.contains('seen') &&
-          stayIntroCopy.getBoundingClientRect().bottom > 0 && Number(getComputedStyle(stayIntroCopy).opacity) < 1;
-        if (residenceWaiting) continue;
-      }
-      if (isIntersecting) openStayCurtain(target);
-    }
-  }, {rootMargin: '0px 0px -14% 0px'});
-  stayIntroCopy.addEventListener('transitionend', event => {
-    if (!residenceWaiting || event.propertyName !== 'opacity') return;
-    residenceWaiting = false;
-    openStayCurtain(stayFrames[0]);
-  });
-  function syncStayCurtains() {
-    const enabled = compact.matches && !reduce.matches;
-    node(1139).classList.toggle('stay-mobile-curtains', enabled);
-    curtainObserver.disconnect();
-    residenceWaiting = false;
-    if (enabled) {
-      for (const frame of stayFrames) {
-        if (!frame.classList.contains('curtain-open')) curtainObserver.observe(frame);
-      }
-    }
+  function scheduleStayEntries() {
+    if (compactEntries.length && !frameRequest) frameRequest = requestAnimationFrame(paintStayEntries);
   }
-  compact.addEventListener('change', syncStayCurtains);
-  reduce.addEventListener('change', syncStayCurtains);
-  syncStayCurtains();
+  function syncStayEntries() {
+    const enabled = !desktopBooking.matches && !reduce.matches;
+    stayCards.classList.toggle('stay-compact-motion', enabled);
+    compactEntries = enabled ? stayFrames.slice() : [];
+    scheduleStayEntries();
+  }
+  desktopBooking.addEventListener('change', syncStayEntries);
+  reduce.addEventListener('change', syncStayEntries);
+  addEventListener('scroll', scheduleStayEntries, {passive:true});
+  addEventListener('resize', scheduleStayEntries);
+  addEventListener('pageshow', scheduleStayEntries);
+  syncStayEntries();
   for (const details of [node(1148), document.getElementById('ds11-3180')]) {
     [...details.children].forEach((item, index) =>
       reveal(item, .12 + index * .18, 'stay-detail-fade', details));
