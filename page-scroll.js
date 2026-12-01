@@ -220,6 +220,7 @@
   });
 
   const backToTop = document.getElementById('back-to-top');
+  const footer = document.querySelector('.site-footer');
   const ring = backToTop.querySelector('.back-to-top-ring');
   let rotation = null;
   function syncRotation(visible) {
@@ -252,7 +253,8 @@
     return false;
   }
   function updateBackToTop() {
-    const visible = scrollY >= innerHeight;
+    const visible = scrollY >= innerHeight &&
+      footer.getBoundingClientRect().top >= backToTop.getBoundingClientRect().bottom;
     backToTop.classList.toggle('visible',visible);
     backToTop.inert = !visible;
     syncRotation(visible);
