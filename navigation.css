@@ -372,10 +372,8 @@
   .mast-dropdown-title {
     flex:none;
     margin:0;
-    margin-inline-end:-.08em;
     font:700 clamp(38px,3.704vw,64px)/normal Boska,serif;
-    letter-spacing:.08em;
-    text-transform:uppercase;
+    letter-spacing:normal;
   }
   .mast-dropdown-title:hover {color:var(--menu-selected)}
   .mast-dropdown-links {
