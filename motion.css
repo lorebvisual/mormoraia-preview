@@ -129,20 +129,44 @@ html{--u:calc(100vw / 860)}#n1780{gap:64px}
 }
 .panel-mask.seen::before{transform:scaleX(1)}
 @media (width > 1024px) and (prefers-reduced-motion:no-preference) {
-  :is(#n1758,#n1762).section-enter {transition:opacity .62s var(--silk)}
-  .editorial-panel::before {transition:transform .62s var(--silk)}
-  .editorial-panel:focus-within::before {transform:scaleX(1)}
-  .editorial-panel > .reveal {
-    translate:0 6px;
-    transition:opacity .62s var(--silk) .08s,translate .62s var(--silk) .08s;
+  :is(#n1758,#n1762).section-enter {transition:opacity .85s var(--silk)}
+  .panel-sequence.panel-mask {
+    --panel-curtain-duration:1.2s;
+    --panel-copy-delay:1.1s;
+    --panel-copy-duration:.86s;
   }
-  .editorial-panel > .reveal:first-child {
-    clip-path:inset(0 0 100%);
-    transition-property:opacity,translate,clip-path;
-    transition-duration:.62s,.62s,var(--detail-fade-duration);
+  .stay-page .panel-sequence.panel-mask {
+    --panel-curtain-duration:1.1s;
+    --panel-copy-delay:.96s;
+    --panel-copy-duration:.84s;
   }
-  .editorial-panel > .reveal:is(.seen,:focus-within) {opacity:1;translate:none;clip-path:inset(0)}
-  .editorial-panel:focus-within > .reveal {opacity:1;translate:none;clip-path:inset(0);transition-delay:0s}
+  .panel-sequence.panel-mask[data-panel-fast] {
+    --panel-curtain-duration:1s;
+    --panel-copy-delay:.86s;
+    --panel-copy-duration:.8s;
+  }
+  .panel-sequence.panel-mask::before {transition:transform var(--panel-curtain-duration) var(--curtain)}
+  .panel-sequence.panel-mask:not(.seen) > * {opacity:0}
+  .panel-sequence.panel-mask > .reveal:not(.ds-button,.ds-text-link) {transition:none}
+  .panel-sequence.panel-mask.seen > * {
+    --panel-copy-in:panel-copy-in var(--panel-copy-duration) var(--silk) var(--panel-copy-delay) backwards;
+    animation:var(--panel-copy-in);
+  }
+  :is(.editorial-panel,.offer-module .room-panel).panel-sequence.seen > :first-child {
+    animation:var(--panel-copy-in),panel-title-in .76s var(--silk) var(--panel-copy-delay) backwards;
+  }
+  .panel-sequence.panel-mask:focus-within::before {transform:scaleX(1);transition-duration:0s}
+  .panel-sequence.panel-mask:focus-within > * {opacity:1!important;translate:none!important;clip-path:none!important}
+
+  @keyframes panel-copy-in {
+    from {opacity:0;translate:0 6px}
+    to {opacity:1;translate:none}
+  }
+  /* Include italic overhang during the reveal, then release the clip entirely. */
+  @keyframes panel-title-in {
+    from {clip-path:inset(-12px -24px calc(100% + 12px))}
+    to {clip-path:inset(-12px -24px)}
+  }
 }
 .intro-photo-slot{overflow:clip}
 #n1336.mask-right{

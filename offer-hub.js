@@ -1,17 +1,15 @@
 (() => {
-  const layouts = [...document.querySelectorAll('.offer-module')].map(module => ({
-    module,
-    slot:module.querySelector('.room-panel-slot'),
-    media:module.querySelector('.offer-module-media'),
-    panelProgress:0,
-    photoProgress:0
-  }));
+  const layouts = [...document.querySelectorAll('.offer-module')].map(module => {
+    const slot = module.querySelector('.room-panel-slot');
+    const panel = slot.firstElementChild;
+    panel.classList.add('panel-mask', 'panel-sequence');
+    return {module, slot, panel, media:module.querySelector('.offer-module-media'), photoProgress:0};
+  });
   const separator = document.querySelector('.offer-separator');
 
   const targets = new Map();
   for (const layout of layouts) {
     const {slot,media} = layout;
-    slot.firstElementChild.classList.add('panel-mask');
     targets.set(slot,layout);
     targets.set(media,layout);
   }
@@ -39,25 +37,23 @@
     if (reduce.matches) return;
     const height = window.visualViewport?.height || innerHeight;
     if (desktopBooking.matches) {
-      const updates = layouts.filter(layout => layout.panelProgress < 1 || layout.photoProgress < 1)
+      const opening = document.documentElement.hasAttribute('data-site-opening');
+      const updates = layouts.filter(layout => !layout.panel.classList.contains('seen') || layout.photoProgress < 1)
         .map(layout => {
-          const panelTop = layout.slot.getBoundingClientRect().top;
+          const panelTop = opening || layout.panel.classList.contains('seen')
+            ? Infinity
+            : layout.slot.getBoundingClientRect().top;
           const photoTop = layout.media.getBoundingClientRect().top;
           return {
             layout,
-            panel:Math.max(layout.panelProgress, clamp((height * .98 - panelTop) / (height * .50))),
+            panelTop,
             photo:Math.max(layout.photoProgress, phase(photoTop, height * .98, height * .58))
           };
         });
-      for (const {layout,panel,photo} of updates) {
-        if (panel !== layout.panelProgress) {
-          layout.panelProgress = panel;
-          layout.slot.style.setProperty('--offer-panel-progress', panel);
-          if (panel >= .12 && !layout.slot.hasAttribute('data-panel-visible')) {
-            const duration = Math.round(620 - 160 * phase(panel, .12, 1));
-            layout.slot.style.setProperty('--offer-copy-duration', duration + 'ms');
-            layout.slot.dataset.panelVisible = '';
-          }
+      for (const {layout,panelTop,photo} of updates) {
+        if (panelTop <= height * .94) {
+          layout.panel.toggleAttribute('data-panel-fast', panelTop < height * .35);
+          layout.panel.classList.add('seen');
         }
         if (photo !== layout.photoProgress) {
           layout.photoProgress = photo;
@@ -98,5 +94,6 @@
   addEventListener('pageshow', schedule);
   window.visualViewport?.addEventListener('resize', schedule);
   document.fonts.ready.then(schedule);
+  afterSiteOpening(schedule);
   sync();
 })();
