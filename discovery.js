@@ -1,6 +1,8 @@
 (() => {
   const main = node(1780);
-  presentHero(main);
+  const feature = main.querySelector('.experience-feature');
+  const openingImage = feature?.querySelector('.experience-feature-spa img');
+  presentHero(main, compact.matches ? openingImage?.currentSrc : undefined);
 
   function revealHeading(heading, delay = 0, trigger = heading) {
     [...heading.children].forEach((line, index) => {
@@ -29,7 +31,6 @@
     observer.observe(copy);
   }
 
-  const feature = main.querySelector('.experience-feature');
   if (feature) {
     const title = feature.querySelector('.experience-feature-title');
     const copy = feature.querySelector('.experience-feature-copy');

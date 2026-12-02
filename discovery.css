@@ -371,13 +371,46 @@
 }
 
 @media (max-width:720px) and (prefers-reduced-motion:no-preference) {
+  .experience-feature {
+    --experience-title-duration:.96s;
+    --experience-title-stagger:.14s;
+    --experience-opening-photo-delay:calc(var(--experience-title-duration) + var(--experience-title-stagger));
+    --experience-photo-offset-y:-56px;
+  }
+  .experience-feature-title > .stay-heading-reveal {
+    --experience-title-offset:calc(-1 * var(--stay-heading-travel));
+    opacity:0;
+    translate:var(--experience-title-offset) 0;
+    transition:none;
+  }
+  .experience-feature-title > .stay-heading-reveal + .stay-heading-reveal {
+    --experience-title-offset:var(--stay-heading-travel);
+    --experience-title-delay:var(--experience-title-stagger);
+  }
+  .entered .experience-feature-title > .stay-heading-reveal {
+    animation:experience-title-slide var(--experience-title-duration) var(--silk) var(--experience-title-delay,0s) both,
+              hero-fade .78s var(--silk) var(--experience-title-delay,0s) both;
+  }
+  @keyframes experience-title-slide {
+    from {translate:var(--experience-title-offset) 0}
+    to {translate:0 0}
+  }
   .experience-feature-photo.feature-curtain {
     opacity:0;
-    transform:translateY(-56px);
+    transform:translateY(var(--experience-photo-offset-y));
+  }
+  .entered .experience-feature-spa .feature-curtain {
+    animation:experience-opening-photo-slide 1.12s var(--silk) var(--experience-opening-photo-delay) both,
+              hero-fade .94s var(--silk) var(--experience-opening-photo-delay) both;
+  }
+  @keyframes experience-opening-photo-slide {
+    from {transform:translateY(var(--experience-photo-offset-y))}
+    to {transform:translateY(0)}
+  }
+  .experience-feature-estate .feature-curtain {
     transition:opacity .94s var(--silk),transform 1.12s var(--silk);
   }
-  .experience-feature-spa .feature-curtain {transition-delay:.32s}
-  .experience-feature-photo.feature-curtain.seen {opacity:1;transform:none}
+  .experience-feature-estate .feature-curtain.seen {opacity:1;transform:none}
   .experience-feature-word {opacity:0;transition:opacity .58s var(--silk) var(--delay,0s)}
   .experience-words-visible .experience-feature-word {opacity:1}
 
