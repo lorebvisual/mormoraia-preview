@@ -34,6 +34,7 @@
   overflow:clip;
 }
 .experience-feature-title {grid-area:title;text-align:center;padding:32px}
+.experience-mobile-text {display:none}
 .experience-feature-copy {
   grid-area:copy;
   display:grid;
@@ -101,8 +102,8 @@
   gap:16px;
   padding-inline:max(0px,calc((100% - var(--discovery-card-width)) / 2));
 }
-.experience-showcase .discovery-card {width:var(--discovery-card-width)}
-.experience-showcase .discovery-photo {aspect-ratio:792 / 500}
+.experience-showcase .discovery-card {display:flex;flex-direction:column;width:var(--discovery-card-width)}
+.experience-showcase .discovery-photo {order:-1;aspect-ratio:792 / 500}
 .experience-showcase .discovery-card-copy {margin-top:48px}
 .experience-showcase .discovery-card-title a:focus-visible {outline:1px solid currentColor;outline-offset:4px}
 
@@ -323,6 +324,8 @@
 }
 
 @media (max-width:720px) {
+  .experience-wide-text {display:none}
+  .experience-mobile-text {display:inline}
   .experience-feature {
     display:flex;
     flex-direction:column;
@@ -330,25 +333,74 @@
     overflow:visible;
     padding-top:96px;
   }
-  /* Let the image set the frame height before applying the scroll transform. */
+  .experience-feature-title {text-align:center}
+  .experience-feature-copy {display:block}
+  /* Keep the photos in flow so Safari resolves their height from the image. */
   .experience-feature-frame {aspect-ratio:auto}
   .experience-feature-photo {position:static;overflow:visible}
   .experience-feature-photo img {height:auto}
+  .experience-showcase {height:auto;padding:0 var(--discovery-gutter) 128px}
+  .experience-showcase .discovery-viewport {height:auto;overflow:visible;scroll-snap-type:none}
+  .experience-showcase .discovery-track {display:block;height:auto}
+  .experience-showcase .discovery-card {
+    display:flex;
+    height:auto;
+    padding-top:96px;
+    color:#000;
+    background:transparent;
+  }
+  .experience-showcase .discovery-loop-copy,.experience-showcase .discovery-carousel-controls {display:none}
+  .experience-showcase .discovery-card-copy {gap:16px;padding:0 0 32px}
+  .experience-showcase .discovery-card-title a > * {display:block}
+  #experience-wine-tasting .discovery-card-title {line-height:1.2}
+  .experience-showcase .discovery-card-copy p {max-width:none;font-weight:400}
+  .experience-showcase .discovery-button {margin-top:16px;background:var(--discovery-button);color:#fff}
+  .experience-showcase .discovery-button:hover {background:#43505b}
+  .experience-showcase .discovery-photo {order:0;position:static;z-index:auto;overflow:hidden}
+  .experience-showcase .discovery-photo img {height:auto}
   .experience-detail-intro {position:relative;padding-block:96px 64px}
   .experience-back {position:absolute;top:24px;left:24px;padding:2px 4px;background:transparent}
   .experience-back img {width:12px;height:12px}
   .experience-back-prefix {display:inline}
 }
 
-@media (max-width:1024px) and (prefers-reduced-motion:no-preference) {
+@media (720px < width <= 1024px) and (prefers-reduced-motion:no-preference) {
   .experience-feature[data-feature-motion] .experience-feature-photo {transform:scale(var(--feature-scale,.6));transform-origin:center}
   .experience-feature[data-feature-motion] .experience-feature-copy {opacity:var(--feature-copy-opacity,0)}
 }
 
 @media (max-width:720px) and (prefers-reduced-motion:no-preference) {
-  .experience-feature[data-feature-motion] .experience-feature-photo {
-    transform:scale(var(--feature-scale,.444444));
-    transform-origin:top left;
+  .experience-feature-photo.feature-curtain {
+    opacity:0;
+    transform:translateY(-56px);
+    transition:opacity .94s var(--silk),transform 1.12s var(--silk);
+  }
+  .experience-feature-spa .feature-curtain {transition-delay:.32s}
+  .experience-feature-photo.feature-curtain.seen {opacity:1;transform:none}
+  .experience-feature-word {opacity:0;transition:opacity .58s var(--silk) var(--delay,0s)}
+  .experience-words-visible .experience-feature-word {opacity:1}
+
+  .experience-showcase[data-list-motion] .discovery-card-copy > :is(.discovery-card-title,.discovery-copy,.discovery-button) {
+    transition:opacity .72s var(--silk) var(--card-step-delay,0s);
+  }
+  .experience-showcase[data-list-motion] .discovery-card-copy .discovery-copy {--card-step-delay:.25s}
+  .experience-showcase[data-list-motion] .discovery-card-copy .discovery-button {--card-step-delay:.52s}
+  .experience-showcase[data-list-motion] .discovery-rule {
+    transform-origin:center;
+    transition:transform .8s var(--silk);
+  }
+  .experience-showcase[data-list-motion] .discovery-card-copy:not(.experience-copy-visible,:focus-within) > :is(.discovery-card-title,.discovery-copy,.discovery-button) {opacity:0}
+  .experience-showcase[data-list-motion] .discovery-card-copy:not(.experience-copy-visible,:focus-within) .discovery-rule {transform:scaleX(0)}
+  .experience-showcase[data-list-motion] .discovery-card-copy:focus-within > * {transition:none}
+
+  .experience-showcase[data-list-motion] .discovery-photo img {
+    transition:opacity 1s var(--silk),transform 1.12s var(--silk);
+    transition-delay:var(--experience-photo-delay,0s);
+  }
+  .experience-showcase .discovery-card:nth-child(even of .discovery-card:not(.discovery-loop-copy)) {--experience-photo-offset:-64px}
+  .experience-showcase[data-list-motion] .discovery-photo:not(.experience-photo-visible) img {
+    opacity:0;
+    transform:translateX(var(--experience-photo-offset,64px));
   }
 }
 

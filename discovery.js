@@ -8,6 +8,27 @@
     });
   }
 
+  function revealFeatureWords(copy) {
+    let order = 0;
+    for (const sentence of copy.children) {
+      const words = sentence.textContent.split(/(\s+)/).map(part => {
+        if (!part.trim()) return part;
+        const word = document.createElement('span');
+        word.className = 'experience-feature-word';
+        word.textContent = part;
+        word.style.setProperty('--delay', .35 + order++ * .042 + 's');
+        return word;
+      });
+      sentence.replaceChildren(...words);
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < .55) return;
+      copy.classList.add('experience-words-visible');
+      observer.disconnect();
+    }, {rootMargin:'0px 0px -64px 0px',threshold:.55});
+    observer.observe(copy);
+  }
+
   const feature = main.querySelector('.experience-feature');
   if (feature) {
     const title = feature.querySelector('.experience-feature-title');
@@ -20,9 +41,14 @@
     revealHeading(title, 0);
     feature.dataset.featureMotion = '';
 
-    let frameId = 0, lastMobileY = -1;
-    const mobileProgress = frames.map(() => 0);
-    function paintMobileFeature(height) {
+    function syncFeatureWords() {
+      if (compact.matches && !copy.querySelector('.experience-feature-word')) revealFeatureWords(copy);
+    }
+    syncFeatureWords();
+    compact.addEventListener('change', syncFeatureWords);
+
+    let frameId = 0;
+    function paintTabletFeature(height) {
       const y = scrollY;
       const bounds = frames.map(frame => frame.getBoundingClientRect());
       const photoTravel = height * .38;
@@ -31,31 +57,21 @@
       const copyEnd = copyStart + height * .24;
       const estateStart = Math.max(copyEnd - height * .04, y + bounds[1].top - height * .72);
       const starts = [spaStart, estateStart];
-      const mobile = compact.matches;
-      const movingDown = y > lastMobileY;
-      if (mobile) lastMobileY = y;
 
       frames.forEach((frame, index) => {
         const progress = phase(y, starts[index], starts[index] + photoTravel);
-        let scale = .6 + .4 * progress;
-        if (mobile) {
-          if (movingDown) mobileProgress[index] = Math.max(mobileProgress[index], progress);
-          const small = Math.min(1, 128 / bounds[index].height);
-          scale = small + (1 - small) * mobileProgress[index];
-        }
-        frame.style.setProperty('--feature-scale', scale);
+        frame.style.setProperty('--feature-scale', .6 + .4 * progress);
       });
       copy.style.setProperty('--feature-copy-opacity', phase(y, copyStart, copyEnd));
     }
     function paintFeature() {
       frameId = 0;
-      if (reduce.matches) return;
+      if (compact.matches || reduce.matches) return;
       const height = innerHeight;
       const region = feature.getBoundingClientRect();
-      const photosStillGrowing = compact.matches && mobileProgress.some(progress => progress < 1);
-      if (region.top > height || (region.bottom < 0 && !photosStillGrowing)) return;
+      if (region.top > height || region.bottom < 0) return;
       if (!desktopBooking.matches) {
-        paintMobileFeature(height);
+        paintTabletFeature(height);
         return;
       }
       const travel = smooth(clamp(scrollY / (height * .38)));
@@ -76,6 +92,7 @@
     addEventListener('resize', scheduleFeature);
     addEventListener('pageshow', scheduleFeature);
     document.fonts.ready.then(scheduleFeature);
+    compact.addEventListener('change', scheduleFeature);
     desktopBooking.addEventListener('change', scheduleFeature);
     reduce.addEventListener('change', scheduleFeature);
     scheduleFeature();
@@ -114,6 +131,47 @@
   function closestSlide(stops, left) {
     return stops.reduce((nearest, stop, index) =>
       Math.abs(stop - left) < Math.abs(stops[nearest] - left) ? index : nearest, 0);
+  }
+
+  function mountExperienceList(showcase, cards) {
+    const introStart = new WeakMap();
+    const photoCue = 960;
+    const observer = new IntersectionObserver(entries => {
+      if (!compact.matches || reduce.matches) return;
+      for (const {target, isIntersecting, time} of entries) {
+        if (!isIntersecting) continue;
+        const card = target.closest('.discovery-card');
+        if (!introStart.has(card)) {
+          const copy = card.querySelector('.discovery-card-copy');
+          introStart.set(card, time);
+          copy.classList.add('experience-copy-visible');
+          observer.unobserve(copy);
+        }
+        if (!target.matches('.discovery-photo')) continue;
+        // Wait for the text sequence and for the photo to reach the viewport.
+        const delay = Math.max(0, photoCue - (time - introStart.get(card)));
+        target.style.setProperty('--experience-photo-delay', delay + 'ms');
+        target.classList.add('experience-photo-visible');
+        observer.unobserve(target);
+      }
+    }, {rootMargin:'0px 0px -8% 0px'});
+
+    function sync() {
+      const active = compact.matches && !reduce.matches;
+      showcase.toggleAttribute('data-list-motion', active);
+      if (!active) {
+        observer.disconnect();
+        return;
+      }
+      for (const card of cards) {
+        if (!introStart.has(card)) observer.observe(card.querySelector('.discovery-card-copy'));
+        const photo = card.querySelector('.discovery-photo');
+        if (!photo.classList.contains('experience-photo-visible')) observer.observe(photo);
+      }
+    }
+    compact.addEventListener('change', sync);
+    reduce.addEventListener('change', sync);
+    sync();
   }
 
   function mountPageCarousel(root, viewport, slides, updateSlide) {
@@ -207,9 +265,10 @@
     root.classList.toggle('is-centered-opening', isExperienceShowcase);
     const frames = [...track.children];
     const stacked = () => stackedOnDesktop && desktopBooking.matches;
-    const fullscreen = () => !isFilmstrip && !desktopBooking.matches;
+    const experienceList = () => isExperienceShowcase && compact.matches;
+    const fullscreen = () => !isFilmstrip && !desktopBooking.matches && !experienceList();
     const pageCarousel = isExperienceShowcase ? mountPageCarousel(root, viewport, slides, updateSlide) : null;
-    const manualScroll = () => !stacked() && !pageCarousel?.active();
+    const manualScroll = () => !stacked() && !experienceList() && !pageCarousel?.active();
     const logicalIndex = frame => loops ? frame % slides.length : frame;
     const originalFrame = slide => slide + (loops ? slides.length : 0);
 
@@ -241,7 +300,7 @@
       if (loops && frame !== originalFrame(index)) moveTo(originalFrame(index), true);
     }
     function advance(direction) {
-      if (stacked()) return;
+      if (stacked() || experienceList()) return;
       if (pageCarousel?.active()) {
         pageCarousel.select(Math.max(0, Math.min(slides.length - 1, index + direction)));
         return;
@@ -254,7 +313,7 @@
     }
     function selectHash() {
       const target = slides.findIndex(slide => slide.id && '#' + slide.id === location.hash);
-      if (target === -1 || stacked()) return;
+      if (target === -1 || stacked() || experienceList()) return;
       if (target !== 0) root.classList.remove('is-centered-opening');
       if (pageCarousel?.active()) {
         pageCarousel.select(target);
@@ -265,7 +324,7 @@
     }
     function sync() {
       requested = null;
-      viewport.tabIndex = stacked() ? -1 : 0;
+      viewport.tabIndex = stacked() || experienceList() ? -1 : 0;
       updateSlide(index);
       pageCarousel?.sync();
       if (manualScroll()) moveTo(originalFrame(index), true);
@@ -287,7 +346,7 @@
     viewport.addEventListener('scrollend', settle);
     viewport.addEventListener('wheel', () => { requested = null; }, {passive:true});
     viewport.addEventListener('keydown', event => {
-      if (event.defaultPrevented || !['ArrowLeft','ArrowRight'].includes(event.key) || stacked()) return;
+      if (event.defaultPrevented || !['ArrowLeft','ArrowRight'].includes(event.key) || stacked() || experienceList()) return;
       event.preventDefault();
       advance(event.key === 'ArrowLeft' ? -1 : 1);
     });
@@ -370,22 +429,26 @@
       else pageCarousel?.measure();
     }).observe(viewport);
     if (isExperienceShowcase) {
+      compact.addEventListener('change', syncMode);
       reduce.addEventListener('change', syncMode);
       addEventListener('hashchange', selectHash);
       addEventListener('experience-select', selectHash);
+      mountExperienceList(root, slides);
     }
     sync();
     selectHash();
   }
 
   function alignMobileDeckOnEntry(deck) {
+    const isExperienceShowcase = deck.classList.contains('experience-showcase');
     let restingTop, aligned;
     function reset() {
       restingTop = deck.getBoundingClientRect().top;
       aligned = Math.abs(restingTop) <= 1;
     }
     function alignAfterScroll() {
-      if (desktopBooking.matches || reduce.matches || document.documentElement.classList.contains('menu-open') ||
+      if (desktopBooking.matches || (isExperienceShowcase && compact.matches) || reduce.matches ||
+          document.documentElement.classList.contains('menu-open') ||
           (window.visualViewport?.scale ?? 1) > 1) {
         reset();
         return;
@@ -412,6 +475,7 @@
     }
 
     addEventListener('pageshow', reset);
+    compact.addEventListener('change', reset);
     desktopBooking.addEventListener('change', reset);
     reduce.addEventListener('change', reset);
     reset();

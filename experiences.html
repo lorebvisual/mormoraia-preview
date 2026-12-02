@@ -12,9 +12,9 @@
   <link rel="stylesheet" href="responsive.css?v=68">
   <link rel="stylesheet" href="navigation.css?v=17">
   <link rel="stylesheet" href="hubs.css?v=1">
-  <link rel="stylesheet" href="discovery.css?v=8">
+  <link rel="stylesheet" href="discovery.css?v=9">
   <script defer src="entrances.js?v=5"></script>
-  <script defer src="discovery.js?v=8"></script>
+  <script defer src="discovery.js?v=9"></script>
   <script defer src="footer.js?v=6"></script>
   <script defer src="page-scroll.js?v=43"></script>
   <script defer src="navigation.js?v=46"></script>
@@ -108,19 +108,24 @@
 </div>
 <main id="n1780">
   <section class="experience-feature" aria-labelledby="experiences-title">
-    <h1 class="discovery-heading experience-feature-title" id="experiences-title"><span>An appetite</span> <em>For discovery.</em></h1>
+    <h1 class="discovery-heading experience-feature-title" id="experiences-title">
+      <span><span class="experience-wide-text">An appetite</span><span class="experience-mobile-text">Let us</span></span>
+      <em><span class="experience-wide-text">For discovery.</span><span class="experience-mobile-text">Show you</span></em>
+    </h1>
     <div class="experience-feature-frame experience-feature-spa">
       <picture class="experience-feature-photo">
+          <source media="(max-width:720px)" srcset="assets/experiences/hub-spa-mobile.jpg" width="311" height="288">
           <source media="(max-width:1024px)" srcset="assets/experiences/v2-intro-spa-mobile.webp" width="311" height="288">
           <img src="assets/experiences/v2-intro-spa.webp" width="864" height="800" alt="A treatment room at the Mormoraia spa" decoding="async">
         </picture>
     </div>
-    <div class="experience-feature-copy discovery-copy">
-      <p>Beyond the cypresses, the old convent comes into view.</p>
-      <p>Step into the shade of its stone arches, with the olive groves before you and the whole afternoon to yourself.</p>
-    </div>
+    <p class="experience-feature-copy discovery-copy">
+      <span>Beyond the cypresses, the old convent comes into view.</span>
+      <span>Step into the shade of its stone arches, with the olive groves before you and the whole afternoon to yourself.</span>
+    </p>
     <div class="experience-feature-frame experience-feature-estate">
       <picture class="experience-feature-photo">
+          <source media="(max-width:720px)" srcset="assets/experiences/hub-estate-mobile.jpg" width="311" height="288">
           <source media="(max-width:1024px)" srcset="assets/experiences/v2-intro-estate-mobile.webp" width="311" height="288">
           <img src="assets/experiences/v2-intro-estate.webp" width="864" height="800" alt="Mormoraia and the surrounding olive groves" decoding="async">
         </picture>
@@ -128,79 +133,85 @@
   </section>
   <section class="discovery-carousel experience-showcase" aria-label="Find your experience">
     <h2 class="discovery-heading"><span>Find your</span> <em>experience</em></h2>
-    <div id="experience-slides" class="discovery-viewport" role="region" aria-label="Experiences carousel" tabindex="0">
+    <div id="experience-slides" class="discovery-viewport" role="region" aria-label="Experiences" tabindex="0">
       <div class="discovery-track">
         <article class="discovery-card" id="experience-wine-tasting">
-          <picture class="discovery-photo">
-          <source media="(max-width:1024px)" srcset="assets/experiences/v2-wine-mobile.webp" width="375" height="812">
-          <img src="assets/experiences/v2-wine.webp" width="792" height="600" alt="A guest tasting wine in the Mormoraia cellar" decoding="async">
-        </picture>
           <div class="discovery-card-copy">
             <h3 class="discovery-card-title"><a href="experience-wine-tasting.html"><span>Wine</span> <em>&amp; Cellar</em></a></h3>
             <div class="discovery-rule" aria-hidden="true"></div>
             <p class="discovery-copy">The estate, by the glass.</p>
             <a class="discovery-button ds-button" href="experience-wine-tasting.html" aria-label="Explore Wine &amp; Cellar">Explore</a>
           </div>
+          <picture class="discovery-photo">
+            <source media="(max-width:720px)" srcset="assets/experiences/wine-cellar-mobile.jpg" width="311" height="311">
+            <source media="(max-width:1024px)" srcset="assets/experiences/v2-wine-mobile.webp" width="375" height="812">
+            <img src="assets/experiences/v2-wine.webp" width="792" height="600" alt="Wine at the Mormoraia cellar" decoding="async">
+          </picture>
         </article>
         <article class="discovery-card" id="experience-cooking-class">
-          <picture class="discovery-photo">
-          <source media="(max-width:1024px)" srcset="assets/experiences/v2-cooking-mobile.webp" width="375" height="812">
-          <img src="assets/experiences/v2-cooking.webp" width="792" height="600" alt="Hands shaping fresh pasta during the cooking class" decoding="async">
-        </picture>
           <div class="discovery-card-copy">
             <h3 class="discovery-card-title"><a href="experience-cooking-class.html"><span>Cooking</span> <em>Class</em></a></h3>
             <div class="discovery-rule" aria-hidden="true"></div>
             <p class="discovery-copy">From antipasto to dessert.</p>
             <a class="discovery-button ds-button" href="experience-cooking-class.html" aria-label="Explore Cooking Class">Explore</a>
           </div>
+          <picture class="discovery-photo">
+            <source media="(max-width:720px)" srcset="assets/experiences/cooking-mobile.jpg" width="311" height="311">
+            <source media="(max-width:1024px)" srcset="assets/experiences/v2-cooking-mobile.webp" width="375" height="812">
+            <img src="assets/experiences/v2-cooking.webp" width="792" height="600" alt="Hands shaping fresh pasta during the cooking class" decoding="async">
+          </picture>
         </article>
         <article class="discovery-card" id="experience-truffle-hunting">
-          <picture class="discovery-photo">
-          <source media="(max-width:1024px)" srcset="assets/experiences/v2-truffle-mobile.webp" width="375" height="812">
-          <img src="assets/experiences/v2-truffle.webp" width="792" height="600" alt="A truffle hunter showing a fresh truffle to the dog" decoding="async">
-        </picture>
           <div class="discovery-card-copy">
             <h3 class="discovery-card-title"><a href="experience-truffle-hunting.html"><span>Truffle</span> <em>Hunting</em></a></h3>
             <div class="discovery-rule" aria-hidden="true"></div>
-            <p class="discovery-copy">Into the woods with those who know them.</p>
+            <p class="discovery-copy">Into the woods with those<br class="experience-mobile-text"> who know them.</p>
             <a class="discovery-button ds-button" href="experience-truffle-hunting.html" aria-label="Explore Truffle Hunting">Explore</a>
           </div>
+          <picture class="discovery-photo">
+            <source media="(max-width:720px)" srcset="assets/experiences/hub-truffle-mobile.jpg" width="311" height="311">
+            <source media="(max-width:1024px)" srcset="assets/experiences/v2-truffle-mobile.webp" width="375" height="812">
+            <img src="assets/experiences/v2-truffle.webp" width="792" height="600" alt="A truffle hunter showing a fresh truffle to the dog" decoding="async">
+          </picture>
         </article>
         <article class="discovery-card" id="experience-elopement-wedding">
-          <picture class="discovery-photo">
-          <source media="(max-width:1024px)" srcset="assets/experiences/v2-elopement-mobile.webp" width="375" height="812">
-          <img src="assets/experiences/v2-elopement.webp" width="792" height="600" alt="A floral wedding arch overlooking the countryside" decoding="async">
-        </picture>
           <div class="discovery-card-copy">
             <h3 class="discovery-card-title"><a href="experience-elopement-wedding.html"><span>Elopement</span> <em>Wedding</em></a></h3>
             <div class="discovery-rule" aria-hidden="true"></div>
             <p class="discovery-copy">A garden ceremony for two.</p>
             <a class="discovery-button ds-button" href="experience-elopement-wedding.html" aria-label="Explore Elopement Wedding">Explore</a>
           </div>
+          <picture class="discovery-photo">
+            <source media="(max-width:720px)" srcset="assets/experiences/elopement-mobile.jpg" width="311" height="311">
+            <source media="(max-width:1024px)" srcset="assets/experiences/v2-elopement-mobile.webp" width="375" height="812">
+            <img src="assets/experiences/v2-elopement.webp" width="792" height="600" alt="A floral wedding arch overlooking the countryside" decoding="async">
+          </picture>
         </article>
         <article class="discovery-card" id="experience-romantic-dinner">
-          <picture class="discovery-photo">
-          <source media="(max-width:1024px)" srcset="assets/experiences/v2-dinner-mobile.webp" width="375" height="812">
-          <img src="assets/experiences/v2-dinner.webp" width="792" height="600" alt="An outdoor table set for a private dinner" decoding="async">
-        </picture>
           <div class="discovery-card-copy">
             <h3 class="discovery-card-title"><a href="experience-romantic-dinner.html"><span>Dinner</span> <em>for Two</em></a></h3>
             <div class="discovery-rule" aria-hidden="true"></div>
             <p class="discovery-copy">An evening in the chef’s hands.</p>
             <a class="discovery-button ds-button" href="experience-romantic-dinner.html" aria-label="Explore Dinner for Two">Explore</a>
           </div>
+          <picture class="discovery-photo">
+            <source media="(max-width:720px)" srcset="assets/experiences/hub-dinner-mobile.jpg" width="311" height="311">
+            <source media="(max-width:1024px)" srcset="assets/experiences/v2-dinner-mobile.webp" width="375" height="812">
+            <img src="assets/experiences/v2-dinner.webp" width="792" height="600" alt="An outdoor table set for a private dinner" decoding="async">
+          </picture>
         </article>
         <article class="discovery-card" id="experience-sunset-aperitif">
-          <picture class="discovery-photo">
-          <source media="(max-width:1024px)" srcset="assets/experiences/v2-sunset-mobile.webp" width="375" height="812">
-          <img src="assets/experiences/v2-sunset.webp" width="792" height="600" alt="Two seats looking out toward San Gimignano at sunset" decoding="async">
-        </picture>
           <div class="discovery-card-copy">
             <h3 class="discovery-card-title"><a href="experience-sunset-aperitif.html"><span>Sunset</span> <em>Aperitivo</em></a></h3>
             <div class="discovery-rule" aria-hidden="true"></div>
             <p class="discovery-copy">The hour before dinner.</p>
             <a class="discovery-button ds-button" href="experience-sunset-aperitif.html" aria-label="Explore Sunset Aperitivo">Explore</a>
           </div>
+          <picture class="discovery-photo">
+            <source media="(max-width:720px)" srcset="assets/experiences/hub-sunset-mobile.jpg" width="311" height="311">
+            <source media="(max-width:1024px)" srcset="assets/experiences/v2-sunset-mobile.webp" width="375" height="812">
+            <img src="assets/experiences/v2-sunset.webp" width="792" height="600" alt="Two seats looking out toward San Gimignano at sunset" decoding="async">
+          </picture>
         </article>
       </div>
     </div>
