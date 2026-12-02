@@ -95,6 +95,7 @@
 
   .palagio-page .room-panel .ds-button {
     --cta-state-fill:white;
+    --cta-state-text:black;
     padding: 12px clamp(32px, 3.704vw, 64px);
     background: white;
     color: black;

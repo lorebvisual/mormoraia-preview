@@ -1,6 +1,10 @@
 (() => {
   const shell = document.querySelector('.navigation');
   const mast = shell.querySelector('.masthead');
+  const dropdownScrim = document.createElement('div');
+  dropdownScrim.className = 'mast-dropdown-scrim';
+  dropdownScrim.setAttribute('aria-hidden', 'true');
+  mast.before(dropdownScrim);
   const toggle = shell.querySelector('.burger');
   const menu = document.getElementById('estate-menu');
   const page = document.getElementById('n1780');

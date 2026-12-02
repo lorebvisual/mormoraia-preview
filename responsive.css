@@ -76,7 +76,7 @@
   .masthead .sticky-booking {
     display:flex;max-inline-size:0;padding:0;margin-inline-start:calc(-1 * var(--desktop-nav-gap));
     opacity:0;visibility:hidden;overflow:hidden;white-space:nowrap;
-    transition:max-inline-size .5s var(--silk),padding .5s var(--silk),margin-inline-start .5s var(--silk),opacity .35s var(--ease),visibility 0s .5s;
+    transition:max-inline-size .5s var(--silk),padding .5s var(--silk),margin-inline-start .5s var(--silk),opacity .35s var(--ease),visibility 0s .5s,background-color var(--dark-cta-fade),color var(--dark-cta-fade);
   }
   .navigation:not(.is-open) .masthead:is(.scrolled,.masthead-light) .sticky-booking {
     max-inline-size:160px;padding:12px clamp(14px,1.85vw,32px);margin-inline-start:0;

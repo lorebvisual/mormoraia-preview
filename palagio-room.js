@@ -39,7 +39,7 @@
 
   const slug = new URLSearchParams(location.search).get('room');
   const room = rooms.get(slug);
-  document.documentElement.classList.add('page-entered');
+  afterSiteOpening(() => document.documentElement.classList.add('page-entered'));
   if (!room) return;
 
   const stage = document.querySelector('.room-detail-stage');

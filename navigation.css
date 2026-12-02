@@ -316,9 +316,24 @@
 }
 
 /* Desktop header submenus */
-.mast-dropdown {display:none}
+.mast-dropdown,.mast-dropdown-scrim {display:none}
 @media (width > 1024px) {
   .masthead {isolation:isolate}
+  .mast-dropdown-scrim {
+    display:block;
+    position:fixed;
+    inset:0;
+    z-index:50;
+    background:rgb(67 80 91 / .4);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .48s var(--silk);
+  }
+  .navigation:not(.is-open):has(.masthead.dropdown-open) > .mast-dropdown-scrim {
+    opacity:1;
+    pointer-events:auto;
+  }
+  .navigation:has(.masthead.dropdown-open) #back-to-top {z-index:49}
   .quick-links a {font:inherit;letter-spacing:inherit;white-space:nowrap}
   .mast-dropdown {
     position:absolute;
@@ -408,7 +423,7 @@
   .is-open .masthead:not(.scrolled,.masthead-light)::before {visibility:hidden}
 }
 @media (prefers-reduced-motion:reduce) {
-  :is(.estate-menu,.menu-title,.menu-panel,.menu-choices li,.menu-choices a,.mast-dropdown,.mast-dropdown-panel,.mast-dropdown-links li),
+  :is(.estate-menu,.menu-title,.menu-panel,.menu-choices li,.menu-choices a,.mast-dropdown,.mast-dropdown-scrim,.mast-dropdown-panel,.mast-dropdown-links li),
   :is(.menu-title,.menu-items,.masthead:not(.scrolled))::before,
   .menu-layout::after,.menu-panel-clip::after,
   .mast-dropdown-links a::after {transition:none!important}

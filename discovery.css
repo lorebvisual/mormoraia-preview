@@ -102,7 +102,7 @@
   padding-inline:max(0px,calc((100% - var(--discovery-card-width)) / 2));
 }
 .experience-showcase .discovery-card {display:flex;flex-direction:column;width:var(--discovery-card-width)}
-.experience-showcase .discovery-photo {order:-1;aspect-ratio:792 / 500}
+.experience-showcase .discovery-photo {order:-1;aspect-ratio:792 / 420}
 .experience-showcase .discovery-card-copy {margin-top:48px}
 .experience-showcase .discovery-card-title a:focus-visible {outline:1px solid currentColor;outline-offset:4px}
 
@@ -140,7 +140,7 @@
 .offers-showcase .discovery-card-title > * {display:block}
 .offers-showcase .discovery-card-title .discovery-compact-title {display:none}
 .offers-showcase .discovery-rule {display:block}
-.offers-showcase .discovery-button {--cta-state-fill:#e3e3e3;background:#fff;color:#000;margin-top:0}
+.offers-showcase .discovery-button {--cta-state-fill:#e3e3e3;--cta-state-text:#000;background:#fff;color:#000;margin-top:0}
 
 .experience-detail-intro {
   display:grid;
@@ -284,7 +284,7 @@
   .experience-showcase .discovery-card-title,.offers-showcase .discovery-card-title {font-size:min(48px,12.8vw)}
   .experience-showcase .discovery-card-title > * {display:block}
   .experience-showcase .discovery-card-copy p {max-width:26ch;font-weight:700}
-  .experience-showcase .discovery-button {--cta-state-fill:#e3e3e3;background:#fff;color:#000;margin:0}
+  .experience-showcase .discovery-button {--cta-state-fill:#e3e3e3;--cta-state-text:#000;background:#fff;color:#000;margin:0}
   .offers-showcase .discovery-card-title .discovery-wide-title {display:none}
   .offers-showcase .discovery-card-title .discovery-compact-title {display:block}
   .discovery-carousel-controls {
@@ -360,6 +360,7 @@
   .experience-showcase .discovery-card-copy p {max-width:none;font-weight:400}
   .experience-showcase .discovery-button {
     --cta-state-fill:var(--dark-cta-hover);
+    --cta-state-text:var(--dark-cta-hover-text);
     margin-top:16px;background:var(--discovery-button);color:#fff;
   }
   .experience-showcase .discovery-photo {order:0;position:static;z-index:auto;overflow:hidden}
