@@ -12,11 +12,11 @@
   <link rel="stylesheet" href="responsive.css?v=68">
   <link rel="stylesheet" href="navigation.css?v=17">
   <link rel="stylesheet" href="hubs.css?v=1">
-  <link rel="stylesheet" href="offer-detail.css?v=5">
-  <link rel="stylesheet" href="offer-closing.css?v=2">
-  <script defer src="entrances.js?v=5"></script>
-  <script defer src="offer-detail.js?v=3"></script>
-  <script defer src="offer-closing.js?v=2"></script>
+  <link rel="stylesheet" href="offer-detail.css?v=6">
+  <link rel="stylesheet" href="offer-closing.css?v=3">
+  <script defer src="entrances.js?v=6"></script>
+  <script defer src="offer-detail.js?v=4"></script>
+  <script defer src="offer-closing.js?v=3"></script>
   <script defer src="footer.js?v=6"></script>
   <script defer src="page-scroll.js?v=43"></script>
   <script defer src="navigation.js?v=46"></script>
@@ -137,14 +137,19 @@
             <section class="offer-step" id="offer-panel-about">
               <h2 class="offer-step-title">About the experience</h2>
               <div class="offer-step-content">
-                <p>Tuscany is a generous land, streaked with fragrant vineyards and olive groves with intense aromas. At Mormoraia we want you to fully experience this rich heritage with our special Taste of Tuscany package.</p>
                 <p>The offer includes an exclusive stay in Mormoraia's elegant rooms, a dinner with a traditional Tuscan menu, and a tasting of the organic wines and olive oil produced on our farm. To bring the unique scents of our land to you, we offer a special 15% discount on products purchased in the Mormoraia wine shop.</p>
-                <p>Tuscany is an enchanting discovery of authentic aromas and flavors: let yourself be captivated by an unparalleled food and drink experience.</p>
+                <p class="offer-compact-copy">Tuscany is an enchanting discovery of authentic aromas and flavors: let yourself be captivated by an unparalleled food and drink experience.</p>
               </div>
             </section>
             <section class="offer-step" id="offer-panel-includes">
-              <h2 class="offer-step-title">What includes</h2>
-              <div class="offer-step-content">
+              <h2 class="offer-step-title">
+                <span class="offer-step-label">What includes</span>
+                <button class="offer-step-toggle" type="button" aria-controls="offer-content-includes" aria-expanded="true">
+                  What includes
+                  <img src="assets/offers/v3/disclosure-chevron.svg" width="24" height="24" alt="">
+                </button>
+              </h2>
+              <div class="offer-step-content" id="offer-content-includes">
                 <ul class="offer-inclusions">
                   <li><img src="assets/offers/v3/bed.svg" width="24" height="24" alt=""><span>Stay in a room of your choice</span></li>
                   <li><img src="assets/offers/v3/dinner.svg" width="24" height="24" alt=""><span>Dinner for two with a traditional Tuscan menu</span></li>
@@ -155,8 +160,14 @@
               </div>
             </section>
             <section class="offer-step" id="offer-panel-terms">
-              <h2 class="offer-step-title">Terms &amp; conditions</h2>
-              <div class="offer-step-content">
+              <h2 class="offer-step-title">
+                <span class="offer-step-label">Terms &amp; conditions</span>
+                <button class="offer-step-toggle" type="button" aria-controls="offer-content-terms" aria-expanded="false">
+                  Terms &amp; conditions
+                  <img src="assets/offers/v3/disclosure-chevron.svg" width="24" height="24" alt="">
+                </button>
+              </h2>
+              <div class="offer-step-content" id="offer-content-terms">
                 <p>Cancellations are free up to 14 days before arrival.<br>For late cancellations or no-shows, the full room amount will be charged as a penalty.</p>
               </div>
             </section>

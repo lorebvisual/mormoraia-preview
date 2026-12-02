@@ -44,8 +44,14 @@
     frame = 0;
     if (reduce.matches) return;
     if (!letters.length) prepareTitle();
-    const height = window.visualViewport?.height || innerHeight;
-    const progress = clamp((height * .94 - title.getBoundingClientRect().top) / (height * .68));
+    const viewport = window.visualViewport;
+    const height = viewport?.height || innerHeight;
+    const bottom = (viewport?.offsetTop || 0) + height;
+    const bounds = section.getBoundingClientRect();
+    const coverage = Math.min(bounds.height, height * (desktopBooking.matches ? .45 : .5));
+    const pastCoverage = bottom - coverage - bounds.top;
+    const titleInView = bottom - Math.min(64, height * .12) - title.getBoundingClientRect().top;
+    const progress = clamp(Math.min(pastCoverage, titleInView) / (height * .6));
     if (progress === previous) return;
     previous = progress;
 

@@ -122,11 +122,22 @@
 
   const detail = main.querySelector('.experience-detail-intro');
   if (detail) {
+    const copy = detail.querySelector(':scope > .discovery-copy');
+    const facts = detail.querySelector('.experience-detail-facts');
+    const actions = detail.querySelector('.experience-detail-actions');
     reveal(detail.querySelector('.experience-back'), 0, 'reveal', detail);
     revealHeading(detail.querySelector('h1'), .14, detail);
-    reveal(detail.querySelector('.discovery-copy'), 1.05, 'reveal', detail);
-    reveal(detail.querySelector('.experience-detail-facts'), 1.25, 'reveal', detail);
-    reveal(detail.querySelector('.experience-detail-actions'), 1.45, 'reveal', detail);
+    reveal(copy, 1.05, 'reveal', detail);
+    reveal(facts, 1.25, 'reveal', detail);
+    reveal(actions, 1.45, 'reveal', detail);
+    if (typeof revealInOrder === 'function') {
+      revealInOrder([
+        {anchor:detail, after:0},
+        {element:copy, anchor:copy, after:1240},
+        {element:facts, anchor:facts, after:580},
+        {element:actions, anchor:actions, after:580}
+      ], 'experience-intro-fade');
+    }
   }
 
   function closestSlide(stops, left) {

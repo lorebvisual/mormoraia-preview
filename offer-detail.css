@@ -91,9 +91,10 @@
   letter-spacing:.04em;
 }
 .offer-step-title {margin:0;font:700 32px/1.4 Boska,serif;letter-spacing:.04em}
-.offer-step-content {display:grid;gap:24px;margin-block-start:24px}
+.offer-step-content {display:grid;gap:16px;margin-block-start:16px}
+.offer-step-content[hidden],.offer-step-toggle,.offer-compact-copy {display:none}
 .offer-inclusions {display:grid;gap:16px;margin:0;padding:0;list-style:none}
-.offer-inclusions li {display:flex;align-items:flex-start;gap:12px}
+.offer-inclusions li {display:flex;align-items:center;gap:12px;line-height:1.7}
 .offer-inclusions img {flex:none}
 .offer-inclusion-note {font-size:12px;color:#798691}
 .offer-step-photo {display:block;position:relative;min-width:0;background:#a4b1bd}
@@ -108,6 +109,31 @@
     gap:var(--offer-column-gap);
     align-items:start;
   }
+  .offer-page-wide-info .offer-info-stage {
+    grid-template-columns:minmax(0,600fr) minmax(0,748fr);
+    gap:clamp(32px,5.324vw,92px);
+  }
+  #offer-panel-includes {width:min(100%,500px)}
+  .offer-inclusions-tight li + li {line-height:1.4}
+  .offer-info-copy[data-disclosures] .offer-step-label {display:none}
+  .offer-info-copy[data-disclosures] .offer-step-toggle {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    width:100%;
+    padding:0;
+    border:0;
+    background:none;
+    color:inherit;
+    font:inherit;
+    letter-spacing:inherit;
+    text-align:left;
+    cursor:pointer;
+  }
+  .offer-step-toggle:focus-visible {outline:1px solid currentColor;outline-offset:4px}
+  .offer-step-toggle img {flex:none;transition:rotate .35s var(--silk)}
+  .offer-step-toggle[aria-expanded="false"] img {rotate:180deg}
 }
 @media (1024px < width <= 1320px) {
   .offer-page {--offer-gutter:6vw;--offer-column-gap:7vw;--offer-stage-pad:clamp(40px,7.407vw,96px)}
@@ -136,10 +162,13 @@
   .offer-info,.offer-info-stage,.offer-info-gallery {display:contents}
   .offer-info-copy {
     z-index:1;
-    padding:64px max(32px,calc((100% - 560px)/2));
+    padding:64px max(32px,calc((100% - 560px)/2)) 96px;
   }
   .offer-step-title {text-wrap:balance}
-  .offer-info-book {justify-self:stretch;width:100% !important}
+  .offer-step-content {gap:24px;margin-block-start:24px}
+  .offer-wide-copy {display:none}
+  .offer-compact-copy {display:block}
+  .offer-spa-page .offer-step + .offer-step {margin-block-start:16px}
   .offer-step-photo {z-index:1}
   .offer-step-photo img {aspect-ratio:375 / 750}
 }
@@ -158,16 +187,39 @@
   .offer-curtain.seen {clip-path:inset(0)}
   .offer-lead-caption {opacity:0;transition:opacity .85s var(--silk) var(--delay,0s)}
   .offer-lead-caption.seen {opacity:1}
-  .offer-info-entry {
-    opacity:0;
-    transition:opacity .84s var(--silk) var(--delay,0s);
+  .offer-info-entry {opacity:0}
+  .offer-step-title.offer-info-entry {transform:translateX(-20px)}
+  .offer-info-entry:is(.sequence-seen,:focus-within) {
+    opacity:1;
+    transform:none;
+    transition:opacity .58s var(--silk) var(--sequence-delay,0ms);
   }
-  .offer-info-entry .offer-step-title {
-    transform:translateX(-20px);
-    transition:transform .94s var(--silk) var(--delay,0s);
+  .offer-step-title.offer-info-entry:is(.sequence-seen,:focus-within) {
+    transition:opacity .58s var(--silk) var(--sequence-delay,0ms),
+      transform .68s var(--silk) var(--sequence-delay,0ms);
   }
-  .offer-info-entry:is(.seen,:focus-visible) {opacity:1}
-  .offer-info-entry.seen .offer-step-title {transform:none}
+  .offer-info-entry:focus-within,.offer-step-title.offer-info-entry:focus-within {transition-delay:0ms}
+  .offer-disclosure-open {animation:offer-copy-fade .58s var(--silk)}
+  @keyframes offer-copy-fade {
+    from {opacity:0}
+    to {opacity:1}
+  }
+}
+@media (max-width:1024px) and (prefers-reduced-motion:no-preference) {
+  .offer-page-rule.line {scale:0 1;transition:none}
+  .offer-page-rule.line.seen {animation:offer-intro-rule .95s var(--curtain) var(--delay,0s) both}
+  @keyframes offer-intro-rule {
+    from {scale:0 1}
+    to {scale:1}
+  }
+  .offer-compact-intro-fade.offer-intro-cta {opacity:0;transition:none}
+  .offer-compact-intro-fade.offer-intro-cta.sequence-seen {
+    animation:offer-copy-fade .62s var(--silk) var(--sequence-delay,0ms) both;
+  }
+  .offer-compact-intro-fade.offer-intro-cta:focus-visible {
+    animation:none;
+    opacity:1;
+  }
 }
 @media (prefers-reduced-motion:reduce) {
   .offer-page-rule.line {scale:1}

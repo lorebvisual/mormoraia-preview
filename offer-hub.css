@@ -20,7 +20,15 @@
 .offer-module-media img {object-fit:cover}
 .offer-module .room-panel h2 > * {display:block}
 .offer-module .room-panel h2 em {font-weight:300}
-.offer-module .room-panel .ds-button {padding-inline:64px}
+.offer-module .room-panel .ds-button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:46px;
+  padding:12px 64px;
+  background:#000;
+  color:#fff;
+}
 
 @media (max-width:1024px) {
   .offers-hub .offers-discovery-intro {
@@ -65,7 +73,6 @@
   .offer-module .room-panel > p {font-size:16px}
   .offer-module .room-panel .ds-button {
     width:max-content;
-    padding-inline:32px;
     margin-top:10px;
   }
   .offer-module-media {width:100%;height:auto}

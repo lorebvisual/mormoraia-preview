@@ -315,12 +315,37 @@
   .offers-discovery-intro .discovery-heading > span {max-width:8ch}
   .offers-discovery-intro .discovery-copy {grid-template-columns:1fr;gap:24px}
   .experience-detail-intro {padding:64px var(--discovery-gutter) 128px}
+  .experience-detail-intro .discovery-heading {
+    width:calc(100% + 32px);
+    font-size:60px;
+    overflow-wrap:anywhere;
+    text-wrap:balance;
+  }
   .experience-back {font-size:10px}
   .experience-detail-actions {flex-direction:column;gap:32px;width:min(100%,650px)}
   .experience-detail-actions .discovery-button {width:100%}
   .experience-filmstrip {padding-bottom:128px}
   .experience-filmstrip .discovery-viewport {--strip-inset:32px;scroll-padding-inline:32px}
   .experience-filmstrip .discovery-track {gap:43.23px}
+}
+
+@media (max-width:1024px) and (prefers-reduced-motion:no-preference) {
+  .experience-detail-intro > .experience-intro-fade.reveal {
+    opacity:0;
+    translate:none;
+    transition:none;
+  }
+  .experience-detail-intro > .experience-intro-fade.sequence-seen {
+    animation:experience-intro-block-fade .58s var(--silk) var(--sequence-delay,0ms) both;
+  }
+  .experience-detail-intro > .experience-intro-fade:focus-within {
+    animation:none;
+    opacity:1;
+  }
+  @keyframes experience-intro-block-fade {
+    from {opacity:0}
+    to {opacity:1}
+  }
 }
 
 @media (max-width:720px) {

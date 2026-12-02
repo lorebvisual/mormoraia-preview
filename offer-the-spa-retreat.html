@@ -12,11 +12,11 @@
   <link rel="stylesheet" href="responsive.css?v=68">
   <link rel="stylesheet" href="navigation.css?v=17">
   <link rel="stylesheet" href="hubs.css?v=1">
-  <link rel="stylesheet" href="offer-detail.css?v=5">
-  <link rel="stylesheet" href="offer-closing.css?v=2">
-  <script defer src="entrances.js?v=5"></script>
-  <script defer src="offer-detail.js?v=3"></script>
-  <script defer src="offer-closing.js?v=2"></script>
+  <link rel="stylesheet" href="offer-detail.css?v=6">
+  <link rel="stylesheet" href="offer-closing.css?v=3">
+  <script defer src="entrances.js?v=6"></script>
+  <script defer src="offer-detail.js?v=4"></script>
+  <script defer src="offer-closing.js?v=3"></script>
   <script defer src="footer.js?v=6"></script>
   <script defer src="page-scroll.js?v=43"></script>
   <script defer src="navigation.js?v=46"></script>
@@ -109,7 +109,7 @@
 </button>
 </div>
 <main id="n1780">
-  <article class="offer-page" aria-labelledby="offer-title">
+  <article class="offer-page offer-page-wide-info offer-spa-page" aria-labelledby="offer-title">
     <div class="offer-page-intro">
       <a class="offer-back" href="offers.html" aria-label="Back to Stay Packages">
         <picture>
@@ -137,26 +137,39 @@
             <section class="offer-step" id="offer-panel-about">
               <h2 class="offer-step-title">About the experience</h2>
               <div class="offer-step-content">
-                <p>Rediscover your balance with a stay dedicated to well-being. Ride through Chianti on a scenic e-bike tour, indulge in a regenerating treatment, and relax in the wellness area.</p>
-                <p>To complete the experience, a special wellness dinner with a Chef’s tasting menu inspired by balanced, seasonal, and locally sourced cuisine. A getaway in the Tuscan countryside to rediscover the pleasure of feeling good.</p>
+                <p class="offer-wide-copy">Ride through Chianti on a scenic e-bike tour, indulge in a regenerating treatment, and relax in the wellness area. To complete the experience, a special wellness dinner with a Chef’s tasting menu inspired by balanced, seasonal, and locally sourced cuisine.</p>
+                <p class="offer-compact-copy">Ride through Chianti on a scenic e-bike tour, indulge in a regenerating treatment, and relax in the wellness area.</p>
+                <p class="offer-compact-copy">To complete the experience, a special wellness dinner with a Chef’s tasting menu inspired by balanced, seasonal, and locally sourced cuisine. A getaway in the Tuscan countryside to rediscover the pleasure of feeling good.</p>
               </div>
             </section>
             <section class="offer-step" id="offer-panel-includes">
-              <h2 class="offer-step-title">What includes</h2>
-              <div class="offer-step-content">
+              <h2 class="offer-step-title">
+                <span class="offer-step-label">What includes</span>
+                <button class="offer-step-toggle" type="button" aria-controls="offer-content-includes" aria-expanded="true">
+                  What includes
+                  <img src="assets/offers/v3/disclosure-chevron.svg" width="24" height="24" alt="">
+                </button>
+              </h2>
+              <div class="offer-step-content" id="offer-content-includes">
                 <ul class="offer-inclusions">
                   <li><img src="assets/offers/v3/breakfast.svg" width="24" height="24" alt=""><span>Stay with breakfast included</span></li>
                   <li><img src="assets/offers/v3/bicycle.svg" width="24" height="24" alt=""><span>Panoramic e-bike tour</span></li>
                   <li><img src="assets/offers/v3/wellness.svg" width="24" height="24" alt=""><span>25-minute wellness treatment per person</span></li>
-                  <li><img src="assets/offers/v3/dinner.svg" width="24" height="24" alt=""><span>Wellness dinner*</span></li>
+                  <li><img src="assets/offers/v3/dinner.svg" width="24" height="24" alt=""><span>Wellness dinner *</span></li>
                   <li><img src="assets/offers/v3/checkout.svg" width="24" height="24" alt=""><span>Late check-out, subject to availability</span></li>
                 </ul>
                 <p class="offer-inclusion-note">* Chef’s tasting menu, including wines and beverages</p>
               </div>
             </section>
             <section class="offer-step" id="offer-panel-terms">
-              <h2 class="offer-step-title">Terms &amp; conditions</h2>
-              <div class="offer-step-content">
+              <h2 class="offer-step-title">
+                <span class="offer-step-label">Terms &amp; conditions</span>
+                <button class="offer-step-toggle" type="button" aria-controls="offer-content-terms" aria-expanded="false">
+                  Terms &amp; conditions
+                  <img src="assets/offers/v3/disclosure-chevron.svg" width="24" height="24" alt="">
+                </button>
+              </h2>
+              <div class="offer-step-content" id="offer-content-terms">
                 <p>Cancellations are free of charge up to 14 days prior to arrival.<br>In case of late cancellation or no-show, the total amount of the room will be charged as a penalty.</p>
               </div>
             </section>

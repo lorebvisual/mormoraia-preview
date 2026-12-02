@@ -23,6 +23,29 @@ function reveal(element, delay = 0, type = 'reveal', trigger = element) {
   }
   entrances.get(trigger).push(element);
 }
+
+function revealInOrder(cues, type) {
+  let next = 0;
+  let lastStart;
+  const sequenceObserver = new IntersectionObserver(([entry]) => {
+    const bottom = entry.rootBounds?.bottom ?? innerHeight;
+    const now = performance.now();
+    while (next < cues.length && cues[next].anchor.getBoundingClientRect().top < bottom) {
+      const {element, anchor, after} = cues[next++];
+      lastStart = Math.max(now, (lastStart ?? now) + after);
+      if (element) {
+        element.style.setProperty('--sequence-delay', Math.round(lastStart - now) + 'ms');
+        element.classList.add('sequence-seen');
+      }
+      sequenceObserver.unobserve(anchor);
+    }
+  }, {rootMargin:'0px 0px -9% 0px'});
+  for (const {element, anchor} of cues) {
+    element?.classList.add(type);
+    sequenceObserver.observe(anchor);
+  }
+}
+
 function sequence(ids, step, trigger) {
   ids.forEach((id, i) => reveal(node(id), i * step, 'reveal', trigger));
 }

@@ -24,7 +24,7 @@
 .offer-closing h2 > * {display:block}
 .offer-closing h2 em {font-weight:300}
 .offer-closing p {font:400 24px/1.4 "Satoshi UI",sans-serif}
-.offer-closing .offer-closing-cta {
+.offer-closing .offer-closing-cta.ds-button {
   display:inline-flex;
   justify-content:center;
   align-items:center;
@@ -32,6 +32,8 @@
   padding:12px 32px;
   font:400 16px/1.4 "Satoshi UI",sans-serif;
   letter-spacing:.08em;
+  background:#000;
+  color:#fff;
 }
 .offer-detail .offer-closing .offer-closing-cta {padding-inline:clamp(32px,3.7vw,64px)}
 .offer-closing-compact-label {display:none}
