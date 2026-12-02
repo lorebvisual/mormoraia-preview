@@ -20,27 +20,40 @@
     revealHeading(title, 0);
     feature.dataset.featureMotion = '';
 
-    let frameId = 0;
+    let frameId = 0, lastMobileY = -1;
+    const mobileProgress = frames.map(() => 0);
     function paintMobileFeature(height) {
-      const [spa, estate] = frames;
-      const pageTop = element => scrollY + element.getBoundingClientRect().top;
+      const y = scrollY;
+      const bounds = frames.map(frame => frame.getBoundingClientRect());
       const photoTravel = height * .38;
-      const spaStart = Math.max(0, pageTop(spa) - height * .76);
-      const copyStart = Math.max(spaStart + photoTravel * .8, pageTop(copy) - height * .8);
+      const spaStart = Math.max(0, y + bounds[0].top - height * .76);
+      const copyStart = Math.max(spaStart + photoTravel * .8, y + copy.getBoundingClientRect().top - height * .8);
       const copyEnd = copyStart + height * .24;
-      const estateStart = Math.max(copyEnd - height * .04, pageTop(estate) - height * .72);
+      const estateStart = Math.max(copyEnd - height * .04, y + bounds[1].top - height * .72);
+      const starts = [spaStart, estateStart];
+      const mobile = compact.matches;
+      const movingDown = y > lastMobileY;
+      if (mobile) lastMobileY = y;
 
-      // Start the first photo at 60% even when it is already visible on load.
-      spa.style.setProperty('--feature-scale', .6 + .4 * phase(scrollY, spaStart, spaStart + photoTravel));
-      copy.style.setProperty('--feature-copy-opacity', phase(scrollY, copyStart, copyEnd));
-      estate.style.setProperty('--feature-scale', .6 + .4 * phase(scrollY, estateStart, estateStart + photoTravel));
+      frames.forEach((frame, index) => {
+        const progress = phase(y, starts[index], starts[index] + photoTravel);
+        let scale = .6 + .4 * progress;
+        if (mobile) {
+          if (movingDown) mobileProgress[index] = Math.max(mobileProgress[index], progress);
+          const small = Math.min(1, 128 / bounds[index].height);
+          scale = small + (1 - small) * mobileProgress[index];
+        }
+        frame.style.setProperty('--feature-scale', scale);
+      });
+      copy.style.setProperty('--feature-copy-opacity', phase(y, copyStart, copyEnd));
     }
     function paintFeature() {
       frameId = 0;
       if (reduce.matches) return;
       const height = innerHeight;
       const region = feature.getBoundingClientRect();
-      if (region.bottom < 0 || region.top > height) return;
+      const photosStillGrowing = compact.matches && mobileProgress.some(progress => progress < 1);
+      if (region.top > height || (region.bottom < 0 && !photosStillGrowing)) return;
       if (!desktopBooking.matches) {
         paintMobileFeature(height);
         return;
