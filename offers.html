@@ -12,11 +12,14 @@
   <link rel="stylesheet" href="responsive.css?v=68">
   <link rel="stylesheet" href="navigation.css?v=17">
   <link rel="stylesheet" href="hubs.css?v=1">
-  <link rel="stylesheet" href="discovery.css?v=5">
-  <link rel="stylesheet" href="offer-closing.css?v=1">
+  <link rel="stylesheet" href="discovery.css?v=12">
+  <link rel="stylesheet" href="stay.css?v=12">
+  <link rel="stylesheet" href="offer-hub.css?v=1">
+  <link rel="stylesheet" href="offer-closing.css?v=2">
   <script defer src="entrances.js?v=5"></script>
-  <script defer src="discovery.js?v=5"></script>
-  <script defer src="offer-closing.js?v=1"></script>
+  <script defer src="discovery.js?v=10"></script>
+  <script defer src="offer-hub.js?v=1"></script>
+  <script defer src="offer-closing.js?v=2"></script>
   <script defer src="footer.js?v=6"></script>
   <script defer src="page-scroll.js?v=43"></script>
   <script defer src="navigation.js?v=46"></script>
@@ -90,7 +93,7 @@
    </div>
    <div class="menu-panel" id="full-offers" inert aria-hidden="true"><div class="menu-panel-clip"><ul class="menu-choices">
     <li><a href="offer-taste-of-tuscany.html">Taste of Tuscany</a></li>
-    <li><a href="offer-just-the-two-of-you.html">Just the Two of You</a></li>
+    <li><a href="offer-just-the-two-of-you.html">Time for Two</a></li>
     <li><a href="offer-the-spa-retreat.html">The Spa Retreat</a></li>
    </ul></div></div>
   </div>
@@ -110,68 +113,83 @@
 </div>
 <main id="n1780">
   <section class="offers-discovery-intro" aria-labelledby="offers-title">
-    <h1 class="discovery-heading" id="offers-title"><span>Three reasons</span> <em>To stay</em></h1>
+    <h1 class="discovery-heading" id="offers-title"><span>Three<br class="offer-title-compact"> reasons</span> <em>To stay</em></h1>
     <div class="discovery-copy">
-      <p>Come for the food and wine. Settle into your room, taste our organic wines and olive oil, then join us for a dinner of traditional dishes.</p>
-      <p>Perhaps it’s time for just the two of you. Choose a romantic stay together, or give yourself a change of pace with a spa retreat at Mormoraia.</p>
+      <p>Our signature offers pair an overnight stay at Mormoraia with something worth making time for. Each brings everything together in one booking.</p>
+      <p>Choose <em>Taste of Tuscany</em> if you plan your travels around food and wine, <em>Time for Two</em> for a date worth celebrating, or <em>The Spa Retreat</em> for the pleasure of slowing down.</p>
     </div>
   </section>
-  <section class="discovery-carousel offers-showcase" aria-label="Stay packages">
-    <div id="package-slides" class="discovery-viewport" role="region" aria-label="Stay packages" tabindex="0">
-      <div class="discovery-track">
-        <article class="discovery-card">
-          <picture class="discovery-photo">
-          <source media="(max-width:1024px)" srcset="assets/experiences/v2-wine-mobile.webp" width="375" height="812">
-          <img src="assets/experiences/v2-offer-taste.webp" width="1728" height="900" alt="" decoding="async">
-        </picture>
-          <div class="discovery-card-copy">
-            <h2 class="discovery-card-title">
-              <span class="discovery-wide-title">Taste of</span> <em class="discovery-wide-title">Tuscany</em>
-              <span class="discovery-compact-title">Taste</span> <em class="discovery-compact-title">of Tuscany</em>
-            </h2>
-            <div class="discovery-rule" aria-hidden="true"></div>
-            <a class="discovery-button ds-button" href="offer-taste-of-tuscany.html" aria-label="Explore Taste of Tuscany">Explore</a>
+  <div class="offer-separator" aria-hidden="true">
+    <span></span><img src="assets/offers/v3/hub-emblem.svg" width="93" height="48" alt=""><span></span>
+  </div>
+  <div class="room-sequence offer-stack" aria-label="Stay packages">
+    <article class="room-scene offer-module" aria-labelledby="offer-taste-title">
+      <div class="room-scene-body">
+        <div class="room-panel-slot">
+          <div class="room-panel">
+            <h2 id="offer-taste-title" aria-label="Taste of Tuscany"><span>Taste<span class="offer-title-wide"> of</span></span> <em><span class="offer-title-compact">of </span>Tuscany</em></h2>
+            <div class="room-details">
+              <span><img src="assets/offers/v3/hub-drinks.svg" width="22" height="22" alt="">2 / 4 people</span>
+              <span><img src="assets/offers/v3/hub-bed.svg" width="22" height="22" alt="">4 people</span>
+            </div>
+            <p class="offer-module-copy">Spend a night at Mormoraia, taste our organic wines and olive oil, and sit down to a traditional Tuscan dinner. Take a little of the estate home with a 15% discount in the wine shop.</p>
+            <a class="ds-button" data-name="Button primary dark" href="offer-taste-of-tuscany.html" aria-label="Explore Taste of Tuscany"><span>Explore</span></a>
           </div>
-        </article>
-        <article class="discovery-card">
-          <picture class="discovery-photo">
-          <source media="(max-width:1024px)" srcset="assets/experiences/v2-cooking-mobile.webp" width="375" height="812">
-          <img src="assets/experiences/v2-offer-romance.webp" width="1728" height="900" alt="" decoding="async">
-        </picture>
-          <div class="discovery-card-copy">
-            <h2 class="discovery-card-title"><span>Just<br class="discovery-compact-title"> the two</span> <em>of you</em></h2>
-            <div class="discovery-rule" aria-hidden="true"></div>
-            <a class="discovery-button ds-button" href="offer-just-the-two-of-you.html" aria-label="Explore Just the two of you">Explore</a>
-          </div>
-        </article>
-        <article class="discovery-card">
-          <picture class="discovery-photo">
-          <source media="(max-width:1024px)" srcset="assets/experiences/v2-truffle-mobile.webp" width="375" height="812">
-          <img src="assets/experiences/v2-offer-spa.webp" width="1728" height="900" alt="" decoding="async">
-        </picture>
-          <div class="discovery-card-copy">
-            <h2 class="discovery-card-title"><span>Spa</span> <em>Retreat</em></h2>
-            <div class="discovery-rule" aria-hidden="true"></div>
-            <a class="discovery-button ds-button" href="offer-the-spa-retreat.html" aria-label="Explore Spa Retreat">Explore</a>
-          </div>
-        </article>
+        </div>
+        <div class="room-carousel offer-module-media">
+          <picture>
+            <source media="(max-width:1024px)" srcset="assets/offers/v3/hub-taste-mobile.webp" width="390" height="390">
+            <img src="assets/offers/v3/hub-taste.webp" width="1040" height="770" alt="Mormoraia’s wine estate" loading="lazy" decoding="async">
+          </picture>
+        </div>
       </div>
-    </div>
-    <div class="discovery-carousel-controls" aria-label="Carousel controls">
-      <button type="button" data-slide-step="-1" aria-controls="package-slides" aria-label="Previous slide">
-        <img src="assets/experiences/v2-previous.svg" alt="" width="48" height="48">
-      </button>
-      <output class="discovery-counter" aria-live="polite" aria-atomic="true"><span data-slide-current>1</span> <em>/ 3</em></output>
-      <button type="button" data-slide-step="1" aria-controls="package-slides" aria-label="Next slide">
-        <img src="assets/experiences/v2-next.svg" alt="" width="48" height="48">
-      </button>
-    </div>
-  </section>
-  <section class="offer-closing" aria-labelledby="offer-closing-title">
-    <h2 id="offer-closing-title">We have <br class="compact-break">a stay <br class="compact-break">in mind.</h2>
-    <p>What would you like <br class="compact-break">a little more time for?<br>
-      A long dinner, a quiet afternoon, <br class="compact-break">or simply each other.</p>
-  </section>
+    </article>
+    <article class="room-scene offer-module room-scene-right" aria-labelledby="offer-time-title">
+      <div class="room-scene-body">
+        <div class="room-panel-slot">
+          <div class="room-panel">
+            <h2 id="offer-time-title" aria-label="Time for Two"><span>Time</span> <em>for Two</em></h2>
+            <div class="room-details">
+              <span><img src="assets/offers/v3/hub-bed.svg" width="22" height="22" alt="">2 people</span>
+            </div>
+            <p class="offer-module-copy">A bottle of wine awaits in your room. Take your time over a private tasting, then linger over a chef’s tasting menu at a table set just for the two of you.</p>
+            <a class="ds-button" data-name="Button primary dark" href="offer-just-the-two-of-you.html" aria-label="Explore Time for Two"><span>Explore</span></a>
+          </div>
+        </div>
+        <div class="room-carousel offer-module-media">
+          <picture>
+            <img src="assets/offers/v3/hub-time.webp" width="1040" height="770" alt="A table set for two at Mormoraia" loading="lazy" decoding="async">
+          </picture>
+        </div>
+      </div>
+    </article>
+    <article class="room-scene offer-module" aria-labelledby="offer-spa-title" data-offer-sticky>
+      <div class="room-scene-body">
+        <div class="room-panel-slot">
+          <div class="room-panel">
+            <h2 id="offer-spa-title" aria-label="Spa Retreat"><span>Spa</span> <em>Retreat</em></h2>
+            <div class="room-details">
+              <span><img src="assets/offers/v3/hub-towels.svg" width="22" height="22" alt="">2 people</span>
+              <span><img src="assets/offers/v3/hub-bed.svg" width="22" height="22" alt="">2 people</span>
+            </div>
+            <p class="offer-module-copy">Start with an e-bike ride through the countryside, then slow down with a wellness treatment. End the day over a seasonal tasting menu before settling into your room.</p>
+            <a class="ds-button" data-name="Button primary dark" href="offer-the-spa-retreat.html" aria-label="Explore Spa Retreat"><span>Explore</span></a>
+          </div>
+        </div>
+        <div class="room-carousel offer-module-media">
+          <picture>
+            <img src="assets/offers/v3/hub-spa.webp" width="1040" height="770" alt="The wood-lined sauna at Mormoraia" loading="lazy" decoding="async">
+          </picture>
+        </div>
+      </div>
+    </article>
+    <section class="offer-closing" aria-labelledby="offer-closing-title">
+      <h2 id="offer-closing-title"><span>We have</span> <span>a stay</span> <em>in mind.</em></h2>
+      <p>What would you like a little more time for?<br>
+        A long dinner, a quiet afternoon, or simply each other.</p>
+      <a class="offer-closing-cta ds-button" data-name="Button primary dark" href="https://www.simplebooking.it/ibe/hotelbooking/search?hid=8435&amp;lang=en">Book now your stay</a>
+    </section>
+  </div>
   <footer id="n1433" class="site-footer">
         <div class="footer-stage">
           <div class="footer-insignia" aria-hidden="true">

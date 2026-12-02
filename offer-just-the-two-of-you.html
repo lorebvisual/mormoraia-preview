@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A country hideaway for some time alone together.">
-  <title>Just the Two of You | Mormoraia</title>
+  <title>Time for Two | Mormoraia</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="layout.css?v=10">
   <link rel="stylesheet" href="motion.css?v=30">
@@ -12,11 +12,11 @@
   <link rel="stylesheet" href="responsive.css?v=68">
   <link rel="stylesheet" href="navigation.css?v=17">
   <link rel="stylesheet" href="hubs.css?v=1">
-  <link rel="stylesheet" href="offer-detail.css?v=4">
-  <link rel="stylesheet" href="offer-closing.css?v=1">
+  <link rel="stylesheet" href="offer-detail.css?v=5">
+  <link rel="stylesheet" href="offer-closing.css?v=2">
   <script defer src="entrances.js?v=5"></script>
-  <script defer src="offer-detail.js?v=2"></script>
-  <script defer src="offer-closing.js?v=1"></script>
+  <script defer src="offer-detail.js?v=3"></script>
+  <script defer src="offer-closing.js?v=2"></script>
   <script defer src="footer.js?v=6"></script>
   <script defer src="page-scroll.js?v=43"></script>
   <script defer src="navigation.js?v=46"></script>
@@ -90,7 +90,7 @@
    </div>
    <div class="menu-panel" id="full-offers" inert aria-hidden="true"><div class="menu-panel-clip"><ul class="menu-choices">
     <li><a href="offer-taste-of-tuscany.html">Taste of Tuscany</a></li>
-    <li><a href="offer-just-the-two-of-you.html" aria-current="page">Just the Two of You</a></li>
+    <li><a href="offer-just-the-two-of-you.html" aria-current="page">Time for Two</a></li>
     <li><a href="offer-the-spa-retreat.html">The Spa Retreat</a></li>
    </ul></div></div>
   </div>
@@ -111,17 +111,19 @@
 <main id="n1780">
   <article class="offer-page" aria-labelledby="offer-title">
     <div class="offer-page-intro">
-      <a class="offer-back offer-back-wide" href="offers.html" aria-label="Back to Stay packages">
-        <img src="assets/experiences/v2-breadcrumb.svg" alt="" width="16" height="16"> Stay packages
+      <a class="offer-back" href="offers.html" aria-label="Back to Stay Packages">
+        <picture>
+          <source media="(max-width:1024px)" srcset="assets/offers/v3/breadcrumb-arrow.svg">
+          <img src="assets/experiences/v2-breadcrumb.svg" alt="" width="16" height="16">
+        </picture>
+        <span>Stay packages</span>
       </a>
-      <a class="offer-back offer-back-compact" href="experiences.html" aria-label="Back to Experiences">
-        <img src="assets/offers/back.svg" alt="" width="12" height="12"> Experiences
-      </a>
-      <h1 class="offer-page-title" id="offer-title"><span class="offer-title--romance">Just the two</span> <em>of you</em></h1>
+      <h1 class="offer-page-title" id="offer-title"><span>Time</span> <em>for Two</em></h1>
       <div class="offer-page-rule" aria-hidden="true"></div>
-      <a class="offer-package-button ds-button" data-name="Button primary dark" href="https://www.simplebooking.it/ibe2/hotel/8435/package/65778?cur=EUR&amp;lang=EN" aria-label="Get this stay package for Just the two of you">Get this stay package</a>
+      <p class="offer-intro-copy">Treat yourselves to a romantic getaway, live the peace <br class="offer-intro-wide-break">of the vineyards in an intimate atmosphere.</p>
+      <a class="offer-package-button ds-button" data-name="Button primary dark" href="https://www.simplebooking.it/ibe2/hotel/8435/package/65778?cur=EUR&amp;lang=EN" aria-label="Get this stay package for Time for Two">Get this stay package</a>
     </div>
-    <div class="offer-story">
+    <div class="offer-story offer-stack">
       <div class="offer-lead">
         <picture class="offer-lead-photo">
           <source media="(max-width:1024px)" srcset="assets/offers/detail-romance-lead-mobile.webp" width="375" height="375">
@@ -129,83 +131,61 @@
         </picture>
         <p>Dedicated to couples</p>
       </div>
-      <div class="offer-info">
+      <div class="offer-info" data-offer-sticky>
         <div class="offer-info-stage">
-          <div class="offer-info-rail" aria-hidden="true"></div>
-        <section class="offer-step offer-step--about">
-          <div class="offer-step-copy">
-            <h2 class="offer-step-title">
-              <span class="offer-step-label">About the<br class="offer-compact-break"> experience</span>
-              <button type="button" class="offer-step-toggle" aria-controls="offer-panel-about" aria-expanded="false">About the experience</button>
-            </h2>
-            <div class="offer-step-panel" id="offer-panel-about">
-              <div>
-                <div class="offer-step-content">
-                  <p>Treat yourselves to a romantic getaway in Tuscany, amidst the peace of the vineyards and the intimate atmosphere of Mormoraia.</p>
-                  <p>A bottle of wine and a small welcome amenity will await you in your room. End the day with a special Romantic Dinner: a Chef's tasting menu served in a private setting. A unique opportunity to share precious moments in the heart of Chianti.</p>
-                </div>
+          <div class="offer-info-copy" data-offer-sticky>
+            <section class="offer-step" id="offer-panel-about">
+              <h2 class="offer-step-title">About the experience</h2>
+              <div class="offer-step-content">
+                <p>Treat yourselves to a romantic getaway in Tuscany, amidst the peace of the vineyards and the intimate atmosphere of Mormoraia.</p>
+                <p>A bottle of wine and a small welcome amenity will await you in your room. End the day with a special Romantic Dinner: a Chef's tasting menu served in a private setting. A unique opportunity to share precious moments in the heart of Chianti.</p>
               </div>
-            </div>
-          </div>
-          <picture class="offer-step-photo">
-          <source media="(max-width:1024px)" srcset="assets/offers/detail-romance-about-mobile.webp" width="375" height="375">
-          <img src="assets/offers/detail-romance-about-desktop.webp" alt="A guest room at Mormoraia" width="748" height="850" decoding="async">
-        </picture>
-        </section>
-        <section class="offer-step offer-step--includes">
-          <div class="offer-step-copy">
-            <h2 class="offer-step-title">
-              <span class="offer-step-label">What includes</span>
-              <button type="button" class="offer-step-toggle" aria-controls="offer-panel-includes" aria-expanded="false">What includes</button>
-            </h2>
-            <div class="offer-step-panel" id="offer-panel-includes">
-              <div>
-                <div class="offer-step-content">
-                  <ul>
-                    <li>Stay with breakfast included</li>
-                    <li>Bottle of wine and welcome amenity in the room</li>
-                    <li>A private tasting of our wines</li>
-                    <li>Romantic Dinner with dedicated table setup (Chef's tasting menu, including wines and beverages)</li>
-                    <li>Late check-out, subject to availability</li>
-                  </ul>
-                </div>
+            </section>
+            <section class="offer-step" id="offer-panel-includes">
+              <h2 class="offer-step-title">What includes</h2>
+              <div class="offer-step-content">
+                <ul class="offer-inclusions">
+                  <li><img src="assets/offers/v3/bed.svg" width="24" height="24" alt=""><span>Stay with breakfast included</span></li>
+                  <li><img src="assets/offers/v3/dinner.svg" width="24" height="24" alt=""><span>Bottle of wine and welcome amenity in the room</span></li>
+                  <li><img src="assets/offers/v3/wine-glass.svg" width="24" height="24" alt=""><span>A private tasting of our wines</span></li>
+                  <li><img src="assets/offers/v3/dinner.svg" width="24" height="24" alt=""><span>Romantic Dinner with dedicated table setup*</span></li>
+                  <li><img src="assets/offers/v3/checkout.svg" width="24" height="24" alt=""><span>Late check-out, subject to availability</span></li>
+                </ul>
+                <p class="offer-inclusion-note">* Chef’s tasting menu, including wines and beverages</p>
               </div>
-            </div>
-          </div>
-          <picture class="offer-step-photo">
-          <source media="(max-width:1024px)" srcset="assets/offers/detail-romance-includes-mobile.webp" width="375" height="375">
-          <img src="assets/offers/detail-romance-includes-desktop.webp" alt="A view toward the vineyards" width="748" height="850" decoding="async">
-        </picture>
-        </section>
-        <section class="offer-step offer-step--terms">
-          <div class="offer-step-copy">
-            <h2 class="offer-step-title">
-              <span class="offer-step-label">Terms<br class="offer-compact-break"> &amp; conditions</span>
-              <button type="button" class="offer-step-toggle" aria-controls="offer-panel-terms" aria-expanded="false">Terms &amp; conditions</button>
-            </h2>
-            <div class="offer-step-panel" id="offer-panel-terms">
-              <div>
-                <div class="offer-step-content">
-                  <p>Cancellations are free of charge up to 14 days prior to arrival.<br>In case of late cancellation or no-show, the total amount of the room will be charged as a penalty.</p>
-                </div>
+            </section>
+            <section class="offer-step" id="offer-panel-terms">
+              <h2 class="offer-step-title">Terms &amp; conditions</h2>
+              <div class="offer-step-content">
+                <p>Cancellations are free of charge up to 14 days prior to arrival.<br>In case of late cancellation or no-show, the total amount of the room will be charged as a penalty.</p>
               </div>
-            </div>
+            </section>
+            <a class="offer-package-button ds-button offer-info-book" data-name="Button primary dark" href="https://www.simplebooking.it/ibe2/hotel/8435/package/65778?cur=EUR&amp;lang=EN" aria-label="Get this stay package for Time for Two">Get this stay package</a>
           </div>
-          <picture class="offer-step-photo">
-          <source media="(max-width:1024px)" srcset="assets/offers/detail-romance-terms-mobile.webp" width="375" height="375">
-          <img src="assets/offers/detail-romance-terms-desktop.webp" alt="The countryside around San Gimignano" width="748" height="850" decoding="async">
-        </picture>
-        </section>
-          <a class="offer-package-button ds-button offer-info-book" data-name="Button primary dark" href="https://www.simplebooking.it/ibe2/hotel/8435/package/65778?cur=EUR&amp;lang=EN" aria-label="Get this stay package for Just the two of you">Get this stay package</a>
+          <div class="offer-info-gallery">
+            <picture class="offer-step-photo" data-offer-sticky>
+              <source media="(max-width:1024px)" srcset="assets/offers/v3/time-room-mobile.webp" width="375" height="750">
+              <img src="assets/offers/v3/time-room.webp" width="748" height="900" alt="A room with a vaulted ceiling at Mormoraia" loading="lazy" decoding="async">
+            </picture>
+            <picture class="offer-step-photo" data-offer-sticky>
+              <source media="(max-width:1024px)" srcset="assets/offers/v3/time-table-mobile.webp" width="375" height="750">
+              <img src="assets/offers/v3/time-table.webp" width="748" height="900" alt="A private table among the trees" loading="lazy" decoding="async">
+            </picture>
+            <picture class="offer-step-photo" data-offer-sticky>
+              <source media="(max-width:1024px)" srcset="assets/offers/v3/time-pool-mobile.webp" width="375" height="750">
+              <img src="assets/offers/v3/time-pool.webp" width="748" height="900" alt="The pool looking out towards San Gimignano" loading="lazy" decoding="async">
+            </picture>
+          </div>
         </div>
       </div>
+      <section class="offer-closing" aria-labelledby="offer-closing-title">
+        <h2 id="offer-closing-title"><span>We have</span> <span>a stay</span> <em>in mind.</em></h2>
+        <p>What would you like a little more time for?<br>
+          A long dinner, a quiet afternoon, or simply each other.</p>
+        <a class="offer-closing-cta ds-button" data-name="Button primary dark" href="https://www.simplebooking.it/ibe2/hotel/8435/package/65778?cur=EUR&amp;lang=EN"><span class="offer-closing-wide-label">Get this stay package</span> <span class="offer-closing-compact-label">Book now your stay</span></a>
+      </section>
     </div>
   </article>
-  <section class="offer-closing" aria-labelledby="offer-closing-title">
-    <h2 id="offer-closing-title">We have <br class="compact-break">a stay <br class="compact-break">in mind.</h2>
-    <p>What would you like <br class="compact-break">a little more time for?<br>
-      A long dinner, a quiet afternoon, <br class="compact-break">or simply each other.</p>
-  </section>
   <footer id="n1433" class="site-footer">
         <div class="footer-stage">
           <div class="footer-insignia" aria-hidden="true">

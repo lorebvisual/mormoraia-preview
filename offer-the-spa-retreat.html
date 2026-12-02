@@ -12,11 +12,11 @@
   <link rel="stylesheet" href="responsive.css?v=68">
   <link rel="stylesheet" href="navigation.css?v=17">
   <link rel="stylesheet" href="hubs.css?v=1">
-  <link rel="stylesheet" href="offer-detail.css?v=4">
-  <link rel="stylesheet" href="offer-closing.css?v=1">
+  <link rel="stylesheet" href="offer-detail.css?v=5">
+  <link rel="stylesheet" href="offer-closing.css?v=2">
   <script defer src="entrances.js?v=5"></script>
-  <script defer src="offer-detail.js?v=2"></script>
-  <script defer src="offer-closing.js?v=1"></script>
+  <script defer src="offer-detail.js?v=3"></script>
+  <script defer src="offer-closing.js?v=2"></script>
   <script defer src="footer.js?v=6"></script>
   <script defer src="page-scroll.js?v=43"></script>
   <script defer src="navigation.js?v=46"></script>
@@ -90,7 +90,7 @@
    </div>
    <div class="menu-panel" id="full-offers" inert aria-hidden="true"><div class="menu-panel-clip"><ul class="menu-choices">
     <li><a href="offer-taste-of-tuscany.html">Taste of Tuscany</a></li>
-    <li><a href="offer-just-the-two-of-you.html">Just the Two of You</a></li>
+    <li><a href="offer-just-the-two-of-you.html">Time for Two</a></li>
     <li><a href="offer-the-spa-retreat.html" aria-current="page">The Spa Retreat</a></li>
    </ul></div></div>
   </div>
@@ -111,17 +111,19 @@
 <main id="n1780">
   <article class="offer-page" aria-labelledby="offer-title">
     <div class="offer-page-intro">
-      <a class="offer-back offer-back-wide" href="offers.html" aria-label="Back to Stay packages">
-        <img src="assets/experiences/v2-breadcrumb.svg" alt="" width="16" height="16"> Stay packages
-      </a>
-      <a class="offer-back offer-back-compact" href="experiences.html" aria-label="Back to Experiences">
-        <img src="assets/offers/back.svg" alt="" width="12" height="12"> Experiences
+      <a class="offer-back" href="offers.html" aria-label="Back to Stay Packages">
+        <picture>
+          <source media="(max-width:1024px)" srcset="assets/offers/v3/breadcrumb-arrow.svg">
+          <img src="assets/experiences/v2-breadcrumb.svg" alt="" width="16" height="16">
+        </picture>
+        <span>Stay packages</span>
       </a>
       <h1 class="offer-page-title" id="offer-title"><span>Spa</span> <em>Retreat</em></h1>
       <div class="offer-page-rule" aria-hidden="true"></div>
+      <p class="offer-intro-copy">Rediscover your balance with a stay dedicated to well-being.</p>
       <a class="offer-package-button ds-button" data-name="Button primary dark" href="https://www.mormoraia.it/en/special-packages/tuscan-wellness-escape/" aria-label="Get this stay package for Spa Retreat">Get this stay package</a>
     </div>
-    <div class="offer-story">
+    <div class="offer-story offer-stack">
       <div class="offer-lead">
         <picture class="offer-lead-photo">
           <source media="(max-width:1024px)" srcset="assets/offers/detail-spa-lead-mobile.webp" width="375" height="375">
@@ -129,83 +131,61 @@
         </picture>
         <p>Wellness Getaway</p>
       </div>
-      <div class="offer-info">
+      <div class="offer-info" data-offer-sticky>
         <div class="offer-info-stage">
-          <div class="offer-info-rail" aria-hidden="true"></div>
-        <section class="offer-step offer-step--about">
-          <div class="offer-step-copy">
-            <h2 class="offer-step-title">
-              <span class="offer-step-label">About the<br class="offer-compact-break"> experience</span>
-              <button type="button" class="offer-step-toggle" aria-controls="offer-panel-about" aria-expanded="false">About the experience</button>
-            </h2>
-            <div class="offer-step-panel" id="offer-panel-about">
-              <div>
-                <div class="offer-step-content">
-                  <p>Rediscover your balance with a stay dedicated to well-being. Ride through Chianti on a scenic e-bike tour, indulge in a regenerating treatment, and relax in the wellness area.</p>
-                  <p>To complete the experience, a special wellness dinner with a Chef’s tasting menu inspired by balanced, seasonal, and locally sourced cuisine. A getaway in the Tuscan countryside to rediscover the pleasure of feeling good.</p>
-                </div>
+          <div class="offer-info-copy" data-offer-sticky>
+            <section class="offer-step" id="offer-panel-about">
+              <h2 class="offer-step-title">About the experience</h2>
+              <div class="offer-step-content">
+                <p>Rediscover your balance with a stay dedicated to well-being. Ride through Chianti on a scenic e-bike tour, indulge in a regenerating treatment, and relax in the wellness area.</p>
+                <p>To complete the experience, a special wellness dinner with a Chef’s tasting menu inspired by balanced, seasonal, and locally sourced cuisine. A getaway in the Tuscan countryside to rediscover the pleasure of feeling good.</p>
               </div>
-            </div>
-          </div>
-          <picture class="offer-step-photo">
-          <source media="(max-width:1024px)" srcset="assets/offers/detail-spa-about-mobile.webp" width="375" height="375">
-          <img src="assets/offers/detail-spa-about-desktop.webp" alt="A treatment in the wellness area" width="748" height="850" decoding="async">
-        </picture>
-        </section>
-        <section class="offer-step offer-step--includes">
-          <div class="offer-step-copy">
-            <h2 class="offer-step-title">
-              <span class="offer-step-label">What includes</span>
-              <button type="button" class="offer-step-toggle" aria-controls="offer-panel-includes" aria-expanded="false">What includes</button>
-            </h2>
-            <div class="offer-step-panel" id="offer-panel-includes">
-              <div>
-                <div class="offer-step-content">
-                  <ul>
-                    <li>Stay with breakfast included</li>
-                    <li>Panoramic e-bike tour</li>
-                    <li>25-minute wellness treatment per person</li>
-                    <li>Wellness dinner (Chef's tasting menu, including wines and beverages)</li>
-                    <li>Late check-out, subject to availability</li>
-                  </ul>
-                </div>
+            </section>
+            <section class="offer-step" id="offer-panel-includes">
+              <h2 class="offer-step-title">What includes</h2>
+              <div class="offer-step-content">
+                <ul class="offer-inclusions">
+                  <li><img src="assets/offers/v3/breakfast.svg" width="24" height="24" alt=""><span>Stay with breakfast included</span></li>
+                  <li><img src="assets/offers/v3/bicycle.svg" width="24" height="24" alt=""><span>Panoramic e-bike tour</span></li>
+                  <li><img src="assets/offers/v3/wellness.svg" width="24" height="24" alt=""><span>25-minute wellness treatment per person</span></li>
+                  <li><img src="assets/offers/v3/dinner.svg" width="24" height="24" alt=""><span>Wellness dinner*</span></li>
+                  <li><img src="assets/offers/v3/checkout.svg" width="24" height="24" alt=""><span>Late check-out, subject to availability</span></li>
+                </ul>
+                <p class="offer-inclusion-note">* Chef’s tasting menu, including wines and beverages</p>
               </div>
-            </div>
-          </div>
-          <picture class="offer-step-photo">
-          <source media="(max-width:1024px)" srcset="assets/offers/detail-spa-includes-mobile.webp" width="375" height="375">
-          <img src="assets/offers/detail-spa-includes-desktop.webp" alt="The pool overlooking the countryside" width="748" height="850" decoding="async">
-        </picture>
-        </section>
-        <section class="offer-step offer-step--terms">
-          <div class="offer-step-copy">
-            <h2 class="offer-step-title">
-              <span class="offer-step-label">Terms<br class="offer-compact-break"> &amp; conditions</span>
-              <button type="button" class="offer-step-toggle" aria-controls="offer-panel-terms" aria-expanded="false">Terms &amp; conditions</button>
-            </h2>
-            <div class="offer-step-panel" id="offer-panel-terms">
-              <div>
-                <div class="offer-step-content">
-                  <p>Cancellations are free of charge up to 14 days prior to arrival.<br>In case of late cancellation or no-show, the total amount of the room will be charged as a penalty.</p>
-                </div>
+            </section>
+            <section class="offer-step" id="offer-panel-terms">
+              <h2 class="offer-step-title">Terms &amp; conditions</h2>
+              <div class="offer-step-content">
+                <p>Cancellations are free of charge up to 14 days prior to arrival.<br>In case of late cancellation or no-show, the total amount of the room will be charged as a penalty.</p>
               </div>
-            </div>
+            </section>
+            <a class="offer-package-button ds-button offer-info-book" data-name="Button primary dark" href="https://www.mormoraia.it/en/special-packages/tuscan-wellness-escape/" aria-label="Get this stay package for Spa Retreat">Get this stay package</a>
           </div>
-          <picture class="offer-step-photo">
-          <source media="(max-width:1024px)" srcset="assets/offers/detail-spa-terms-mobile.webp" width="375" height="375">
-          <img src="assets/offers/detail-spa-terms-desktop.webp" alt="A wooden bucket and ladle in the sauna" width="748" height="850" decoding="async">
-        </picture>
-        </section>
-          <a class="offer-package-button ds-button offer-info-book" data-name="Button primary dark" href="https://www.mormoraia.it/en/special-packages/tuscan-wellness-escape/" aria-label="Get this stay package for Spa Retreat">Get this stay package</a>
+          <div class="offer-info-gallery">
+            <picture class="offer-step-photo" data-offer-sticky>
+              <source media="(max-width:1024px)" srcset="assets/offers/v3/spa-treatment-mobile.webp" width="375" height="750">
+              <img src="assets/offers/v3/spa-treatment.webp" width="748" height="900" alt="A treatment room in the wellness area" loading="lazy" decoding="async">
+            </picture>
+            <picture class="offer-step-photo" data-offer-sticky>
+              <source media="(max-width:1024px)" srcset="assets/offers/v3/spa-pool-mobile.webp" width="375" height="750">
+              <img src="assets/offers/v3/spa-pool.webp" width="748" height="900" alt="The sheltered pool overlooking the estate" loading="lazy" decoding="async">
+            </picture>
+            <picture class="offer-step-photo" data-offer-sticky>
+              <source media="(max-width:1024px)" srcset="assets/offers/v3/spa-estate-mobile.webp" width="375" height="750">
+              <img src="assets/offers/v3/spa-estate.webp" width="748" height="900" alt="Late sunlight on the Mormoraia vineyards" loading="lazy" decoding="async">
+            </picture>
+          </div>
         </div>
       </div>
+      <section class="offer-closing" aria-labelledby="offer-closing-title">
+        <h2 id="offer-closing-title"><span>We have</span> <span>a stay</span> <em>in mind.</em></h2>
+        <p>What would you like a little more time for?<br>
+          A long dinner, a quiet afternoon, or simply each other.</p>
+        <a class="offer-closing-cta ds-button" data-name="Button primary dark" href="https://www.mormoraia.it/en/special-packages/tuscan-wellness-escape/"><span class="offer-closing-wide-label">Get this stay package</span> <span class="offer-closing-compact-label">Book now your stay</span></a>
+      </section>
     </div>
   </article>
-  <section class="offer-closing" aria-labelledby="offer-closing-title">
-    <h2 id="offer-closing-title">We have <br class="compact-break">a stay <br class="compact-break">in mind.</h2>
-    <p>What would you like <br class="compact-break">a little more time for?<br>
-      A long dinner, a quiet afternoon, <br class="compact-break">or simply each other.</p>
-  </section>
   <footer id="n1433" class="site-footer">
         <div class="footer-stage">
           <div class="footer-insignia" aria-hidden="true">

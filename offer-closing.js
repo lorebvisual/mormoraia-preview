@@ -1,52 +1,72 @@
 (() => {
   const section = document.querySelector('.offer-closing');
-  if (!section || reduce.matches) return;
-  const title = section.querySelector('h2');
-  const copy = section.querySelector('p');
-  const walker = document.createTreeWalker(copy, NodeFilter.SHOW_TEXT);
-  const words = [];
-  const textNodes = [];
-  while (walker.nextNode()) textNodes.push(walker.currentNode);
+  if (!section) return;
 
-  for (const node of textNodes) {
-    const fragment = document.createDocumentFragment();
-    for (const piece of node.data.split(/(\s+)/)) {
-      if (!piece.trim()) {
-        fragment.append(piece);
-        continue;
-      }
-      const word = document.createElement('span');
-      word.className = 'offer-closing-word';
-      word.textContent = piece;
-      words.push(word);
-      fragment.append(word);
+  const layers = new ResizeObserver(entries => {
+    for (const {target} of entries) {
+      target.style.setProperty('--offer-layer-height', target.offsetHeight + 'px');
     }
-    node.replaceWith(fragment);
+  });
+  document.querySelectorAll('[data-offer-sticky]').forEach(layer => layers.observe(layer));
+
+  const title = section.querySelector('h2');
+  const letters = [];
+  let frame = 0;
+  let previous;
+
+  function prepareTitle() {
+    title.setAttribute('aria-label', title.textContent.trim().replace(/\s+/g,' '));
+    for (const line of title.children) {
+      const fragment = document.createDocumentFragment();
+      for (const piece of line.textContent.split(/(\s+)/)) {
+        if (!piece.trim()) {
+          fragment.append(piece);
+          continue;
+        }
+        const word = document.createElement('span');
+        word.className = 'offer-closing-word';
+        for (const character of piece) {
+          const letter = document.createElement('span');
+          letter.className = 'offer-closing-letter';
+          letter.textContent = character;
+          letters.push(letter);
+          word.append(letter);
+        }
+        fragment.append(word);
+      }
+      line.setAttribute('aria-hidden', 'true');
+      line.replaceChildren(fragment);
+    }
+    section.dataset.motion = '';
   }
 
-  section.dataset.motion = '';
-  let frame = 0;
-  let previous = -1;
   function paint() {
     frame = 0;
-    if (!section.getClientRects().length) return;
-    const height = window.visualViewport?.height ?? innerHeight;
-    const progress = clamp((height * .94 - title.getBoundingClientRect().top) / (height * .65));
-    if (progress <= previous) return;
+    if (reduce.matches) return;
+    if (!letters.length) prepareTitle();
+    const height = window.visualViewport?.height || innerHeight;
+    const progress = clamp((height * .94 - title.getBoundingClientRect().top) / (height * .68));
+    if (progress === previous) return;
     previous = progress;
-    section.style.setProperty('--closing-title', phase(progress, 0, .28));
-    words.forEach((word, index) => {
-      const start = .24 + .62 * index / Math.max(1, words.length - 1);
-      word.style.setProperty('--closing-word', phase(progress, start, start + .14));
+
+    letters.forEach((letter, index) => {
+      const start = index * .34 / Math.max(1, letters.length - 1);
+      letter.style.setProperty('--closing-letter', phase(progress, start, start + .13));
     });
+    section.style.setProperty('--closing-copy', phase(progress, .49, .72));
+    section.style.setProperty('--closing-cta', phase(progress, .74, .94));
+    section.toggleAttribute('data-cta-visible', progress > .79);
   }
 
   function schedule() {
-    if (!frame && previous < 1) frame = requestAnimationFrame(paint);
+    if (!frame) frame = requestAnimationFrame(paint);
   }
+
   addEventListener('scroll', schedule, {passive:true});
   addEventListener('resize', schedule);
   addEventListener('pageshow', schedule);
   window.visualViewport?.addEventListener('resize', schedule);
+  reduce.addEventListener('change', schedule);
+  document.fonts.ready.then(schedule);
   paint();
 })();
