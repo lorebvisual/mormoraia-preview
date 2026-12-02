@@ -53,6 +53,11 @@
         if (panel !== layout.panelProgress) {
           layout.panelProgress = panel;
           layout.slot.style.setProperty('--offer-panel-progress', panel);
+          if (panel >= .12 && !layout.slot.hasAttribute('data-panel-visible')) {
+            const duration = Math.round(620 - 160 * phase(panel, .12, 1));
+            layout.slot.style.setProperty('--offer-copy-duration', duration + 'ms');
+            layout.slot.dataset.panelVisible = '';
+          }
         }
         if (photo !== layout.photoProgress) {
           layout.photoProgress = photo;

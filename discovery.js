@@ -128,6 +128,25 @@
     for (const part of detail.children) {
       if (part.tagName !== 'H1') reveal(part, 0, 'detail-intro-part', detail);
     }
+    detail.querySelectorAll('.experience-detail-facts details').forEach((details, index) => {
+      const summary = details.querySelector('summary');
+      const row = document.createElement('div');
+      row.className = 'experience-fact';
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'experience-fact-toggle';
+      const content = document.createElement('div');
+      content.className = 'experience-fact-content';
+      content.id = 'experience-fact-' + (index + 1);
+      button.setAttribute('aria-controls', content.id);
+      button.setAttribute('aria-expanded', details.open);
+      button.append(...summary.childNodes);
+      summary.remove();
+      content.append(...details.childNodes);
+      row.append(button, content);
+      details.replaceWith(row);
+      mountDisclosure(button, content);
+    });
   }
 
   function closestSlide(stops, left) {
@@ -182,11 +201,14 @@
     viewport.before(runway);
     runway.append(viewport);
     const active = () => desktopBooking.matches && !reduce.matches;
+    const scrollPace = 1.18;
     let distance = 0, pinTop = 0, stops = [], frame = 0, visibleSlide = -1, paintedOffset;
+    let cancelGlide = null, targetSlide = null;
 
     function paint() {
       if (!active()) return;
-      const offset = Math.max(0, Math.min(distance, pinTop - runway.getBoundingClientRect().top));
+      const traveled = (pinTop - runway.getBoundingClientRect().top) / scrollPace;
+      const offset = Math.max(0, Math.min(distance, traveled));
       if (offset !== paintedOffset) {
         paintedOffset = offset;
         track.style.transform = 'translate3d(' + -offset + 'px,0,0)';
@@ -194,7 +216,7 @@
       const next = closestSlide(stops, offset);
       if (visibleSlide === next) return;
       visibleSlide = next;
-      updateSlide(next);
+      updateSlide(next, targetSlide !== null);
     }
 
     function schedule() {
@@ -211,11 +233,13 @@
       const first = slides[0].getBoundingClientRect().left;
       stops = slides.map(slide => slide.getBoundingClientRect().left - first);
       runway.style.setProperty('--experience-pin-top', pinTop + 'px');
-      runway.style.setProperty('--experience-scroll-distance', distance + 'px');
+      const finalReadingSpace = Math.min(innerHeight * .15, 128);
+      runway.style.setProperty('--experience-scroll-distance', distance * scrollPace + finalReadingSpace + 'px');
       paint();
     }
 
     function sync() {
+      cancelSlide();
       root.toggleAttribute('data-scroll-carousel', active());
       visibleSlide = -1;
       paintedOffset = undefined;
@@ -223,21 +247,46 @@
       measure();
     }
 
-    function select(index) {
+    function cancelSlide() {
+      cancelGlide?.();
+      cancelGlide = null;
+      targetSlide = null;
+    }
+
+    function select(index, animated = false) {
+      cancelSlide();
       const entry = scrollY + runway.getBoundingClientRect().top - pinTop;
-      scrollTo({top:entry + Math.min(distance, stops[index]), behavior:'instant'});
-      paint();
+      const top = entry + Math.min(distance, stops[index]) * scrollPace;
+      const jump = value => {
+        scrollTo({top:value, behavior:'instant'});
+        paint();
+      };
+      if (!animated) {
+        jump(top);
+        return;
+      }
+      targetSlide = index;
+      cancelGlide = glideSlide(scrollY, top, jump, cancelSlide);
     }
 
     addEventListener('scroll', schedule, {passive:true});
-    addEventListener('resize', measure);
+    addEventListener('resize', () => { cancelSlide(); measure(); });
     addEventListener('pageshow', schedule);
+    addEventListener('wheel', cancelSlide, {passive:true});
+    addEventListener('touchstart', cancelSlide, {passive:true});
+    addEventListener('keydown', event => {
+      if (['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key)) cancelSlide();
+    });
     viewport.addEventListener('focusin', event => {
       if (!active() || !event.target.matches(':focus-visible')) return;
       const next = slides.indexOf(event.target.closest('.discovery-card'));
       if (next !== -1 && next !== visibleSlide) select(next);
     });
-    return {active, measure, select, sync};
+    function advance(direction) {
+      const next = (targetSlide ?? visibleSlide) + direction;
+      if (next >= 0 && next < slides.length) select(next, true);
+    }
+    return {active, advance, measure, select, sync};
   }
 
   function mountCarousel(root) {
@@ -252,6 +301,7 @@
     const finePointer = matchMedia('(hover:hover) and (pointer:fine)');
     let index = 0, requested = null, settleTimer = 0, pointer = null;
     let cursor = null, lastWidth = 0;
+    let cancelGlide = null, copyMotion;
 
     function cloneSlides(side) {
       return slides.map(slide => {
@@ -290,16 +340,39 @@
     function frameAtCurrentPosition() {
       return closestSlide(positions(), viewport.scrollLeft);
     }
-    function updateSlide(next) {
+    function updateSlide(next, animated = false) {
+      if (next !== index) {
+        copyMotion?.cancel();
+        const copy = slides[next].querySelector('.discovery-card-copy');
+        if (animated && copy && !reduce.matches) {
+          copyMotion = copy.animate([{opacity:.4},{opacity:1}], {duration:400,easing:'ease-out'});
+        }
+      }
       index = next;
       if (counter && counter.textContent !== String(next + 1)) counter.textContent = String(next + 1);
       slides.forEach((slide, i) => { slide.inert = fullscreen() && i !== next; });
     }
+    function stopGlide() {
+      cancelGlide?.();
+      cancelGlide = null;
+      viewport.classList.remove('is-gliding');
+    }
     function moveTo(frame, instant = false) {
-      viewport.scrollTo({left:positions()[frame],behavior:instant || reduce.matches ? 'instant' : 'smooth'});
+      stopGlide();
+      const target = positions()[frame];
+      const jump = left => viewport.scrollTo({left,behavior:'instant'});
+      if (instant || reduce.matches) {
+        jump(target);
+        return;
+      }
+      viewport.classList.add('is-gliding');
+      cancelGlide = glideSlide(viewport.scrollLeft, target, jump, () => {
+        stopGlide();
+        settle();
+      });
     }
     function settle() {
-      if (!manualScroll() || pointer?.dragging) return;
+      if (!manualScroll() || pointer?.dragging || cancelGlide) return;
       const frame = frameAtCurrentPosition();
       requested = null;
       updateSlide(logicalIndex(frame));
@@ -308,7 +381,7 @@
     function advance(direction) {
       if (stacked() || experienceList()) return;
       if (pageCarousel?.active()) {
-        pageCarousel.select(Math.max(0, Math.min(slides.length - 1, index + direction)));
+        pageCarousel.advance(direction);
         return;
       }
       root.classList.remove('is-centered-opening');
@@ -329,6 +402,7 @@
       moveTo(originalFrame(target), true);
     }
     function sync() {
+      stopGlide();
       requested = null;
       viewport.tabIndex = stacked() || experienceList() ? -1 : 0;
       updateSlide(index);
@@ -345,12 +419,12 @@
       }
       const current = frameAtCurrentPosition();
       if (current !== originalFrame(0)) root.classList.remove('is-centered-opening');
-      updateSlide(logicalIndex(current));
+      updateSlide(logicalIndex(current), Boolean(cancelGlide));
       clearTimeout(settleTimer);
       settleTimer = setTimeout(settle, 145);
     }, {passive:true});
     viewport.addEventListener('scrollend', settle);
-    viewport.addEventListener('wheel', () => { requested = null; }, {passive:true});
+    viewport.addEventListener('wheel', () => { requested = null; stopGlide(); }, {passive:true});
     viewport.addEventListener('keydown', event => {
       if (event.defaultPrevented || !['ArrowLeft','ArrowRight'].includes(event.key) || stacked() || experienceList()) return;
       event.preventDefault();
@@ -374,6 +448,7 @@
     addEventListener('scroll', hideCursor, {passive:true});
     viewport.addEventListener('pointerdown', event => {
       requested = null;
+      stopGlide();
       if (event.pointerType !== 'mouse' || event.button !== 0 || !manualScroll() || event.target.closest('a,button')) return;
       pointer = {id:event.pointerId,x:event.clientX,y:event.clientY,left:viewport.scrollLeft,dragging:false};
     });
@@ -430,13 +505,13 @@
       sync();
     }
     desktopBooking.addEventListener('change', syncMode);
+    reduce.addEventListener('change', syncMode);
     new ResizeObserver(() => {
       if (viewport.clientWidth !== lastWidth) sync();
       else pageCarousel?.measure();
     }).observe(viewport);
     if (isExperienceShowcase) {
       compact.addEventListener('change', syncMode);
-      reduce.addEventListener('change', syncMode);
       addEventListener('hashchange', selectHash);
       addEventListener('experience-select', selectHash);
       mountExperienceList(root, slides);

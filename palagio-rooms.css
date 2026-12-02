@@ -18,14 +18,6 @@
   white-space: nowrap;
 }
 
-.palagio-room-link {
-  transition: color .4s var(--silk);
-}
-
-.palagio-room-link:is(:hover, :focus-visible) {
-  color: var(--palagio-room-hover);
-}
-
 .palagio-room-specs > span > span {
   display: inline;
 }
@@ -94,8 +86,8 @@
   .palagio-page .room-details img {filter: invert(1)}
 
   .palagio-page .room-panel .ds-button {
-    --cta-state-fill:white;
-    --cta-state-text:black;
+    --cta-state-fill:var(--light-cta-hover);
+    --cta-state-text:var(--light-cta-hover-text);
     padding: 12px clamp(32px, 3.704vw, 64px);
     background: white;
     color: black;

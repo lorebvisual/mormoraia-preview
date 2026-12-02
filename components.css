@@ -44,25 +44,33 @@
 :root{
  --dark-cta-hover:#43505b;
  --dark-cta-hover-text:#c7bbb0;
+ --light-cta-hover:#d6d3c9;
+ --light-cta-hover-text:#43505b;
+ --text-link-hover:#43505b;
  --dark-cta-fade:.72s cubic-bezier(.42,.04,.32,1);
+ --detail-fade-duration:.4s;
 }
-:is(.ds-button[data-name="Button primary dark"],.ds-button.discovery-button,.offer-book){
+:is(.ds-button[data-name^="Button primary"],.ds-button.discovery-button,.offer-book,[id="booking-toggle"]){
  transition:background-color var(--dark-cta-fade),color var(--dark-cta-fade),border-color .42s var(--ease)
 }
+:is(.ds-button[data-name="Button primary light"],[id="booking-toggle"]){
+ --cta-state-fill:var(--light-cta-hover);
+ --cta-state-text:var(--light-cta-hover-text)
+}
+[id="booking-toggle"]{color:#111}
 .ds-button[data-name="Button primary dark"]:not([aria-disabled="true"]){color:#fff}
-.ds-button[data-name="Button primary dark"]:not([aria-disabled="true"]) > :is(span,p){color:inherit}
-:is(.ds-button[data-name="Button primary dark"],.ds-button.discovery-button,.offer-book):not([aria-disabled="true"]):active{
+:is(.ds-button[data-name^="Button primary"],[id="booking-toggle"]):not([aria-disabled="true"]) > :is(span,p){color:inherit}
+:is(.ds-button[data-name^="Button primary"],.ds-button.discovery-button,.offer-book,[id="booking-toggle"]):not([aria-disabled="true"],:disabled):active{
  background-color:var(--cta-state-fill,var(--dark-cta-hover));
  color:var(--cta-state-text,var(--dark-cta-hover-text))
 }
 @media (any-hover:hover) {
-  :is(.ds-button[data-name="Button primary dark"],.ds-button.discovery-button,.offer-book):not([aria-disabled="true"]):hover{
+  :is(.ds-button[data-name^="Button primary"],.ds-button.discovery-button,.offer-book,[id="booking-toggle"]):not([aria-disabled="true"],:disabled):hover{
     background-color:var(--cta-state-fill,var(--dark-cta-hover));
     color:var(--cta-state-text,var(--dark-cta-hover-text))
   }
 }
 @media (width > 720px) and (hover:hover) and (pointer:fine) {
-  .ds-button[data-name="Button primary light"]:hover{background:#e3e3e3}
   .ds-button[data-name="Button secondary light"]:hover{border-color:var(--ink)}
 }
 .ds-button:focus-visible{outline:1.5px solid currentColor;outline-offset:3px}
@@ -71,11 +79,35 @@
 .ds-text-link>span:first-child{color:inherit}
 .ds-text-link>span:last-child{background:currentColor;mask:url(assets/502f6.svg) center/contain no-repeat}
 .ds-text-link img{visibility:hidden}
-.ds-text-link:hover{color:#c7bbb0}
-.ds-text-link:focus-visible{color:#644c36}
+:is(.ds-text-link,.experience-packages-link,.experience-back,.offer-back,.offer-breadcrumb,
+    .room-detail-breadcrumb,.room-detail-explore,.palagio-room-link,.stay-hub a.layout62,
+    .discovery-card-title a,.experience-detail-facts p a) {
+  transition:color var(--detail-fade-duration) var(--silk);
+}
+:is(.ds-text-link,.experience-packages-link,.experience-back,.offer-back,.offer-breadcrumb,
+    .room-detail-breadcrumb,.room-detail-explore,.palagio-room-link,.stay-hub a.layout62,
+    .discovery-card-title a,.experience-detail-facts p a):not([aria-disabled="true"]):is(:active,:focus-visible) {
+  color:var(--text-link-hover);
+}
+@media (any-hover:hover) {
+  :is(.ds-text-link,.experience-packages-link,.experience-back,.offer-back,.offer-breadcrumb,
+      .room-detail-breadcrumb,.room-detail-explore,.palagio-room-link,.stay-hub a.layout62,
+      .discovery-card-title a,.experience-detail-facts p a):not([aria-disabled="true"]):hover {
+    color:var(--text-link-hover);
+  }
+}
 .ds-button[aria-disabled="true"]{background:#e6e8ea;pointer-events:none}
 .ds-button[aria-disabled="true"] span{color:#a4b1bd}
 .ds-text-link[aria-disabled="true"]{color:#ccd2d7;pointer-events:none}
+
+.disclosure-panel {display:grid;grid-template-rows:1fr}
+.disclosure-panel[inert] {grid-template-rows:0fr}
+.disclosure-clip {min-block-size:0;overflow:hidden}
+.disclosure-panel[inert] > .disclosure-clip {opacity:0}
+@media (prefers-reduced-motion:no-preference) {
+  .disclosure-panel {transition:grid-template-rows .78s var(--silk)}
+  .disclosure-clip {transition:opacity var(--detail-fade-duration) var(--silk)}
+}
 
 @media (prefers-reduced-motion:no-preference) {
   :is(.detail-intro-title-line,.detail-intro-part) {opacity:0}
@@ -477,7 +509,8 @@
 .footer-socials {display:flex;align-self:end;justify-self:end;gap:24px}
 .footer-socials img {display:block}
 .footer-credit {font:700 1em/1.2 Clash,sans-serif}
-.footer-information a:hover {color:#c7bbb0}
+.footer-information a {transition:color var(--detail-fade-duration) var(--silk)}
+.footer-information a:is(:hover,:active,:focus-visible) {color:#c7bbb0}
 [data-footer-row] {opacity:var(--footer-row,1)}
 [data-footer-row]:focus-within {opacity:1}
 

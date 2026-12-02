@@ -38,6 +38,7 @@ reveal(node(1745));
 reveal(node(1124));[...node(1129).children].forEach(el=>reveal(el));
 for (const id of [1225,1230]) {
   const panel = node(id);
+  panel.classList.add('editorial-panel');
   const anchor = document.createElement('div');
   anchor.className = 'panel-slot';
   panel.before(anchor);
@@ -59,6 +60,7 @@ const experiences=[
  ['An intimate wedding','Gather in the Tuscan countryside for a private ceremony followed by dinner on the estate.','Enquire about weddings','Explore the estate']
 ];
 const experienceCurrent = document.querySelector('.experience-current');
+let experienceFade;
 document.querySelector('.experience-total').textContent = experiences.length;
 function experienceCopy(index,animate) {
   const content=experiences[index];
@@ -70,7 +72,10 @@ function experienceCopy(index,animate) {
   secondary.firstElementChild.textContent = index ? content[3] : 'Discover more';
   primary.href = index<2 ? 'https://visit.mormoraia.it/' : email;
   secondary.href = ['experiences.html','experiences.html#experience-cooking-class','experiences.html#experience-truffle-hunting','#n1761','#n1758','#n1099'][index];
-  if(animate&&!reduce.matches) node(1745).animate([{opacity:.05},{opacity:1}],{duration:450,easing:'ease-out'});
+  experienceFade?.cancel();
+  if(animate&&!reduce.matches) {
+    experienceFade = node(1745).animate([{opacity:.4},{opacity:1}],{duration:400,easing:'ease-out'});
+  }
 }
 experiences[0][1]=node(1748).textContent.trim();node(1747).setAttribute('aria-live','polite');
 // On smaller screens the page itself is the carousel timeline. Touch, wheel,
@@ -181,10 +186,10 @@ function editorialGallery(section, track, slides) {
 function nativeFilmstrip(container, track, slides, selection, select, clickDirection) {
   let offsets = [], cycle = 0, origin = 0, restingTimer = 0, mouse = null;
   let inset = 0, initialLeft = null, initialClip = 0;
-  let frame = 0, destination = null, lastTime = 0;
+  let cancelGlide = null, destination = null;
   function interrupt() {
-    cancelAnimationFrame(frame);
-    frame = 0;
+    cancelGlide?.();
+    cancelGlide = null;
     destination = null;
   }
   function measure() {
@@ -215,13 +220,17 @@ function nativeFilmstrip(container, track, slides, selection, select, clickDirec
   function position(left = container.scrollLeft) {
     return ((left-origin) % cycle + cycle) % cycle;
   }
+  function closestStop(x) {
+    const stops = [...offsets,cycle];
+    return stops.reduce((nearest,stop,index) =>
+      Math.abs(stop-x) < Math.abs(stops[nearest]-x) ? index : nearest, 0);
+  }
   function recenter() {
-    if (!cycle) return;
+    if (!cycle || destination !== null) return;
     const next = origin + position();
     const shift = next-container.scrollLeft;
     if (Math.abs(shift) <= 1) return;
     container.scrollLeft = next;
-    if (destination !== null) destination += shift;
     if (mouse) mouse.left += shift;
   }
   container.addEventListener('scroll',() => {
@@ -232,10 +241,7 @@ function nativeFilmstrip(container, track, slides, selection, select, clickDirec
       initialClip = clip;
       if(clip === 0)initialLeft = null;
     }
-    const x = position();
-    const nearest = [...offsets,cycle].reduce((best,stop) =>
-      Math.abs(stop-x) < Math.abs(best-x) ? stop : best);
-    select(nearest === cycle ? 0 : offsets.indexOf(nearest));
+    select(closestStop(position()) % slides.length, destination !== null);
     // Leave enough content ahead even during an unusually long continuous swipe.
     if (container.scrollLeft < container.clientWidth/2 ||
         container.scrollWidth-container.clientWidth-container.scrollLeft < container.clientWidth/2) recenter();
@@ -243,37 +249,23 @@ function nativeFilmstrip(container, track, slides, selection, select, clickDirec
     restingTimer = setTimeout(recenter,220);
   },{passive:true});
   container.addEventListener('scrollend',recenter);
-  function animate(time) {
-    const delta = destination - container.scrollLeft;
-    const ease = 1 - Math.exp(-Math.max(1,time-lastTime)/115);
-    lastTime = time;
-    if (Math.abs(delta) < 1) {
-      container.scrollLeft = destination;
-      interrupt();
-      recenter();
-      return;
-    }
-    container.scrollLeft += Math.sign(delta)*Math.max(1,Math.abs(delta)*ease);
-    recenter();
-    frame = requestAnimationFrame(animate);
-  }
   function advance(dir) {
     if (!cycle) return;
     if (!tabletLayout.matches) container.classList.add('edge-to-edge');
     const start = destination ?? container.scrollLeft;
     const x = position(start);
     const stops = [-cycle+offsets.at(-1), ...offsets, cycle, cycle+offsets[1]];
-    const next = dir > 0 ? stops.find(stop => stop > x+1) : stops.reverse().find(stop => stop < x-1);
-    if (reduce.matches) {
+    const next = stops[closestStop(x)+1+dir];
+    const target = start + next - x;
+    if (target < 0 || target > container.scrollWidth - container.clientWidth) return;
+    interrupt();
+    destination = target;
+    cancelGlide = glideSlide(container.scrollLeft, target, left => {
+      container.scrollTo({left,behavior:'instant'});
+    }, () => {
       interrupt();
-      container.scrollTo({left:start+next-x,behavior:'instant'});
-      return;
-    }
-    destination = start + next - x;
-    if (!frame) {
-      lastTime = performance.now();
-      frame = requestAnimationFrame(animate);
-    }
+      recenter();
+    });
   }
   container.addEventListener('wheel',interrupt,{passive:true});
   container.addEventListener('dragstart',event=>event.preventDefault());
@@ -301,7 +293,7 @@ function nativeFilmstrip(container, track, slides, selection, select, clickDirec
     mouse = null;
     container.classList.remove('dragging');
     if (click && !tabletLayout.matches) advance(clickDirection(event.clientX));
-    else if (!frame) recenter();
+    else if (!cancelGlide) recenter();
   }
   for (const type of ['pointerup','pointercancel','lostpointercapture']) container.addEventListener(type,release);
   new ResizeObserver(measure).observe(track);
@@ -352,10 +344,10 @@ function gallery(id,label,icon,onChange) {
   });
   container.onpointerleave=hide;
   if (!editorial) {
-    const strip = nativeFilmstrip(container,track,slides,()=>index,next=>{
+    const strip = nativeFilmstrip(container,track,slides,()=>index,(next,animated)=>{
       if (index===next) return;
       index=next;
-      if (onChange) onChange(index,false);
+      if (onChange) onChange(index,animated);
     },direction);
     tabletLayout.addEventListener('change',strip.sync);
     strip.sync();

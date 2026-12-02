@@ -57,10 +57,10 @@ html{--u:calc(100vw / 860)}#n1780{gap:64px}
 .panel-slot :is(#n1225,#n1230){position:relative;top:auto}
 .panel-mask{clip-path:inset(0 100% 0 0);transition:clip-path 1.65s var(--curtain) var(--delay,0s)}
 .panel-mask.seen{clip-path:inset(0)}
-.gallery-track{transition:transform 1.05s var(--ease)}
+.gallery-track{transition:transform .6s cubic-bezier(.645,.045,.355,1)}
 #n1759{height:calc(800 * var(--u) + 112svh)}
 #n1651{--inset:calc(256 * var(--u));left:var(--inset);right:0}
-#n1651 .gallery-window{width:100vw!important;max-width:none;transition:translate 1.05s var(--ease)}
+#n1651 .gallery-window{width:100vw!important;max-width:none;transition:translate .6s cubic-bezier(.645,.045,.355,1)}
 #n1651 .edge-to-edge{translate:calc(0px - var(--inset)) 0}
 #n1433{display:block;isolation:isolate}
 #n1684{background:#27303a;mix-blend-mode:normal;position:relative;z-index:2}
@@ -128,6 +128,22 @@ html{--u:calc(100vw / 860)}#n1780{gap:64px}
   transform-origin:left;transform:scaleX(0);transition:transform 1.55s cubic-bezier(.37,0,.18,1);
 }
 .panel-mask.seen::before{transform:scaleX(1)}
+@media (width > 1024px) and (prefers-reduced-motion:no-preference) {
+  :is(#n1758,#n1762).section-enter {transition:opacity .62s var(--silk)}
+  .editorial-panel::before {transition:transform .62s var(--silk)}
+  .editorial-panel:focus-within::before {transform:scaleX(1)}
+  .editorial-panel > .reveal {
+    translate:0 6px;
+    transition:opacity .62s var(--silk) .08s,translate .62s var(--silk) .08s;
+  }
+  .editorial-panel > .reveal:first-child {
+    clip-path:inset(0 0 100%);
+    transition-property:opacity,translate,clip-path;
+    transition-duration:.62s,.62s,var(--detail-fade-duration);
+  }
+  .editorial-panel > .reveal:is(.seen,:focus-within) {opacity:1;translate:none;clip-path:inset(0)}
+  .editorial-panel:focus-within > .reveal {opacity:1;translate:none;clip-path:inset(0);transition-delay:0s}
+}
 .intro-photo-slot{overflow:clip}
 #n1336.mask-right{
   clip-path:none;overflow:hidden;transform:translate3d(100%,0,0);opacity:0;

@@ -58,6 +58,7 @@
 .discovery-viewport::-webkit-scrollbar {display:none}
 .discovery-viewport:focus-visible {outline:1px solid #98897b;outline-offset:-2px}
 .discovery-viewport.is-dragging {cursor:grabbing;scroll-snap-type:none;user-select:none}
+.discovery-carousel .discovery-viewport.is-gliding {scroll-snap-type:none}
 .discovery-viewport.is-dragging a {pointer-events:none}
 .discovery-track {display:flex;position:relative;align-items:stretch}
 .discovery-card {position:relative;flex:none;min-width:0;scroll-snap-align:center}
@@ -81,7 +82,7 @@
 .discovery-viewport.has-carousel-cursor :is(.discovery-photo,.discovery-frame img) {cursor:none}
 
 .experience-showcase {
-  --discovery-card-width:min(792px,45.833vw);
+  --discovery-card-width:min(792px,calc(100vw * 792 / 1728));
   display:grid;
   gap:clamp(64px,7.407vw,128px);
   padding-block:clamp(64px,7.407vw,128px) clamp(100px,14.815vw,256px);
@@ -105,6 +106,14 @@
 .experience-showcase .discovery-photo {order:-1;aspect-ratio:792 / 420}
 .experience-showcase .discovery-card-copy {margin-top:48px}
 .experience-showcase .discovery-card-title a:focus-visible {outline:1px solid currentColor;outline-offset:4px}
+
+@media (width > 1024px) {
+  .experience-showcase .discovery-photo {
+    block-size:calc(var(--discovery-card-width) * 420 / 792);
+    max-block-size:420px;
+    min-block-size:0;
+  }
+}
 
 .offers-discovery-intro {
   display:grid;
@@ -140,7 +149,10 @@
 .offers-showcase .discovery-card-title > * {display:block}
 .offers-showcase .discovery-card-title .discovery-compact-title {display:none}
 .offers-showcase .discovery-rule {display:block}
-.offers-showcase .discovery-button {--cta-state-fill:#e3e3e3;--cta-state-text:#000;background:#fff;color:#000;margin-top:0}
+.offers-showcase .discovery-button {
+  --cta-state-fill:var(--light-cta-hover);--cta-state-text:var(--light-cta-hover-text);
+  background:#fff;color:#000;margin-top:0;
+}
 
 .experience-detail-intro {
   display:grid;
@@ -164,8 +176,8 @@
 .experience-back-prefix {display:none}
 .experience-detail-intro > .discovery-copy,.experience-detail-facts {width:min(100%,650px)}
 .experience-detail-facts {display:grid;gap:16px}
-.experience-detail-facts details {padding-bottom:16px;border-bottom:1px solid #e4e6e8}
-.experience-detail-facts summary {
+.experience-detail-facts :is(details,.experience-fact) {padding-bottom:16px;border-bottom:1px solid #e4e6e8}
+.experience-detail-facts :is(summary,.experience-fact-toggle) {
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -174,31 +186,27 @@
   color:#98897b;
   cursor:pointer;
 }
+.experience-fact-toggle {
+  width:100%;
+  padding:0;
+  border:0;
+  background:none;
+  font:inherit;
+  letter-spacing:inherit;
+  text-align:left;
+}
+.experience-fact-toggle:focus-visible {outline:1px solid currentColor;outline-offset:4px}
 .experience-detail-facts summary::-webkit-details-marker {display:none}
-.experience-detail-facts summary img {rotate:180deg;transition:rotate .4s var(--silk)}
-.experience-detail-facts details[open] summary img {rotate:0deg}
-.experience-detail-facts details > :is(p,ul) {margin:16px 0 0}
+.experience-detail-facts :is(summary,.experience-fact-toggle) img {
+  flex:none;
+  rotate:180deg;
+  transition:rotate var(--detail-fade-duration) var(--silk);
+}
+.experience-detail-facts :is(details[open] summary,.experience-fact-toggle[aria-expanded="true"]) img {rotate:0deg}
+.experience-detail-facts :is(details,.experience-fact-content) > :is(p,ul) {margin:16px 0 0}
 .experience-detail-facts ul {padding-inline-start:24px}
 .experience-detail-facts p a {text-decoration:underline;text-underline-offset:3px}
 
-@media (prefers-reduced-motion:no-preference) {
-  .experience-detail-facts details[open] > :is(p,ul) {
-    animation:experience-accordion-copy .76s var(--silk) .13s both;
-  }
-  @supports selector(::details-content) and (interpolate-size:allow-keywords) {
-    .experience-detail-facts details::details-content {
-      block-size:0;
-      overflow:clip;
-      interpolate-size:allow-keywords;
-      transition:block-size .78s var(--silk),content-visibility .78s allow-discrete;
-    }
-    .experience-detail-facts details[open]::details-content {block-size:auto}
-  }
-  @keyframes experience-accordion-copy {
-    from {opacity:0;translate:0 7px}
-    to {opacity:1;translate:none}
-  }
-}
 .experience-detail-actions {display:flex;align-items:center;gap:64px}
 .experience-packages-link {
   display:inline-flex;
@@ -284,7 +292,10 @@
   .experience-showcase .discovery-card-title,.offers-showcase .discovery-card-title {font-size:min(48px,12.8vw)}
   .experience-showcase .discovery-card-title > * {display:block}
   .experience-showcase .discovery-card-copy p {max-width:26ch;font-weight:700}
-  .experience-showcase .discovery-button {--cta-state-fill:#e3e3e3;--cta-state-text:#000;background:#fff;color:#000;margin:0}
+  .experience-showcase .discovery-button {
+    --cta-state-fill:var(--light-cta-hover);--cta-state-text:var(--light-cta-hover-text);
+    background:#fff;color:#000;margin:0;
+  }
   .offers-showcase .discovery-card-title .discovery-wide-title {display:none}
   .offers-showcase .discovery-card-title .discovery-compact-title {display:block}
   .discovery-carousel-controls {

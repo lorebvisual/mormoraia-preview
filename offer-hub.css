@@ -92,17 +92,25 @@
     transition:none;
   }
   .offer-module[data-offer-scroll] .room-panel > * {
-    --item-progress:clamp(0,calc((var(--offer-panel-progress,0) - var(--item-start,.18)) / .36),1);
-    --item-opacity:calc(var(--item-progress) * var(--item-progress) * (3 - 2 * var(--item-progress)));
-    opacity:var(--item-opacity);
-    translate:0 calc((1 - var(--item-opacity)) * 9px);
+    --offer-copy-in:offer-panel-content-in var(--offer-copy-duration,.62s) var(--silk) both;
+    opacity:0;
   }
-  .offer-module .room-details {--item-start:.28}
-  .offer-module .offer-module-copy {--item-start:.40}
-  .offer-module .room-panel .ds-button {--item-start:.54}
+  .offer-module[data-offer-scroll] [data-panel-visible] .room-panel > * {animation:var(--offer-copy-in)}
+  .offer-module[data-offer-scroll] [data-panel-visible] .room-panel h2 {
+    animation:var(--offer-copy-in),offer-panel-title-in var(--detail-fade-duration) var(--silk) both;
+  }
+  .offer-module[data-offer-scroll] .room-panel:focus-within > * {opacity:1;animation:none}
   .offer-module[data-offer-scroll] .room-panel:focus-within::before {transform:scaleX(1)}
-  .offer-module[data-offer-scroll] .room-panel:focus-within > * {opacity:1;translate:none}
   .offer-module[data-offer-scroll] .offer-module-media {opacity:var(--offer-photo-progress,0)}
+
+  @keyframes offer-panel-content-in {
+    from {opacity:0;translate:0 6px}
+    to {opacity:1;translate:none}
+  }
+  @keyframes offer-panel-title-in {
+    from {clip-path:inset(0 0 100%)}
+    to {clip-path:inset(0)}
+  }
 }
 @media (max-width:1024px) and (prefers-reduced-motion:no-preference) {
   .offer-separator[data-motion] span {transform:scaleX(var(--offer-separator-progress,0))}

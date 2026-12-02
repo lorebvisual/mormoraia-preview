@@ -59,6 +59,63 @@ function sequence(ids, step, trigger) {
 const smooth = t => t*t*(3-2*t);
 const phase = (progress,start,end) => smooth(clamp((progress-start)/(end-start)));
 
+function mountDisclosure(button, content, breakpoint) {
+  const panel = document.createElement('div');
+  panel.className = 'disclosure-panel';
+  const clip = document.createElement('div');
+  clip.className = 'disclosure-clip';
+  content.before(panel);
+  panel.append(clip);
+  clip.append(content);
+  content.hidden = false;
+
+  let expanded = button.getAttribute('aria-expanded') === 'true';
+  function sync() {
+    const open = expanded || breakpoint?.matches === false;
+    button.setAttribute('aria-expanded', open);
+    panel.inert = !open;
+  }
+  button.addEventListener('click', () => {
+    expanded = !expanded;
+    sync();
+  });
+  breakpoint?.addEventListener('change', sync);
+  sync();
+}
+
+// Match the CSS carousel easing for explicit steps on native scroll tracks.
+function galleryEase(progress) {
+  const cubic = (t, a, b) => 3 * t * (1 - t) * (a * (1 - t) + b * t) + t * t * t;
+  let low = 0, high = 1;
+  for (let i = 0; i < 12; i++) {
+    const t = (low + high) / 2;
+    if (cubic(t, .645, .355) < progress) low = t;
+    else high = t;
+  }
+  return cubic((low + high) / 2, .045, 1);
+}
+
+function glideSlide(from, to, draw, finish) {
+  if (reduce.matches || Math.abs(to - from) < 1) {
+    draw(to);
+    finish();
+    return null;
+  }
+  const start = performance.now();
+  let frame = requestAnimationFrame(paint);
+  function paint(now) {
+    const progress = reduce.matches ? 1 : clamp((now - start) / 600);
+    if (progress < 1) {
+      draw(from + (to - from) * galleryEase(progress));
+      frame = requestAnimationFrame(paint);
+    } else {
+      draw(to);
+      finish();
+    }
+  }
+  return () => cancelAnimationFrame(frame);
+}
+
 // Clip the original artwork along its inter-letter spaces. The diagonal
 // between the reflected R and A follows the actual gap between their strokes.
 function createWordmark(mark, fullProgress = .77) {

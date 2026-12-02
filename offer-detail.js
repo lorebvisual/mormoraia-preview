@@ -18,24 +18,11 @@
   reveal(leadPhoto, 0, 'offer-curtain', lead);
   reveal(lead.querySelector('p'), 1.68, 'offer-lead-caption', lead);
 
-  const disclosures = [...infoCopy.querySelectorAll('.offer-step-toggle')].map(button => {
+  for (const button of infoCopy.querySelectorAll('.offer-step-toggle')) {
     const content = document.getElementById(button.getAttribute('aria-controls'));
-    button.addEventListener('click', () => {
-      const expanded = button.getAttribute('aria-expanded') === 'false';
-      button.setAttribute('aria-expanded', expanded);
-      content.hidden = !expanded;
-      content.classList.toggle('offer-disclosure-open', expanded);
-    });
-    return {button, content};
-  });
-  function syncDisclosures() {
-    for (const {button, content} of disclosures) {
-      content.hidden = desktopBooking.matches && button.getAttribute('aria-expanded') === 'false';
-    }
+    mountDisclosure(button, content, desktopBooking);
   }
-  syncDisclosures();
   infoCopy.dataset.disclosures = '';
-  desktopBooking.addEventListener('change', syncDisclosures);
 
   const cues = steps.flatMap((step, index) => {
     const heading = step.querySelector('.offer-step-title');
