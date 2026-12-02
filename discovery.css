@@ -374,7 +374,7 @@
   .experience-feature {
     --experience-title-duration:.96s;
     --experience-title-stagger:.14s;
-    --experience-opening-photo-delay:calc(var(--experience-title-duration) + var(--experience-title-stagger));
+    --experience-opening-photo-delay:calc(var(--experience-title-stagger) + .08s);
     --experience-photo-offset-y:-56px;
   }
   .experience-feature-title > .stay-heading-reveal {
