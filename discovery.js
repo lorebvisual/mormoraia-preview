@@ -69,8 +69,17 @@
 
     const heading = main.querySelector('.experience-showcase > .discovery-heading');
     revealHeading(heading);
+    const carouselEntrance = new IntersectionObserver((entries, observer) => {
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        target.classList.add('seen');
+        observer.unobserve(target);
+      }
+    });
     main.querySelectorAll('.experience-showcase .discovery-card').forEach((card, index) => {
-      reveal(card, index < 2 ? .96 + index * .16 : .14, 'discovery-card-enter', card);
+      card.classList.add('discovery-card-enter');
+      if (index === 1) card.style.setProperty('--delay', '.16s');
+      carouselEntrance.observe(card);
     });
   }
 
