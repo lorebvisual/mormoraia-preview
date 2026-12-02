@@ -52,8 +52,10 @@
 @media (prefers-reduced-motion:no-preference) {
   .offer-closing-word,.offer-closing-letter {display:inline-block}
   .offer-closing-letter {
-    opacity:var(--closing-letter,0);
-    transform:translateY(calc((1 - var(--closing-letter,0)) * 14px));
+    --letter-progress:clamp(0,calc((var(--offer-closing-progress,0) - var(--offer-letter-start)) / .13),1);
+    --letter-opacity:calc(var(--letter-progress) * var(--letter-progress) * (3 - 2 * var(--letter-progress)));
+    opacity:var(--letter-opacity);
+    transform:translateY(calc((1 - var(--letter-opacity)) * 14px));
   }
   .offer-closing[data-motion] p {opacity:var(--closing-copy,0)}
   .offer-closing[data-motion] .offer-closing-cta {opacity:var(--closing-cta,0)}

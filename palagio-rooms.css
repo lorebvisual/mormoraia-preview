@@ -94,6 +94,7 @@
   .palagio-page .room-details img {filter: invert(1)}
 
   .palagio-page .room-panel .ds-button {
+    --cta-state-fill:white;
     padding: 12px clamp(32px, 3.704vw, 64px);
     background: white;
     color: black;

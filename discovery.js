@@ -122,21 +122,11 @@
 
   const detail = main.querySelector('.experience-detail-intro');
   if (detail) {
-    const copy = detail.querySelector(':scope > .discovery-copy');
-    const facts = detail.querySelector('.experience-detail-facts');
-    const actions = detail.querySelector('.experience-detail-actions');
-    reveal(detail.querySelector('.experience-back'), 0, 'reveal', detail);
-    revealHeading(detail.querySelector('h1'), .14, detail);
-    reveal(copy, 1.05, 'reveal', detail);
-    reveal(facts, 1.25, 'reveal', detail);
-    reveal(actions, 1.45, 'reveal', detail);
-    if (typeof revealInOrder === 'function') {
-      revealInOrder([
-        {anchor:detail, after:0},
-        {element:copy, anchor:copy, after:1240},
-        {element:facts, anchor:facts, after:580},
-        {element:actions, anchor:actions, after:580}
-      ], 'experience-intro-fade');
+    for (const line of detail.querySelector('h1').children) {
+      reveal(line, 0, 'detail-intro-title-line', detail);
+    }
+    for (const part of detail.children) {
+      if (part.tagName !== 'H1') reveal(part, 0, 'detail-intro-part', detail);
     }
   }
 
@@ -186,18 +176,21 @@
     sync();
   }
 
-  function mountPageCarousel(root, viewport, slides, updateSlide) {
+  function mountPageCarousel(root, viewport, track, slides, updateSlide) {
     const runway = document.createElement('div');
     runway.className = 'experience-scroll-runway';
     viewport.before(runway);
     runway.append(viewport);
     const active = () => desktopBooking.matches && !reduce.matches;
-    let distance = 0, pinTop = 0, stops = [], frame = 0, visibleSlide = -1;
+    let distance = 0, pinTop = 0, stops = [], frame = 0, visibleSlide = -1, paintedOffset;
 
     function paint() {
       if (!active()) return;
       const offset = Math.max(0, Math.min(distance, pinTop - runway.getBoundingClientRect().top));
-      if (Math.abs(viewport.scrollLeft - offset) > .5) viewport.scrollLeft = offset;
+      if (offset !== paintedOffset) {
+        paintedOffset = offset;
+        track.style.transform = 'translate3d(' + -offset + 'px,0,0)';
+      }
       const next = closestSlide(stops, offset);
       if (visibleSlide === next) return;
       visibleSlide = next;
@@ -214,9 +207,9 @@
       const available = innerHeight - viewport.offsetHeight;
       // On short screens, let the card scroll far enough to show its button before pinning.
       pinTop = Math.min(available / 2, available);
-      distance = viewport.scrollWidth - viewport.clientWidth;
-      const first = slides[0].offsetLeft;
-      stops = slides.map(slide => slide.offsetLeft - first);
+      distance = Math.max(0, track.getBoundingClientRect().width - viewport.clientWidth);
+      const first = slides[0].getBoundingClientRect().left;
+      stops = slides.map(slide => slide.getBoundingClientRect().left - first);
       runway.style.setProperty('--experience-pin-top', pinTop + 'px');
       runway.style.setProperty('--experience-scroll-distance', distance + 'px');
       paint();
@@ -225,6 +218,8 @@
     function sync() {
       root.toggleAttribute('data-scroll-carousel', active());
       visibleSlide = -1;
+      paintedOffset = undefined;
+      if (!active()) track.style.removeProperty('transform');
       measure();
     }
 
@@ -237,7 +232,6 @@
     addEventListener('scroll', schedule, {passive:true});
     addEventListener('resize', measure);
     addEventListener('pageshow', schedule);
-    viewport.addEventListener('scroll', schedule, {passive:true});
     viewport.addEventListener('focusin', event => {
       if (!active() || !event.target.matches(':focus-visible')) return;
       const next = slides.indexOf(event.target.closest('.discovery-card'));
@@ -279,7 +273,7 @@
     const stacked = () => stackedOnDesktop && desktopBooking.matches;
     const experienceList = () => isExperienceShowcase && compact.matches;
     const fullscreen = () => !isFilmstrip && !desktopBooking.matches && !experienceList();
-    const pageCarousel = isExperienceShowcase ? mountPageCarousel(root, viewport, slides, updateSlide) : null;
+    const pageCarousel = isExperienceShowcase ? mountPageCarousel(root, viewport, track, slides, updateSlide) : null;
     const manualScroll = () => !stacked() && !experienceList() && !pageCarousel?.active();
     const logicalIndex = frame => loops ? frame % slides.length : frame;
     const originalFrame = slide => slide + (loops ? slides.length : 0);

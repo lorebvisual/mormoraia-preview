@@ -5,7 +5,6 @@
   const roomAnchors = roomSequence ? [...roomSequence.querySelectorAll(':scope > .room-position')] : [];
   const desktopRooms = matchMedia('(min-width:1025px) and (hover:hover) and (pointer:fine)');
   const nativeHubScroll = document.documentElement.matches('.experiences-v2,.offers-hub');
-  const compactLayout = matchMedia('(max-width:1024px)');
   const roomWheelThreshold = 32;
   const roomWheelQuiet = 180;
   let frame = 0, target = 0, lastPosition = 0, lastTime = 0;
@@ -134,7 +133,7 @@
     const horizontal = Math.abs(event.deltaX) >= Math.abs(dy);
     if (roomMotion && horizontal && !event.ctrlKey && !event.metaKey) return;
     if (event.defaultPrevented || event.ctrlKey || event.metaKey ||
-        event.shiftKey || horizontal || preference.matches || (nativeHubScroll && compactLayout.matches) ||
+        event.shiftKey || horizontal || preference.matches || nativeHubScroll ||
         document.documentElement.classList.contains('menu-open') || (window.visualViewport?.scale || 1) > 1 ||
         event.target.closest?.('input,textarea,select,[contenteditable="true"],#n1051.expanded,[role="slider"]')) {
       stop();

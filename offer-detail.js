@@ -9,17 +9,12 @@
   const introButton = intro.querySelector('.offer-package-button');
 
   presentHero(page, leadPhoto.querySelector('img').currentSrc);
-  [...intro.querySelector('.offer-page-title').children].forEach((line,index) => {
-    reveal(line, index * .14, 'stay-heading-reveal', intro);
-  });
-  reveal(intro.querySelector('.offer-page-rule'), .88, 'line', intro);
-  reveal(introCopy, .9, 'offer-intro-cta', intro);
-  reveal(introButton, 1.04, 'offer-intro-cta', intro);
-  revealInOrder([
-    {anchor:intro, after:0},
-    {element:introCopy, anchor:introCopy, after:1870},
-    {element:introButton, anchor:introButton, after:640}
-  ], 'offer-compact-intro-fade');
+  for (const line of intro.querySelector('.offer-page-title').children) {
+    reveal(line, 0, 'detail-intro-title-line', intro);
+  }
+  reveal(intro.querySelector('.offer-page-rule'), 0, 'detail-intro-line', intro);
+  reveal(introCopy, 0, 'detail-intro-part', intro);
+  reveal(introButton, 0, 'detail-intro-part', intro);
   reveal(leadPhoto, 0, 'offer-curtain', lead);
   reveal(lead.querySelector('p'), 1.68, 'offer-lead-caption', lead);
 

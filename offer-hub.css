@@ -85,18 +85,38 @@
 @media (prefers-reduced-motion:no-preference) {
   .offer-module[data-offer-sticky] {position:sticky;top:var(--offer-layer-stop)}
 }
+@media (width > 1024px) and (prefers-reduced-motion:no-preference) {
+  .offer-module[data-offer-scroll] .room-panel::before {
+    --panel-fill:clamp(0,calc(var(--offer-panel-progress,0) / .56),1);
+    transform:scaleX(calc(var(--panel-fill) * var(--panel-fill) * (3 - 2 * var(--panel-fill))));
+    transition:none;
+  }
+  .offer-module[data-offer-scroll] .room-panel > * {
+    --item-progress:clamp(0,calc((var(--offer-panel-progress,0) - var(--item-start,.18)) / .36),1);
+    --item-opacity:calc(var(--item-progress) * var(--item-progress) * (3 - 2 * var(--item-progress)));
+    opacity:var(--item-opacity);
+    translate:0 calc((1 - var(--item-opacity)) * 9px);
+  }
+  .offer-module .room-details {--item-start:.28}
+  .offer-module .offer-module-copy {--item-start:.40}
+  .offer-module .room-panel .ds-button {--item-start:.54}
+  .offer-module[data-offer-scroll] .room-panel:focus-within::before {transform:scaleX(1)}
+  .offer-module[data-offer-scroll] .room-panel:focus-within > * {opacity:1;translate:none}
+  .offer-module[data-offer-scroll] .offer-module-media {opacity:var(--offer-photo-progress,0)}
+}
 @media (max-width:1024px) and (prefers-reduced-motion:no-preference) {
   .offer-separator[data-motion] span {transform:scaleX(var(--offer-separator-progress,0))}
   .offer-separator[data-motion] img {opacity:var(--offer-separator-progress,0)}
-  .offer-module .room-photo-entrance {opacity:1;transition:none}
-  .offer-module[data-motion] .room-panel > .reveal {
+  .offer-module[data-motion] .room-panel > * {
     opacity:0;
-    translate:none;
-    transition:opacity .76s var(--silk) var(--offer-cue,0s);
   }
   .offer-module .offer-module-copy {--offer-cue:.24s}
   .offer-module .room-panel .ds-button {--offer-cue:.49s}
-  .offer-module[data-motion] .room-panel > .reveal.seen,.offer-module[data-motion] .room-panel:focus-within > .reveal {opacity:1}
+  .offer-module[data-motion] .room-panel-slot.is-visible .room-panel > * {
+    opacity:1;
+    transition:opacity .76s var(--silk) var(--offer-cue,0s),background-color .42s var(--ease);
+  }
+  .offer-module[data-motion] .room-panel:focus-within > * {opacity:1;transition-delay:0s}
   .offer-module[data-motion] .offer-module-media picture {
     clip-path:inset(100% 0 0);
     transition:clip-path 1.16s var(--curtain) var(--offer-photo-delay,0ms);

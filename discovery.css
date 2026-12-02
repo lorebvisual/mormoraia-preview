@@ -22,7 +22,6 @@
   font:400 16px/1.4 "Satoshi UI",sans-serif;
   letter-spacing:.08em;
 }
-.discovery-page .discovery-button:hover {background:#43505b}
 .discovery-page .discovery-button:focus-visible {outline:1px solid currentColor;outline-offset:4px}
 
 .experience-feature {
@@ -94,7 +93,7 @@
   content:"";display:block;height:var(--experience-scroll-distance,0px);
 }
 .experience-showcase[data-scroll-carousel] .discovery-viewport {
-  position:sticky;top:var(--experience-pin-top,0px);overflow:hidden;scroll-snap-type:none;
+  position:sticky;top:var(--experience-pin-top,0px);overflow:clip;scroll-snap-type:none;
 }
 .experience-showcase[data-scroll-carousel] .discovery-loop-copy {display:none}
 .experience-showcase .discovery-track {
@@ -141,8 +140,7 @@
 .offers-showcase .discovery-card-title > * {display:block}
 .offers-showcase .discovery-card-title .discovery-compact-title {display:none}
 .offers-showcase .discovery-rule {display:block}
-.offers-showcase .discovery-button {background:#fff;color:#000;margin-top:0}
-.offers-showcase .discovery-button:hover {background:#e3e3e3}
+.offers-showcase .discovery-button {--cta-state-fill:#e3e3e3;background:#fff;color:#000;margin-top:0}
 
 .experience-detail-intro {
   display:grid;
@@ -286,8 +284,7 @@
   .experience-showcase .discovery-card-title,.offers-showcase .discovery-card-title {font-size:min(48px,12.8vw)}
   .experience-showcase .discovery-card-title > * {display:block}
   .experience-showcase .discovery-card-copy p {max-width:26ch;font-weight:700}
-  .experience-showcase .discovery-button {background:#fff;color:#000;margin:0}
-  .experience-showcase .discovery-button:hover {background:#e3e3e3}
+  .experience-showcase .discovery-button {--cta-state-fill:#e3e3e3;background:#fff;color:#000;margin:0}
   .offers-showcase .discovery-card-title .discovery-wide-title {display:none}
   .offers-showcase .discovery-card-title .discovery-compact-title {display:block}
   .discovery-carousel-controls {
@@ -329,25 +326,6 @@
   .experience-filmstrip .discovery-track {gap:43.23px}
 }
 
-@media (max-width:1024px) and (prefers-reduced-motion:no-preference) {
-  .experience-detail-intro > .experience-intro-fade.reveal {
-    opacity:0;
-    translate:none;
-    transition:none;
-  }
-  .experience-detail-intro > .experience-intro-fade.sequence-seen {
-    animation:experience-intro-block-fade .58s var(--silk) var(--sequence-delay,0ms) both;
-  }
-  .experience-detail-intro > .experience-intro-fade:focus-within {
-    animation:none;
-    opacity:1;
-  }
-  @keyframes experience-intro-block-fade {
-    from {opacity:0}
-    to {opacity:1}
-  }
-}
-
 @media (max-width:720px) {
   .experience-wide-text {display:none}
   .experience-mobile-text {display:inline}
@@ -380,8 +358,10 @@
   .experience-showcase .discovery-card-title a > * {display:block}
   #experience-wine-tasting .discovery-card-title {line-height:1.2}
   .experience-showcase .discovery-card-copy p {max-width:none;font-weight:400}
-  .experience-showcase .discovery-button {margin-top:16px;background:var(--discovery-button);color:#fff}
-  .experience-showcase .discovery-button:hover {background:#43505b}
+  .experience-showcase .discovery-button {
+    --cta-state-fill:var(--dark-cta-hover);
+    margin-top:16px;background:var(--discovery-button);color:#fff;
+  }
   .experience-showcase .discovery-photo {order:0;position:static;z-index:auto;overflow:hidden}
   .experience-showcase .discovery-photo img {height:auto}
   .experience-detail-intro {position:relative;padding-block:96px 64px}
