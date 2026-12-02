@@ -323,7 +323,17 @@
 }
 
 @media (max-width:720px) {
-  .experience-feature {padding-top:96px}
+  .experience-feature {
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    overflow:visible;
+    padding-top:96px;
+  }
+  /* Let the image set the frame height before applying the scroll transform. */
+  .experience-feature-frame {aspect-ratio:auto}
+  .experience-feature-photo {position:static;overflow:visible}
+  .experience-feature-photo img {height:auto}
   .experience-detail-intro {position:relative;padding-block:96px 64px}
   .experience-back {position:absolute;top:24px;left:24px;padding:2px 4px;background:transparent}
   .experience-back img {width:12px;height:12px}
@@ -331,13 +341,13 @@
 }
 
 @media (max-width:1024px) and (prefers-reduced-motion:no-preference) {
-  .experience-feature[data-feature-motion] .experience-feature-photo {scale:var(--feature-scale,.6);transform-origin:center}
+  .experience-feature[data-feature-motion] .experience-feature-photo {transform:scale(var(--feature-scale,.6));transform-origin:center}
   .experience-feature[data-feature-motion] .experience-feature-copy {opacity:var(--feature-copy-opacity,0)}
 }
 
 @media (max-width:720px) and (prefers-reduced-motion:no-preference) {
   .experience-feature[data-feature-motion] .experience-feature-photo {
-    scale:var(--feature-scale,.444444);
+    transform:scale(var(--feature-scale,.444444));
     transform-origin:top left;
   }
 }
