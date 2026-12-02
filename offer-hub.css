@@ -88,9 +88,17 @@
 @media (width > 1024px) and (prefers-reduced-motion:no-preference) {
   .offer-module[data-offer-scroll] .offer-module-media {opacity:var(--offer-photo-progress,0)}
 }
-@media (max-width:1024px) and (prefers-reduced-motion:no-preference) {
+@media (720px < width <= 1024px) and (prefers-reduced-motion:no-preference) {
   .offer-separator[data-motion] span {transform:scaleX(var(--offer-separator-progress,0))}
   .offer-separator[data-motion] img {opacity:var(--offer-separator-progress,0)}
+}
+@media (max-width:720px) and (prefers-reduced-motion:no-preference) {
+  .offer-separator[data-motion].seen span {transition:transform .88s var(--silk)}
+  .offer-separator[data-motion].seen img {transition:opacity .72s var(--silk)}
+  .offer-separator[data-motion]:not(.seen) span {transform:scaleX(0)}
+  .offer-separator[data-motion]:not(.seen) img {opacity:0}
+}
+@media (max-width:1024px) and (prefers-reduced-motion:no-preference) {
   .offer-module[data-motion] .room-panel > * {
     opacity:0;
   }

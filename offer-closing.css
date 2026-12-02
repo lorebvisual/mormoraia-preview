@@ -51,17 +51,27 @@
 
 @media (prefers-reduced-motion:no-preference) {
   .offer-closing-word,.offer-closing-letter {display:inline-block}
-  .offer-closing-letter {
-    --letter-progress:clamp(0,calc((var(--offer-closing-progress,0) - var(--offer-letter-start)) / .13),1);
-    --letter-opacity:calc(var(--letter-progress) * var(--letter-progress) * (3 - 2 * var(--letter-progress)));
-    opacity:var(--letter-opacity);
-    transform:translateY(calc((1 - var(--letter-opacity)) * 14px));
+  .offer-closing[data-motion]:not(.seen) :is(.offer-closing-letter,p,.offer-closing-cta) {opacity:0}
+  .offer-closing[data-motion]:not(.seen) .offer-closing-cta {pointer-events:none}
+  .offer-closing[data-motion].seen .offer-closing-letter {
+    --closing-rise:14px;
+    animation:offer-closing-in .36s var(--silk) var(--offer-letter-delay) backwards;
   }
-  .offer-closing[data-motion] p {opacity:var(--closing-copy,0)}
-  .offer-closing[data-motion] .offer-closing-cta {opacity:var(--closing-cta,0)}
-  .offer-closing[data-motion]:not([data-cta-visible]) .offer-closing-cta:not(:focus-visible) {pointer-events:none}
-  .offer-closing:has(:focus-visible) :is(.offer-closing-letter,p,.offer-closing-cta) {
-    opacity:1;
-    transform:none;
+  .offer-closing[data-motion].seen p {animation:offer-closing-in .42s var(--silk) .76s backwards}
+  .offer-closing[data-motion].seen .offer-closing-cta {
+    animation:offer-closing-cta-in .42s var(--silk) 1.04s backwards;
+  }
+  .offer-closing[data-motion]:has(:focus-visible) :is(.offer-closing-letter,p,.offer-closing-cta) {
+    opacity:1!important;
+    transform:none!important;
+    pointer-events:auto!important;
+  }
+  @keyframes offer-closing-in {
+    from {opacity:0;transform:translateY(var(--closing-rise,0px))}
+    to {opacity:1;transform:none}
+  }
+  @keyframes offer-closing-cta-in {
+    from {opacity:0;pointer-events:none}
+    to {opacity:1;pointer-events:auto}
   }
 }

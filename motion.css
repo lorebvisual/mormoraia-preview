@@ -152,7 +152,7 @@ html{--u:calc(100vw / 860)}#n1780{gap:64px}
     --panel-copy-in:panel-copy-in var(--panel-copy-duration) var(--silk) var(--panel-copy-delay) backwards;
     animation:var(--panel-copy-in);
   }
-  :is(.editorial-panel,.offer-module .room-panel).panel-sequence.seen > :first-child {
+  .offer-module .panel-sequence.seen > :first-child {
     animation:var(--panel-copy-in),panel-title-in .76s var(--silk) var(--panel-copy-delay) backwards;
   }
   .panel-sequence.panel-mask:focus-within::before {transform:scaleX(1);transition-duration:0s}

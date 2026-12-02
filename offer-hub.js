@@ -6,6 +6,7 @@
     return {module, slot, panel, media:module.querySelector('.offer-module-media'), photoProgress:0};
   });
   const separator = document.querySelector('.offer-separator');
+  const separatorMark = separator.querySelector('img');
 
   const targets = new Map();
   for (const layout of layouts) {
@@ -35,7 +36,8 @@
   function paint() {
     frame = 0;
     if (reduce.matches) return;
-    const height = window.visualViewport?.height || innerHeight;
+    const viewport = window.visualViewport;
+    const height = viewport?.height || innerHeight;
     if (desktopBooking.matches) {
       const opening = document.documentElement.hasAttribute('data-site-opening');
       const updates = layouts.filter(layout => !layout.panel.classList.contains('seen') || layout.photoProgress < 1)
@@ -62,6 +64,12 @@
       }
       return;
     }
+    if (compact.matches) {
+      if (document.documentElement.hasAttribute('data-site-opening')) return;
+      const entry = (viewport?.offsetTop || 0) + height * .92;
+      if (separatorMark.getBoundingClientRect().top <= entry) separator.classList.add('seen');
+      return;
+    }
     const progress = phase(separator.getBoundingClientRect().top, height * .92, height * .5);
     if (progress === previous) return;
     previous = progress;
@@ -69,7 +77,8 @@
   }
 
   function schedule() {
-    if (!frame) frame = requestAnimationFrame(paint);
+    if (frame || reduce.matches || (compact.matches && separator.classList.contains('seen'))) return;
+    frame = requestAnimationFrame(paint);
   }
 
   function sync() {

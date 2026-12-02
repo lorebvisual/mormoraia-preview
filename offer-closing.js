@@ -9,10 +9,14 @@
   });
   document.querySelectorAll('[data-offer-sticky]').forEach(layer => layers.observe(layer));
 
+  if (reduce.matches) return;
   const title = section.querySelector('h2');
+  const cta = section.querySelector('.offer-closing-cta');
+  const viewport = window.visualViewport;
+  const entrance = new AbortController();
+  const {signal} = entrance;
+  const sectionSize = new ResizeObserver(schedule);
   let frame = 0;
-  let previous;
-  let titleInset;
 
   function prepareTitle() {
     const letters = [];
@@ -39,48 +43,56 @@
       line.replaceChildren(fragment);
     }
     letters.forEach((letter, index) => {
-      letter.style.setProperty('--offer-letter-start', index * .34 / Math.max(1, letters.length - 1));
+      letter.style.setProperty('--offer-letter-delay', 440 * index / Math.max(1, letters.length - 1) + 'ms');
     });
     section.dataset.motion = '';
   }
 
-  function paint() {
+  function finish() {
+    section.removeAttribute('data-motion');
+  }
+
+  function stopWatching() {
+    entrance.abort();
+    sectionSize.disconnect();
+  }
+
+  function checkEntrance() {
     frame = 0;
-    if (reduce.matches) return;
-    if (!section.hasAttribute('data-motion')) prepareTitle();
-    const viewport = window.visualViewport;
+    if (reduce.matches) {
+      finish();
+      stopWatching();
+      return;
+    }
+    if (document.documentElement.hasAttribute('data-site-opening')) return;
+
     const height = viewport?.height || innerHeight;
-    const bottom = (viewport?.offsetTop || 0) + height;
+    const top = viewport?.offsetTop || 0;
+    const bottom = top + height;
     const bounds = section.getBoundingClientRect();
     const coverage = Math.min(bounds.height, height * (desktopBooking.matches ? .45 : .5));
     const pastCoverage = bottom - coverage - bounds.top;
-    titleInset ??= title.offsetTop;
-    const titleInView = bottom - Math.min(64, height * .12) - bounds.top - titleInset;
-    const progress = clamp(Math.min(pastCoverage, titleInView) / (height * .6));
-    if (progress === previous) return;
-    previous = progress;
+    const titleInView = bottom - Math.min(64, height * .12) - bounds.top - title.offsetTop;
+    if (pastCoverage < 0 || titleInView < 0) return;
 
-    section.style.setProperty('--offer-closing-progress', progress);
-    section.style.setProperty('--closing-copy', phase(progress, .49, .72));
-    section.style.setProperty('--closing-cta', phase(progress, .74, .94));
-    section.toggleAttribute('data-cta-visible', progress > .79);
+    if (bounds.bottom <= top) finish();
+    else section.classList.add('seen');
+    stopWatching();
   }
 
   function schedule() {
-    if (!frame) frame = requestAnimationFrame(paint);
+    if (!frame && !signal.aborted) frame = requestAnimationFrame(checkEntrance);
   }
 
-  function measure() {
-    titleInset = undefined;
-    schedule();
-  }
-
-  addEventListener('scroll', schedule, {passive:true});
-  addEventListener('resize', measure);
-  addEventListener('pageshow', measure);
-  window.visualViewport?.addEventListener('resize', measure);
-  reduce.addEventListener('change', schedule);
-  document.fonts.ready.then(measure);
-  new ResizeObserver(measure).observe(section);
-  paint();
+  prepareTitle();
+  cta.addEventListener('animationend', finish, {once:true});
+  cta.addEventListener('animationcancel', finish, {once:true});
+  addEventListener('scroll', schedule, {passive:true,signal});
+  addEventListener('resize', schedule, {signal});
+  addEventListener('pageshow', schedule, {signal});
+  viewport?.addEventListener('resize', schedule, {signal});
+  reduce.addEventListener('change', schedule, {signal});
+  sectionSize.observe(section);
+  document.fonts.ready.then(schedule);
+  afterSiteOpening(schedule);
 })();
