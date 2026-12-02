@@ -89,6 +89,71 @@
     reveal(detail.querySelector('.experience-detail-actions'), 1.45, 'reveal', detail);
   }
 
+  function closestSlide(stops, left) {
+    return stops.reduce((nearest, stop, index) =>
+      Math.abs(stop - left) < Math.abs(stops[nearest] - left) ? index : nearest, 0);
+  }
+
+  function mountPageCarousel(root, viewport, slides, updateSlide) {
+    const runway = document.createElement('div');
+    runway.className = 'experience-scroll-runway';
+    viewport.before(runway);
+    runway.append(viewport);
+    const active = () => desktopBooking.matches && !reduce.matches;
+    let distance = 0, pinTop = 0, stops = [], frame = 0, visibleSlide = -1;
+
+    function paint() {
+      if (!active()) return;
+      const offset = Math.max(0, Math.min(distance, pinTop - runway.getBoundingClientRect().top));
+      if (Math.abs(viewport.scrollLeft - offset) > .5) viewport.scrollLeft = offset;
+      const next = closestSlide(stops, offset);
+      if (visibleSlide === next) return;
+      visibleSlide = next;
+      updateSlide(next);
+    }
+
+    function schedule() {
+      if (!active() || frame) return;
+      frame = requestAnimationFrame(() => { frame = 0; paint(); });
+    }
+
+    function measure() {
+      if (!active()) return;
+      const available = innerHeight - viewport.offsetHeight;
+      // On short screens, let the card scroll far enough to show its button before pinning.
+      pinTop = Math.min(available / 2, available);
+      distance = viewport.scrollWidth - viewport.clientWidth;
+      const first = slides[0].offsetLeft;
+      stops = slides.map(slide => slide.offsetLeft - first);
+      runway.style.setProperty('--experience-pin-top', pinTop + 'px');
+      runway.style.setProperty('--experience-scroll-distance', distance + 'px');
+      paint();
+    }
+
+    function sync() {
+      root.toggleAttribute('data-scroll-carousel', active());
+      visibleSlide = -1;
+      measure();
+    }
+
+    function select(index) {
+      const entry = scrollY + runway.getBoundingClientRect().top - pinTop;
+      scrollTo({top:entry + Math.min(distance, stops[index]), behavior:'instant'});
+      paint();
+    }
+
+    addEventListener('scroll', schedule, {passive:true});
+    addEventListener('resize', measure);
+    addEventListener('pageshow', schedule);
+    viewport.addEventListener('scroll', schedule, {passive:true});
+    viewport.addEventListener('focusin', event => {
+      if (!active() || !event.target.matches(':focus-visible')) return;
+      const next = slides.indexOf(event.target.closest('.discovery-card'));
+      if (next !== -1 && next !== visibleSlide) select(next);
+    });
+    return {active, measure, select, sync};
+  }
+
   function mountCarousel(root) {
     const viewport = root.querySelector('.discovery-viewport');
     const track = root.querySelector('.discovery-track');
@@ -121,6 +186,8 @@
     const frames = [...track.children];
     const stacked = () => stackedOnDesktop && desktopBooking.matches;
     const fullscreen = () => !isFilmstrip && !desktopBooking.matches;
+    const pageCarousel = isExperienceShowcase ? mountPageCarousel(root, viewport, slides, updateSlide) : null;
+    const manualScroll = () => !stacked() && !pageCarousel?.active();
     const logicalIndex = frame => loops ? frame % slides.length : frame;
     const originalFrame = slide => slide + (loops ? slides.length : 0);
 
@@ -134,9 +201,7 @@
       });
     }
     function frameAtCurrentPosition() {
-      const stops = positions();
-      return stops.reduce((nearest, stop, frame) =>
-        Math.abs(stop - viewport.scrollLeft) < Math.abs(stops[nearest] - viewport.scrollLeft) ? frame : nearest, 0);
+      return closestSlide(positions(), viewport.scrollLeft);
     }
     function updateSlide(next) {
       index = next;
@@ -147,7 +212,7 @@
       viewport.scrollTo({left:positions()[frame],behavior:instant || reduce.matches ? 'instant' : 'smooth'});
     }
     function settle() {
-      if (stacked() || pointer?.dragging) return;
+      if (!manualScroll() || pointer?.dragging) return;
       const frame = frameAtCurrentPosition();
       requested = null;
       updateSlide(logicalIndex(frame));
@@ -155,6 +220,10 @@
     }
     function advance(direction) {
       if (stacked()) return;
+      if (pageCarousel?.active()) {
+        pageCarousel.select(Math.max(0, Math.min(slides.length - 1, index + direction)));
+        return;
+      }
       root.classList.remove('is-centered-opening');
       const previous = requested ?? frameAtCurrentPosition();
       const candidate = previous + direction;
@@ -165,6 +234,10 @@
       const target = slides.findIndex(slide => slide.id && '#' + slide.id === location.hash);
       if (target === -1 || stacked()) return;
       if (target !== 0) root.classList.remove('is-centered-opening');
+      if (pageCarousel?.active()) {
+        pageCarousel.select(target);
+        return;
+      }
       updateSlide(target);
       moveTo(originalFrame(target), true);
     }
@@ -172,12 +245,13 @@
       requested = null;
       viewport.tabIndex = stacked() ? -1 : 0;
       updateSlide(index);
-      if (!stacked()) moveTo(originalFrame(index), true);
+      pageCarousel?.sync();
+      if (manualScroll()) moveTo(originalFrame(index), true);
       lastWidth = viewport.clientWidth;
     }
 
     viewport.addEventListener('scroll', () => {
-      if (stacked()) return;
+      if (!manualScroll()) return;
       if (viewport.clientWidth !== lastWidth) {
         sync();
         return;
@@ -213,11 +287,11 @@
     addEventListener('scroll', hideCursor, {passive:true});
     viewport.addEventListener('pointerdown', event => {
       requested = null;
-      if (event.pointerType !== 'mouse' || event.button !== 0 || stacked() || event.target.closest('a,button')) return;
+      if (event.pointerType !== 'mouse' || event.button !== 0 || !manualScroll() || event.target.closest('a,button')) return;
       pointer = {id:event.pointerId,x:event.clientX,y:event.clientY,left:viewport.scrollLeft,dragging:false};
     });
     viewport.addEventListener('pointermove', event => {
-      if (event.pointerType !== 'mouse' || stacked()) return;
+      if (event.pointerType !== 'mouse' || !manualScroll()) return;
       const dx = pointer ? event.clientX - pointer.x : 0;
       if (pointer?.id === event.pointerId && Math.abs(dx) > 5 && !pointer.dragging) {
         pointer.dragging = true;
@@ -262,9 +336,19 @@
     viewport.addEventListener('dragstart', event => { if (!event.target.closest('a')) event.preventDefault(); });
     for (const event of ['pointerup','pointercancel','lostpointercapture']) viewport.addEventListener(event, releasePointer);
 
-    desktopBooking.addEventListener('change', () => { hideCursor();sync(); });
-    new ResizeObserver(() => { if (viewport.clientWidth !== lastWidth) sync(); }).observe(viewport);
+    function syncMode() {
+      hideCursor();
+      pointer = null;
+      viewport.classList.remove('is-dragging');
+      sync();
+    }
+    desktopBooking.addEventListener('change', syncMode);
+    new ResizeObserver(() => {
+      if (viewport.clientWidth !== lastWidth) sync();
+      else pageCarousel?.measure();
+    }).observe(viewport);
     if (isExperienceShowcase) {
+      reduce.addEventListener('change', syncMode);
       addEventListener('hashchange', selectHash);
       addEventListener('experience-select', selectHash);
     }

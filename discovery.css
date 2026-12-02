@@ -87,6 +87,15 @@
   padding-block:clamp(64px,7.407vw,128px) clamp(100px,14.815vw,256px);
 }
 .experience-showcase > .discovery-heading {text-align:center;padding-inline:24px}
+.experience-scroll-runway {display:contents}
+.experience-showcase[data-scroll-carousel] .experience-scroll-runway {display:block;min-width:0}
+.experience-showcase[data-scroll-carousel] .experience-scroll-runway::after {
+  content:"";display:block;height:var(--experience-scroll-distance,0px);
+}
+.experience-showcase[data-scroll-carousel] .discovery-viewport {
+  position:sticky;top:var(--experience-pin-top,0px);overflow:hidden;scroll-snap-type:none;
+}
+.experience-showcase[data-scroll-carousel] .discovery-loop-copy {display:none}
 .experience-showcase .discovery-track {
   width:max-content;
   gap:16px;
