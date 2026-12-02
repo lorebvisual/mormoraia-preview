@@ -145,27 +145,19 @@ html{--u:calc(100vw / 860)}#n1780{gap:64px}
     --panel-copy-delay:.86s;
     --panel-copy-duration:.8s;
   }
+  .offer-module .panel-sequence {--panel-copy-translate:none}
   .panel-sequence.panel-mask::before {transition:transform var(--panel-curtain-duration) var(--curtain)}
   .panel-sequence.panel-mask:not(.seen) > * {opacity:0}
   .panel-sequence.panel-mask > .reveal:not(.ds-button,.ds-text-link) {transition:none}
   .panel-sequence.panel-mask.seen > * {
-    --panel-copy-in:panel-copy-in var(--panel-copy-duration) var(--silk) var(--panel-copy-delay) backwards;
-    animation:var(--panel-copy-in);
-  }
-  .offer-module .panel-sequence.seen > :first-child {
-    animation:var(--panel-copy-in),panel-title-in .76s var(--silk) var(--panel-copy-delay) backwards;
+    animation:panel-copy-in var(--panel-copy-duration) var(--silk) var(--panel-copy-delay) backwards;
   }
   .panel-sequence.panel-mask:focus-within::before {transform:scaleX(1);transition-duration:0s}
-  .panel-sequence.panel-mask:focus-within > * {opacity:1!important;translate:none!important;clip-path:none!important}
+  .panel-sequence.panel-mask:focus-within > * {opacity:1!important;translate:none!important}
 
   @keyframes panel-copy-in {
-    from {opacity:0;translate:0 6px}
+    from {opacity:0;translate:var(--panel-copy-translate,0 6px)}
     to {opacity:1;translate:none}
-  }
-  /* Include italic overhang during the reveal, then release the clip entirely. */
-  @keyframes panel-title-in {
-    from {clip-path:inset(-12px -24px calc(100% + 12px))}
-    to {clip-path:inset(-12px -24px)}
   }
 }
 .intro-photo-slot{overflow:clip}
