@@ -344,6 +344,7 @@
   .experience-showcase .discovery-track {display:block;height:auto}
   .experience-showcase .discovery-card {
     display:flex;
+    align-items:stretch;
     height:auto;
     padding-top:96px;
     color:#000;
