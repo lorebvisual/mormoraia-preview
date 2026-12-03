@@ -1,4 +1,5 @@
 @font-face{font-family:Boska;src:url(assets/Boska-Regular.otf) format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Boska;src:url(assets/Boska-Italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:Zodiak;src:url(assets/Zodiak-Variable.ttf) format("truetype");font-weight:100 900;font-display:swap}
 @font-face{font-family:Boska;src:url(assets/Boska-BoldItalic.otf) format("opentype");font-weight:700;font-style:italic;font-display:swap}
 :root{--silk:cubic-bezier(.45,.03,.18,1);--ink:#43505b;--stone:#98897b;--chalk:#f5f4f2;scrollbar-gutter:stable}
@@ -250,6 +251,7 @@ body {background-color: #fff}
 #n993{margin:0;font:400 min(96px,6.8vw)/1.4 Boska,serif;letter-spacing:normal}
 #n993.home-hero-title{font-weight:700;line-height:1.2}
 #n993 em{font-weight:300;font-style:italic}
+#n993.home-hero-title em{font-weight:400}
 #n1010{width:100%;min-width:0;font:400 24px/1.6 "Satoshi UI",sans-serif;letter-spacing:.04em}
 @media(prefers-reduced-motion:no-preference){
  .opening :is(#n993,#n1010){opacity:0}

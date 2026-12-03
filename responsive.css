@@ -50,8 +50,9 @@
   .masthead,.masthead:not(.scrolled) {
     transition:transform .82s var(--silk),padding-block .5s var(--silk),background-color .5s var(--silk),color .45s var(--ease);
   }
+  .navigation .masthead:is(.scrolled,.masthead-light) {padding-block:24px}
   .navigation:not(.is-open) .masthead:is(.scrolled,.masthead-light) {
-    padding-block:24px;background:white;color:black;backdrop-filter:none;-webkit-backdrop-filter:none;
+    background:white;color:black;backdrop-filter:none;-webkit-backdrop-filter:none;
   }
   .mast-row {grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:var(--desktop-nav-gap)}
   .mast-row :is(.nav-left,.quick-links,.nav-right) {gap:var(--desktop-nav-gap)}
@@ -79,7 +80,7 @@
     opacity:0;visibility:hidden;overflow:hidden;white-space:nowrap;
     transition:max-inline-size .5s var(--silk),padding .5s var(--silk),margin-inline-start .5s var(--silk),opacity .35s var(--ease),visibility 0s .5s,background-color var(--dark-cta-fade),color var(--dark-cta-fade);
   }
-  .navigation:not(.is-open) .masthead:is(.scrolled,.masthead-light) .sticky-booking {
+  .navigation .masthead:is(.scrolled,.masthead-light) .sticky-booking {
     max-inline-size:160px;padding:12px clamp(14px,1.85vw,32px);margin-inline-start:0;
     opacity:1;visibility:visible;transition-delay:0s;
   }
@@ -580,6 +581,7 @@
   .copy-tablet,.copy-desktop-tablet {display:none}
   .copy-desktop-mobile,.copy-mobile,.mobile-copy-break {display:inline}
   #n993 {font-size:min(48px,12.8vw);line-height:1.4}
+  #n993.home-hero-title {text-transform:uppercase}
   #n993 span {display:block}
   #n1011 {height:650px}
   #n1628 {width:max(100%,1204px);height:803px;inset:auto auto 0 50%;transform:translateX(-50%)}

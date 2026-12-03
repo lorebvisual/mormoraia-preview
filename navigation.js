@@ -112,6 +112,10 @@
   new ResizeObserver(([entry]) => {
     mast.style.setProperty('--mast-dropdown-height', entry.contentRect.height + 'px');
   }).observe(dropdown);
+  new ResizeObserver(([entry]) => {
+    const height = entry.borderBoxSize[0].blockSize;
+    shell.style.setProperty('--drawer-header-height', height + 'px');
+  }).observe(mast, {box: 'border-box'});
 
   mast.addEventListener('pointerleave', event => {
     if (event.pointerType !== 'mouse') return;

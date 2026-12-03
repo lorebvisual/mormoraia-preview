@@ -1,20 +1,18 @@
 /* Estate navigation drawer */
 .navigation {
   --menu-surface: #43505b;
-  --menu-label: #ccd2d7;
+  --menu-label: #e6e8ea;
+  --menu-muted: #a4b1bd;
   --menu-selected: #c7bbb0;
-  --menu-link-accent: var(--menu-selected);
   --menu-slide: cubic-bezier(.25,.5,0,1);
   --menu-entry-duration: .6s;
   --menu-panel-duration: .4s;
   --menu-column: 24.76852vw;
   --menu-width: calc(2 * var(--menu-column));
   --menu-header-height: 96px;
-  --menu-header-inset: 64px;
-  --menu-header-top: 48px;
   --menu-padding: clamp(32px, 3.704vw, 64px);
-  --menu-prompt-size: 32px;
-  --menu-item-size: clamp(16px, 1.15741vw, 20px);
+  --menu-block-padding: var(--menu-padding);
+  --menu-group-gap: 48px;
 }
 .estate-menu-scrim {
   position: fixed;
@@ -39,19 +37,20 @@
 }
 .is-open .estate-menu {transform: none; visibility: visible; transition-delay: 0s}
 .is-open .masthead {
-  min-height: var(--menu-header-height);
-  padding: var(--menu-header-top) var(--menu-header-inset) 0;
   background: var(--menu-surface);
-  color: white;
+  color: var(--menu-label);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   transform: none;
   opacity: 1;
-  transition: background-color .42s var(--menu-slide), color .28s var(--silk);
 }
 .is-open .mast-row > * {animation: none; opacity: 1}
-.is-open .masthead .mast-logo img {filter: none}
-.is-open .masthead :is(.mast-rule, .quick-links, .utility, .sticky-booking),
+.is-open .masthead .mast-logo img {content: url(assets/menu-wordmark-wide.svg); filter: none}
+.is-open .masthead .burger span {
+  top: calc(50% - .5px);
+  background: transparent url(assets/menu-close-stroke.svg) center no-repeat;
+}
+.is-open .masthead .mast-rule,
 .is-open #back-to-top {display: none}
 
 .menu-content, .menu-panel {
@@ -71,13 +70,14 @@
   display: flex;
   flex-direction: column;
   min-height: 100%;
-  padding: var(--menu-padding);
+  padding: var(--menu-block-padding) var(--menu-padding);
 }
 .menu-items, .menu-choices {
   display: grid;
   justify-items: start;
-  font: 400 var(--menu-item-size)/1.4 "Satoshi UI", sans-serif;
+  font: 300 20px/1.4 "Satoshi UI", sans-serif;
   letter-spacing: .08em;
+  text-transform: uppercase;
 }
 .menu-items {gap: 16px}
 .menu-title, .menu-choices a {
@@ -85,7 +85,7 @@
   color: inherit;
   transition: color .28s var(--silk);
 }
-.menu-title:is(:focus-visible, [aria-expanded="true"]) {color: var(--menu-selected)}
+.menu-title:focus-visible {color: var(--menu-selected)}
 .menu-choices, .mast-dropdown-links {
   list-style: none;
   margin: 0;
@@ -103,19 +103,20 @@
   transform-origin: left;
   transition: transform .38s var(--silk);
 }
-.menu-choices a:is(:hover, :focus-visible, [aria-current]) {color: var(--menu-link-accent)}
+.menu-choices a:is(:hover, :focus-visible, [aria-current]) {color: var(--menu-selected)}
 .menu-choices a:is(:hover, :focus-visible, [aria-current])::after {transform: scaleX(1)}
 @media (hover: hover) {
   :is(.menu-title, .menu-bottom a, .menu-subtitle a):hover {color: var(--menu-selected)}
 }
 .menu-footer {
   display: grid;
-  gap: 48px;
-  margin-block-start: 48px;
+  gap: var(--menu-group-gap);
+  margin-block-start: var(--menu-group-gap);
 }
 .menu-bottom {
   display: grid;
   gap: 16px;
+  color: var(--menu-muted);
   font: 400 16px/normal "Satoshi UI", sans-serif;
   letter-spacing: .04em;
 }
@@ -124,12 +125,11 @@
 .menu-socials img {display: block; width: 24px; height: 24px}
 .menu-tagline {
   margin: auto 0 0;
-  padding-block-start: 36px;
-  font: 700 var(--menu-prompt-size)/normal Boska, serif;
-  text-transform: uppercase;
+  padding-block-start: 32px;
+  color: var(--menu-muted);
+  font: 700 32px/normal Boska, serif;
 }
-.menu-tagline :is(span, em) {display: block}
-.menu-tagline em {font-weight: 300}
+.menu-tagline em {font-weight: 400}
 
 .menu-submenus {
   position: absolute;
@@ -162,7 +162,7 @@
 }
 .menu-subtitle {
   margin: 0;
-  color: #a4b1bd;
+  color: var(--menu-selected);
   font: 700 64px/normal Boska, serif;
   overflow-wrap: anywhere;
 }
@@ -172,7 +172,13 @@
 .menu-back {display: none}
 
 @media (width > 1024px) {
-  .is-open .masthead .mast-logo img {filter: brightness(0) invert(1)}
+  .estate-menu {inset-block-start: var(--drawer-header-height, var(--menu-header-height))}
+  /* Keep the same grid and row height when the desktop drawer covers the page. */
+  .navigation.is-open .masthead :is(.quick-links, .utility, .sticky-booking) {
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .menu-tagline em {display: block}
   .menu-submenus::before {
     content: "";
     position: absolute;
@@ -194,27 +200,24 @@
     --menu-entry-duration: .5s;
     --menu-panel-duration: .44s;
     --menu-header-inset: 48px;
+    --menu-header-top: 48px;
     --menu-padding: 64px;
-    --menu-prompt-size: 16px;
-    --menu-item-size: 16px;
-    --menu-link-accent: #98897b;
   }
   .estate-menu {background: var(--menu-surface)}
-  .is-open .masthead {color: var(--menu-label)}
+  .is-open .masthead {
+    min-height: var(--menu-header-height);
+    padding: var(--menu-header-top) var(--menu-header-inset) 0;
+    transition: background-color .42s var(--menu-slide), color .28s var(--silk);
+  }
+  .is-open .masthead .sticky-booking {display: none}
   .is-open .mast-row {grid-template-columns: 92px minmax(0, 1fr) 92px; gap: 0}
   .is-open .mast-logo {justify-self: center}
-  .is-open .masthead .mast-logo img {content: url(assets/2b521.svg)}
   .is-open .masthead .burger {height: 24px}
-  .is-open .masthead .burger span {
-    top: calc(50% - .5px);
-    background: transparent url(assets/ccb65.svg) center no-repeat;
-  }
-  .is-open .masthead .burger span + span {background-image: url(assets/1444a.svg)}
   .is-open .masthead .language button {min-height: 24px; line-height: normal}
   .menu-content {z-index: auto; transition: translate var(--menu-panel-duration) var(--menu-slide)}
   .estate-menu.has-submenu .menu-content {translate: -100% 0}
   .menu-panel {translate: 100% 0; opacity: 1}
-  .menu-panel-clip {gap: 48px; padding-block-start: var(--menu-padding)}
+  .menu-panel-clip {gap: 48px; padding-block: var(--menu-block-padding)}
   .menu-back {
     position: relative;
     display: block;
@@ -235,15 +238,30 @@
     --menu-header-height: 72px;
     --menu-header-inset: 24px;
     --menu-header-top: 24px;
-    --menu-padding: clamp(40px, 17.067vw, 64px);
+    --menu-padding: 24px;
+    --menu-block-padding: 48px;
+    --menu-group-gap: 64px;
   }
   .estate-menu {inset-block-start: 0}
   .estate-menu, .is-open .estate-menu {transform: none}
   .estate-menu-scrim {display: none}
   .is-open .masthead {background: transparent}
-  .is-open .mast-row {grid-template-columns: 42px minmax(0, 1fr) 50px}
-  .is-open .masthead .mast-logo img {content: url(assets/99b0d.svg)}
+  .is-open .mast-row {grid-template-columns: 50px minmax(0, 1fr) 50px}
+  .is-open .masthead .mast-logo img {content: url(assets/menu-wordmark-mobile.svg)}
+  .is-open .masthead .mast-rule {
+    position: absolute;
+    inset: auto var(--menu-header-inset) 0;
+    display: block;
+    margin: 0;
+    background: #798691;
+    opacity: 0;
+    transform: none;
+    animation: none;
+    transition: opacity .3s var(--silk);
+  }
+  .is-open:has(.has-submenu) .masthead .mast-rule {opacity: 1}
   .menu-content, .menu-submenus {inset-block-start: var(--menu-header-height)}
+  .menu-back img {content: url(assets/menu-back-mobile.svg)}
 }
 @media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
   .estate-menu {
