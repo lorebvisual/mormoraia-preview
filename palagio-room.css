@@ -14,8 +14,11 @@
 
 .palagio-room-detail .navigation:not(.is-open) .masthead {color: #000}
 .palagio-room-detail .navigation:not(.is-open) :is(.mast-logo img, .utility img) {filter: brightness(0)}
-.palagio-room-detail .navigation:not(.is-open) .mast-rule {background: currentColor}
 .palagio-room-detail .navigation:not(.is-open) .masthead .sticky-booking {display: flex}
+
+@media (max-width: 1024px) {
+  .palagio-room-detail .navigation:not(.is-open) .mast-rule {background: currentColor}
+}
 
 .room-detail-stage {
   position: relative;

@@ -57,7 +57,9 @@
   gallery.setAttribute('aria-label', `${room.name} photos`);
   for (const booking of document.querySelectorAll('[data-room-book]')) {
     booking.href = `mailto:info@mormoraia.it?subject=${bookingSubject}`;
-    booking.setAttribute('aria-label', `Book ${room.name}`);
+    if (!booking.classList.contains('sticky-booking')) {
+      booking.setAttribute('aria-label', `Book ${room.name}`);
+    }
   }
 
   const figures = room.photos.map(([file, caption], index) => {

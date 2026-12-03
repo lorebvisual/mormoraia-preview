@@ -1,5 +1,5 @@
 .hub-page {
-  --hub-navigation-height:94px;
+  --hub-navigation-height:96px;
   background:#fff;
   color:#000;
 }
@@ -184,7 +184,6 @@
 }
 
 @media (max-width:1024px) {
-  .hub-page {--hub-navigation-height:96px}
   .stay-hub main {padding-top:var(--hub-navigation-height)}
   .hub-page .navigation:not(.is-open) .masthead:not(.scrolled) {color:#000;background:#fff}
   .hub-page .navigation:not(.is-open) .masthead:not(.scrolled) .mast-logo img {filter:brightness(0)}

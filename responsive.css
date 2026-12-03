@@ -40,31 +40,32 @@
 }
 
 .sticky-booking {display:none}
+.booking-label-desktop {display:none}
 .navigation:not(.is-open) .scrolled .sticky-booking {display:flex}
 @media (width > 1024px) {
   .masthead {
-    --desktop-nav-gap:clamp(8px,calc(5vw - 44px),32px);
-    --desktop-nav-inset:clamp(16px,calc(9vw - 80px),64px);
-    padding:clamp(44px,2.78vw,48px) var(--desktop-nav-inset) clamp(20px,1.39vw,24px);
+    --desktop-nav-gap:clamp(20px,2.4vw,32px);
+    --desktop-nav-inset:clamp(32px,3.704vw,64px);
+    padding:48px var(--desktop-nav-inset) 24px;
   }
   .masthead,.masthead:not(.scrolled) {
     transition:transform .82s var(--silk),padding-block .5s var(--silk),background-color .5s var(--silk),color .45s var(--ease);
   }
-  .navigation .masthead:is(.scrolled,.masthead-light) {padding-block:24px}
+  .navigation .masthead.scrolled {padding-block:24px}
   .navigation:not(.is-open) .masthead:is(.scrolled,.masthead-light) {
     background:white;color:black;backdrop-filter:none;-webkit-backdrop-filter:none;
   }
-  .mast-row {grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:var(--desktop-nav-gap)}
+  .mast-row {grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:var(--desktop-nav-gap);line-height:normal}
   .mast-row :is(.nav-left,.quick-links,.nav-right) {gap:var(--desktop-nav-gap)}
+  .quick-links {text-transform:uppercase}
   .masthead .burger {height:24px}
-  .masthead .language button {min-height:24px}
+  .masthead .language button {min-height:24px;line-height:normal}
   .masthead .mast-logo img {content:url(assets/381e6.svg);width:180px;height:18px}
   .navigation:not(.is-open) .masthead:is(.scrolled,.masthead-light) .mast-logo img {content:url(assets/020b1.svg)}
   .utility img {display:block;width:24px;height:24px}
   .navigation:not(.is-open) .masthead:is(.scrolled,.masthead-light) .utility img {filter:none}
   .navigation:not(.is-open) .masthead:is(.scrolled,.masthead-light) .utility img[src$="98686.svg"] {content:url(assets/9ea1b.svg)}
   .navigation:not(.is-open) .masthead:is(.scrolled,.masthead-light) .utility img[src$="6f012.svg"] {content:url(assets/be191.svg)}
-  .navigation:not(.is-open) .masthead:is(.scrolled,.masthead-light) .utility img[src$="e18c2.svg"] {content:url(assets/698ce.svg)}
   .navigation:not(.is-open) .burger {background:url(assets/9fa5f.svg) center no-repeat}
   .navigation:not(.is-open) :is(.scrolled,.masthead-light) .burger {background-image:url(assets/81af1.svg)}
   .navigation:not(.is-open) .burger span {opacity:0}
@@ -74,16 +75,18 @@
     transition:opacity .35s var(--ease);
   }
   .masthead.scrolled .mast-rule {opacity:0}
-  .masthead.masthead-light .mast-rule {display:none}
+  .masthead.masthead-light .mast-rule {background-image:url(assets/260fa.svg)}
   .masthead .sticky-booking {
     display:flex;max-inline-size:0;padding:0;margin-inline-start:calc(-1 * var(--desktop-nav-gap));
     opacity:0;visibility:hidden;overflow:hidden;white-space:nowrap;
     transition:max-inline-size .5s var(--silk),padding .5s var(--silk),margin-inline-start .5s var(--silk),opacity .35s var(--ease),visibility 0s .5s,background-color var(--dark-cta-fade),color var(--dark-cta-fade);
   }
-  .navigation .masthead:is(.scrolled,.masthead-light) .sticky-booking {
-    max-inline-size:160px;padding:12px clamp(14px,1.85vw,32px);margin-inline-start:0;
+  .navigation .masthead.scrolled .sticky-booking {
+    max-inline-size:160px;padding:12px 32px;margin-inline-start:0;
     opacity:1;visibility:visible;transition-delay:0s;
   }
+  .booking-label-mobile {display:none}
+  .booking-label-desktop {display:inline}
 }
 @media (width > 1024px) {
   #n1745 {width:calc(100vw - 288 * var(--u));min-height:calc(247 * var(--u));padding:0;flex-direction:row;align-items:center;justify-content:space-between}
@@ -122,7 +125,7 @@
   .navigation:not(.is-open) .scrolled .nav-left {flex:0 1 var(--sticky-left)}
   .navigation:not(.is-open) .scrolled .burger {height:24px;background:url(assets/81af1.svg) center no-repeat}
   .navigation:not(.is-open) .scrolled .burger span,
-  .navigation:not(.is-open) .scrolled .nav-right .language,.sticky-booking .booking-suffix {display:none}
+  .navigation:not(.is-open) .scrolled .nav-right .language {display:none}
   .masthead .sticky-booking {padding:var(--sticky-book-padding);min-height:0}
   .sticky-booking > .layout224:first-child {font-size:var(--sticky-book-type);line-height:var(--sticky-book-leading)}
   .sticky-booking::before {content:"";position:absolute;inset:-8px 0}

@@ -75,11 +75,14 @@
 .menu-items, .menu-choices {
   display: grid;
   justify-items: start;
+}
+.menu-items {gap: 16px}
+.menu-title, .menu-choices {
   font: 300 20px/1.4 "Satoshi UI", sans-serif;
+  font-synthesis: none;
   letter-spacing: .08em;
   text-transform: uppercase;
 }
-.menu-items {gap: 16px}
 .menu-title, .menu-choices a {
   display: inline-block;
   color: inherit;
