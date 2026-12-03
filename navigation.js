@@ -17,6 +17,7 @@
   const menuContent = menu.querySelector('.menu-content');
   const menuLayout = menuContent.querySelector('.menu-layout');
   const menuItems = menu.querySelector('.menu-items');
+  const [, faq, cookiePolicy] = menu.querySelector('.menu-bottom').children;
   const menuGroups = new Map([...menu.querySelectorAll('[data-menu-group]')].map(group => [
     group.dataset.menuGroup, {
       row:group, title:group.querySelector('.menu-title'),
@@ -24,6 +25,8 @@
     }
   ]));
   const sections = new Map();
+  const desktopOrder = ['stay', 'restaurant', 'winery', 'experiences', 'offers'];
+  const compactOrder = ['stay', 'experiences', 'restaurant', 'offers', 'winery'];
   let currentGroup = null;
   let currentSection = null;
 
@@ -34,7 +37,7 @@
   }
 
   function positionMenuIndicator() {
-    if (!currentGroup) return;
+    if (!desktop.matches || !currentGroup) return;
     const gap = parseFloat(getComputedStyle(menuItems).rowGap);
     let center = currentGroup.title.getBoundingClientRect().height / 2;
     // The destination is the title's position after the other rows collapse.
@@ -45,6 +48,25 @@
     }
     menuItems.style.setProperty('--menu-indicator-y', center + 'px');
   }
+
+  function syncMenuOrder() {
+    const focused = document.activeElement;
+    let next = menuItems.firstElementChild;
+    for (const key of desktop.matches ? desktopOrder : compactOrder) {
+      const {row} = menuGroups.get(key);
+      if (row !== next) menuItems.insertBefore(row, next);
+      next = row.nextElementSibling;
+    }
+    if (desktop.matches || compact.matches) faq.after(cookiePolicy);
+    else faq.before(cookiePolicy);
+    if (menuItems.contains(focused) && document.activeElement !== focused) {
+      focused.focus({preventScroll:true});
+    }
+    positionMenuIndicator();
+  }
+  desktop.addEventListener('change', syncMenuOrder);
+  compact.addEventListener('change', syncMenuOrder);
+  syncMenuOrder();
 
   function showGroup(group) {
     const previous = currentGroup;
