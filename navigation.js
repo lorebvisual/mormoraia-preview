@@ -1,10 +1,13 @@
 (() => {
   const shell = document.querySelector('.navigation');
   const mast = shell.querySelector('.masthead');
+  const drawerScrim = document.createElement('div');
+  drawerScrim.className = 'estate-menu-scrim';
+  drawerScrim.setAttribute('aria-hidden', 'true');
   const dropdownScrim = document.createElement('div');
   dropdownScrim.className = 'mast-dropdown-scrim';
   dropdownScrim.setAttribute('aria-hidden', 'true');
-  mast.before(dropdownScrim);
+  mast.before(drawerScrim, dropdownScrim);
   const toggle = shell.querySelector('.burger');
   const menu = document.getElementById('estate-menu');
   const page = document.getElementById('n1780');
@@ -15,18 +18,12 @@
   const compact = matchMedia('(max-width:720px)');
   const desktopTopZone = 200;
   const menuContent = menu.querySelector('.menu-content');
-  const menuLayout = menuContent.querySelector('.menu-layout');
-  const menuItems = menu.querySelector('.menu-items');
-  const [, faq, cookiePolicy] = menu.querySelector('.menu-bottom').children;
-  const menuGroups = new Map([...menu.querySelectorAll('[data-menu-group]')].map(group => [
-    group.dataset.menuGroup, {
-      row:group, title:group.querySelector('.menu-title'),
-      panel:group.querySelector('.menu-panel')
-    }
-  ]));
+  const menuGroups = new Map([...menuContent.querySelectorAll('[data-menu-group]')].map(row => {
+    const key = row.dataset.menuGroup;
+    const panel = document.getElementById('full-' + key);
+    return [key, {title:row.querySelector('.menu-title'), panel, back:panel.querySelector('.menu-back')}];
+  }));
   const sections = new Map();
-  const desktopOrder = ['stay', 'restaurant', 'winery', 'experiences', 'offers'];
-  const compactOrder = ['stay', 'experiences', 'restaurant', 'offers', 'winery'];
   let currentGroup = null;
   let currentSection = null;
 
@@ -36,54 +33,33 @@
     panel.setAttribute('aria-hidden', String(!expanded));
   }
 
-  function positionMenuIndicator() {
-    if (!desktop.matches || !currentGroup) return;
-    const gap = parseFloat(getComputedStyle(menuItems).rowGap);
-    let center = currentGroup.title.getBoundingClientRect().height / 2;
-    // The destination is the title's position after the other rows collapse.
-    for (const row of menuItems.children) {
-      if (row === currentGroup.row) break;
-      const heading = row.querySelector('.menu-heading') || row;
-      center += heading.getBoundingClientRect().height + gap;
-    }
-    menuItems.style.setProperty('--menu-indicator-y', center + 'px');
-  }
-
-  function syncMenuOrder() {
-    const focused = document.activeElement;
-    let next = menuItems.firstElementChild;
-    for (const key of desktop.matches ? desktopOrder : compactOrder) {
-      const {row} = menuGroups.get(key);
-      if (row !== next) menuItems.insertBefore(row, next);
-      next = row.nextElementSibling;
-    }
-    if (desktop.matches || compact.matches) faq.after(cookiePolicy);
-    else faq.before(cookiePolicy);
-    if (menuItems.contains(focused) && document.activeElement !== focused) {
-      focused.focus({preventScroll:true});
-    }
-    positionMenuIndicator();
-  }
-  desktop.addEventListener('change', syncMenuOrder);
-  compact.addEventListener('change', syncMenuOrder);
-  syncMenuOrder();
-
   function showGroup(group) {
-    const previous = currentGroup;
-    if (previous) setExpanded(previous.title, previous.panel, false);
+    if (group === currentGroup) return;
+    if (currentGroup) setExpanded(currentGroup.title, currentGroup.panel, false);
     currentGroup = group;
-    if (group) setExpanded(group.title, group.panel, true);
-    menuLayout.toggleAttribute('data-menu-active', Boolean(group));
-    menuItems.dataset.indicator = group ? (previous ? 'move' : 'show') : 'hide';
-    positionMenuIndicator();
+    menu.classList.toggle('has-submenu', Boolean(group));
+    menuContent.inert = Boolean(group) && !desktop.matches;
+    if (group) {
+      setExpanded(group.title, group.panel, true);
+      group.panel.scrollTop = 0;
+      if (!desktop.matches) group.back.focus({preventScroll:true});
+    }
   }
-  addEventListener('resize', positionMenuIndicator);
-  document.fonts.ready.then(positionMenuIndicator);
+  function returnToMenu() {
+    const title = currentGroup?.title;
+    showGroup(null);
+    title?.focus({preventScroll:true});
+  }
   for (const group of menuGroups.values()) {
     const choices = group.panel.querySelector('.menu-choices');
     group.title.setAttribute('aria-expanded', 'false');
     group.title.setAttribute('aria-controls', group.panel.id);
-    group.panel.style.setProperty('--menu-choice-count', choices.childElementCount);
+    group.back.addEventListener('click', returnToMenu);
+    for (const link of choices.querySelectorAll('a')) {
+      if (link.origin === location.origin && link.pathname === location.pathname && link.hash === location.hash) {
+        link.setAttribute('aria-current', link.hash ? 'location' : 'page');
+      }
+    }
     group.title.addEventListener('click', event => {
       if (!open || currentGroup === group || event.defaultPrevented ||
           event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -93,8 +69,8 @@
     group.title.addEventListener('keydown', event => {
       if (event.key !== 'ArrowDown') return;
       event.preventDefault();
-      if (currentGroup !== group) showGroup(group);
-      choices.querySelector('a').focus();
+      showGroup(group);
+      choices.querySelector('a').focus({preventScroll:true});
     });
   }
 
@@ -113,6 +89,7 @@
     title.textContent = link.textContent;
     const list = menuGroups.get(key).panel.querySelector('.menu-choices').cloneNode(true);
     list.className = 'mast-dropdown-links';
+    list.querySelectorAll('[data-drawer-only]').forEach(item => item.remove());
     const panel = document.createElement('div');
     panel.className = 'mast-dropdown-panel';
     panel.id = link.getAttribute('aria-controls');
@@ -148,7 +125,17 @@
   document.addEventListener('pointerdown', event => {
     if (!mast.contains(event.target)) showDropdown(null);
   });
-  desktop.addEventListener('change', () => showDropdown(null));
+  desktop.addEventListener('change', () => {
+    showDropdown(null);
+    if (!currentGroup) return;
+    const focused = document.activeElement;
+    menuContent.inert = !desktop.matches;
+    if (menuContent.inert && menuContent.contains(focused)) {
+      currentGroup.back.focus({preventScroll:true});
+    } else if (desktop.matches && focused === currentGroup.back) {
+      currentGroup.title.focus({preventScroll:true});
+    }
+  });
 
   const gentleHeader = matchMedia('(max-width:1024px) and (prefers-reduced-motion:no-preference)');
   let headerMotion = null;
@@ -223,6 +210,7 @@
     else syncHeader();
   }
   toggle.addEventListener('click', () => showMenu(!open));
+  drawerScrim.addEventListener('click', () => showMenu(false));
   shell.querySelector('#back-to-top').addEventListener('click', () => showMenu(false, false), {capture:true});
   shell.addEventListener('click', event => {
     if (event.defaultPrevented) return;
@@ -249,8 +237,7 @@
         currentSection.link.focus({preventScroll:true});
         showDropdown(null);
       } else if (currentGroup) {
-        currentGroup.title.focus({preventScroll:true});
-        showGroup(null);
+        returnToMenu();
       } else if (open) showMenu(false);
       return;
     }

@@ -12,14 +12,14 @@
   <link rel="stylesheet" href="motion.css?v=31">
   <link rel="stylesheet" href="components.css?v=51">
   <link rel="stylesheet" href="responsive.css?v=71">
-  <link rel="stylesheet" href="navigation.css?v=21">
+  <link rel="stylesheet" href="navigation.css?v=22">
   <link rel="stylesheet" href="hubs.css?v=1">
   <link rel="stylesheet" href="discovery.css?v=16">
   <script defer src="entrances.js?v=8"></script>
   <script defer src="discovery.js?v=13"></script>
   <script defer src="footer.js?v=8"></script>
   <script defer src="page-scroll.js?v=44"></script>
-  <script defer src="navigation.js?v=48"></script>
+  <script defer src="navigation.js?v=49"></script>
   <noscript><style>.mast-row>*{opacity:1}.mast-rule{transform:none}</style></noscript>
 </head>
 <body>
@@ -39,69 +39,95 @@
  </div><div class="mast-rule" aria-hidden="true"></div>
  <div class="mast-dropdown" aria-label="Section links"><div class="mast-dropdown-clip"></div></div>
 </header>
-<div id="estate-menu" class="estate-menu" inert="" aria-hidden="true">
- <div class="menu-content">
- <div class="menu-layout">
- <nav class="menu-items" aria-label="Full menu">
-  <div class="menu-group" data-menu-group="stay">
-   <div class="menu-heading">
-    <a class="menu-title" href="stay.html">Stay</a>
-   </div>
-   <div class="menu-panel" id="full-stay" inert aria-hidden="true"><div class="menu-panel-clip"><ul class="menu-choices">
-    <li><a href="historic-residence.html">Historic Residence</a></li>
-    <li><a href="il-palagio.html">Il Palagio</a></li>
-    <li><a href="offers.html">Stay Packages</a></li>
-   </ul></div></div>
+<div id="estate-menu" class="estate-menu" inert aria-hidden="true">
+  <div class="menu-content">
+    <div class="menu-layout">
+      <nav class="menu-items" aria-label="Full menu">
+      <div class="menu-group" data-menu-group="stay">
+        <div class="menu-heading"><a class="menu-title" href="stay.html">Stay</a></div>
+      </div>
+      <div class="menu-group" data-menu-group="experiences">
+        <div class="menu-heading"><a class="menu-title" href="experiences.html" aria-current="location">Experiences</a></div>
+      </div>
+      <div class="menu-group" data-menu-group="restaurant">
+        <div class="menu-heading"><a class="menu-title" href="https://www.mormoraia.it/en/restaurant-mormoraia-san-gimignano/">Restaurant</a></div>
+      </div>
+      <div class="menu-group" data-menu-group="winery">
+        <div class="menu-heading"><a class="menu-title" href="https://www.mormoraia.it/en/cantina-mormoraia/">Winery</a></div>
+      </div>
+      <a class="menu-title" href="index.html#n1762">Our Story</a>
+      <div class="menu-group" data-menu-group="offers">
+        <div class="menu-heading"><a class="menu-title" href="offers.html">Offers</a></div>
+      </div>
+      </nav>
+      <div class="menu-footer">
+        <div class="menu-bottom"><a href="https://www.mormoraia.it/en/contact-us/">Contact us</a><span aria-disabled="true">FAQ</span><span aria-disabled="true">Cookie policy</span><span aria-disabled="true">Privacy Policy</span></div>
+        <nav class="menu-socials" aria-label="Social media"><a href="https://www.instagram.com/mormoraia/" aria-label="Instagram"><img src="assets/e393e.svg" alt=""></a><a href="https://www.facebook.com/Mormoraia" aria-label="Facebook"><img src="assets/aa4df.svg" alt=""></a><a href="https://www.youtube.com/watch?v=IN_PDBi8NO4" aria-label="YouTube"><img src="assets/baeff.svg" alt=""></a><a href="https://www.tripadvisor.it/Hotel_Review-g187901-d1177956-Reviews-Mormoraia-San_Gimignano_Tuscany.html" aria-label="Tripadvisor"><img src="assets/afcb5.svg" alt=""></a></nav>
+      </div>
+      <p class="menu-tagline"><span>A tale</span><em>Of wonder</em></p>
+    </div>
   </div>
-  <div class="menu-group" data-menu-group="restaurant">
-   <div class="menu-heading">
-    <a class="menu-title" href="https://www.mormoraia.it/en/restaurant-mormoraia-san-gimignano/">The Restaurant</a>
-   </div>
-   <div class="menu-panel" id="full-restaurant" inert aria-hidden="true"><div class="menu-panel-clip"><ul class="menu-choices">
-    <li><a href="mailto:info@mormoraia.it?subject=Restaurant%20reservation">Book</a></li>
-    <li><a href="https://www.mormoraia.it/en/restaurant-mormoraia-san-gimignano/">Menu</a></li>
-   </ul></div></div>
+  <div class="menu-submenus">
+    <section class="menu-panel" id="full-stay" inert aria-hidden="true" aria-labelledby="full-stay-heading">
+      <div class="menu-panel-clip">
+        <button class="menu-back" type="button" aria-label="Back to main menu"><img src="assets/87449.svg" alt="" width="24" height="24"></button>
+        <h2 class="menu-subtitle" id="full-stay-heading"><a href="stay.html">Stay</a></h2>
+        <ul class="menu-choices">
+          <li><a href="historic-residence.html">Historic Residence</a></li>
+          <li><a href="il-palagio.html">Il Palagio</a></li>
+          <li><a href="offers.html">Stay Packages</a></li>
+          <li data-drawer-only><a href="historic-residence.html#stay-facilities">Facilities</a></li>
+          <li data-drawer-only><a href="https://www.mormoraia.it/en/gallery/">Gallery</a></li>
+          <li data-drawer-only><a href="https://www.mormoraia.it/en/services">Wellness</a></li>
+        </ul>
+      </div>
+    </section>
+    <section class="menu-panel" id="full-experiences" inert aria-hidden="true" aria-labelledby="full-experiences-heading">
+      <div class="menu-panel-clip">
+        <button class="menu-back" type="button" aria-label="Back to main menu"><img src="assets/87449.svg" alt="" width="24" height="24"></button>
+        <h2 class="menu-subtitle" id="full-experiences-heading"><a href="experiences.html">Experiences</a></h2>
+        <ul class="menu-choices">
+          <li><a href="experience-truffle-hunting.html">Truffle Hunting</a></li>
+          <li><a href="experience-elopement-wedding.html">Elopement Wedding</a></li>
+          <li><a href="experience-wine-tasting.html">Wine Tasting</a></li>
+          <li><a href="experience-cooking-class.html">Cooking Class</a></li>
+          <li><a href="experience-romantic-dinner.html">Romantic Dinner</a></li>
+          <li><a href="experience-sunset-aperitif.html">Sunset Aperitif</a></li>
+        </ul>
+      </div>
+    </section>
+    <section class="menu-panel" id="full-restaurant" inert aria-hidden="true" aria-labelledby="full-restaurant-heading">
+      <div class="menu-panel-clip">
+        <button class="menu-back" type="button" aria-label="Back to main menu"><img src="assets/87449.svg" alt="" width="24" height="24"></button>
+        <h2 class="menu-subtitle" id="full-restaurant-heading"><a href="https://www.mormoraia.it/en/restaurant-mormoraia-san-gimignano/">Restaurant</a></h2>
+        <ul class="menu-choices">
+          <li><a href="mailto:info@mormoraia.it?subject=Restaurant%20reservation">Book</a></li>
+          <li><a href="https://www.mormoraia.it/en/restaurant-mormoraia-san-gimignano/">Menu</a></li>
+        </ul>
+      </div>
+    </section>
+    <section class="menu-panel" id="full-winery" inert aria-hidden="true" aria-labelledby="full-winery-heading">
+      <div class="menu-panel-clip">
+        <button class="menu-back" type="button" aria-label="Back to main menu"><img src="assets/87449.svg" alt="" width="24" height="24"></button>
+        <h2 class="menu-subtitle" id="full-winery-heading"><a href="https://www.mormoraia.it/en/cantina-mormoraia/">Winery</a></h2>
+        <ul class="menu-choices">
+          <li><a href="https://wineclub.mormoraia.it/en/shop/">Wine Shop</a></li>
+          <li><a href="https://www.mormoraia.it/en/le-volte-wine-bar/">Wine Bar</a></li>
+        </ul>
+      </div>
+    </section>
+    <section class="menu-panel" id="full-offers" inert aria-hidden="true" aria-labelledby="full-offers-heading">
+      <div class="menu-panel-clip">
+        <button class="menu-back" type="button" aria-label="Back to main menu"><img src="assets/87449.svg" alt="" width="24" height="24"></button>
+        <h2 class="menu-subtitle" id="full-offers-heading"><a href="offers.html">Offers</a></h2>
+        <ul class="menu-choices">
+          <li><a href="offer-taste-of-tuscany.html">Taste of Tuscany</a></li>
+          <li><a href="offer-just-the-two-of-you.html">Just the Two of You</a></li>
+          <li><a href="offer-the-spa-retreat.html">The Spa Retreat</a></li>
+        </ul>
+      </div>
+    </section>
   </div>
-  <div class="menu-group" data-menu-group="winery">
-   <div class="menu-heading">
-    <a class="menu-title" href="https://www.mormoraia.it/en/cantina-mormoraia/">Winery</a>
-   </div>
-   <div class="menu-panel" id="full-winery" inert aria-hidden="true"><div class="menu-panel-clip"><ul class="menu-choices">
-    <li><a href="https://wineclub.mormoraia.it/en/shop/">Wine Shop</a></li>
-    <li><a href="https://www.mormoraia.it/en/le-volte-wine-bar/">Wine Bar</a></li>
-   </ul></div></div>
-  </div>
-  <div class="menu-group" data-menu-group="experiences">
-   <div class="menu-heading">
-    <a class="menu-title" href="experiences.html" aria-current="location">Experiences</a>
-   </div>
-   <div class="menu-panel" id="full-experiences" inert aria-hidden="true"><div class="menu-panel-clip"><ul class="menu-choices">
-    <li><a href="experience-truffle-hunting.html">Truffle Hunting</a></li>
-    <li><a href="experience-elopement-wedding.html">Elopement Wedding</a></li>
-    <li><a href="experience-wine-tasting.html">Wine Tasting</a></li>
-    <li><a href="experience-cooking-class.html">Cooking Class</a></li>
-    <li><a href="experience-romantic-dinner.html">Romantic Dinner</a></li>
-    <li><a href="experience-sunset-aperitif.html">Sunset Aperitif</a></li>
-   </ul></div></div>
-  </div>
-  <div class="menu-group" data-menu-group="offers">
-   <div class="menu-heading">
-    <a class="menu-title" href="offers.html">Offers</a>
-   </div>
-   <div class="menu-panel" id="full-offers" inert aria-hidden="true"><div class="menu-panel-clip"><ul class="menu-choices">
-    <li><a href="offer-taste-of-tuscany.html">Taste of Tuscany</a></li>
-    <li><a href="offer-just-the-two-of-you.html">Just the Two of You</a></li>
-    <li><a href="offer-the-spa-retreat.html">The Spa Retreat</a></li>
-   </ul></div></div>
-  </div>
-  <a class="menu-title" href="index.html#n1762">Our Story</a>
- </nav>
- <div class="menu-footer">
- <nav class="menu-socials" aria-label="Social media"><a href="https://www.instagram.com/mormoraia/" aria-label="Instagram"><img src="assets/ad9cd.svg" alt=""></a><a href="https://www.facebook.com/Mormoraia" aria-label="Facebook"><img src="assets/94fb9.svg" alt=""></a><a href="https://www.youtube.com/watch?v=IN_PDBi8NO4" aria-label="YouTube"><img src="assets/cb1ec.svg" alt=""></a><a href="https://www.tripadvisor.it/Hotel_Review-g187901-d1177956-Reviews-Mormoraia-San_Gimignano_Tuscany.html" aria-label="Tripadvisor"><img src="assets/4553f.svg" alt=""></a></nav>
- <div class="menu-bottom"><a href="https://www.mormoraia.it/en/contact-us/">Contact us</a><span aria-disabled="true">FAQ</span><span aria-disabled="true">Cookie policy</span><span aria-disabled="true">Privacy Policy</span></div>
- </div>
- </div>
- </div>
 </div>
 <button type="button" id="back-to-top" aria-label="Back to top" inert>
   <span class="back-to-top-ring" aria-hidden="true"><img src="assets/back-to-top-lettering.svg" alt=""></span>
