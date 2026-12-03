@@ -338,6 +338,10 @@
   }
   .navigation:has(.masthead.dropdown-open) #back-to-top {z-index:49}
   .quick-links {font-weight:300}
+  #n985 .quick-links {font-size:14px;letter-spacing:.16em}
+  #n985 .mast-row :is(.nav-left,.quick-links) {
+    gap:clamp(14px,calc(12vw - 108px),var(--desktop-nav-gap));
+  }
   .quick-links a {font:inherit;letter-spacing:inherit;white-space:nowrap}
   .mast-dropdown {
     position:absolute;
