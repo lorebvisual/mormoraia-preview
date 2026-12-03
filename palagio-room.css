@@ -196,7 +196,7 @@
   .palagio-room-detail {--room-detail-inset: clamp(20px, 8.53vw, 32px)}
 
   .palagio-room-detail .navigation:not(.is-open) .masthead .sticky-booking,
-  .palagio-room-detail #back-to-top {
+  .palagio-room-detail #back-to-top:not(.over-footer) {
     display: none;
   }
 

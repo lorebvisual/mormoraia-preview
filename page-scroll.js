@@ -222,6 +222,8 @@
 
   const backToTop = document.getElementById('back-to-top');
   const footer = document.querySelector('.site-footer');
+  const footerSocials = footer.querySelector('.footer-socials');
+  const compactViewport = matchMedia('(max-width:1024px)');
   const ring = backToTop.querySelector('.back-to-top-ring');
   let rotation = null;
   function syncRotation(visible) {
@@ -254,10 +256,27 @@
     return false;
   }
   function updateBackToTop() {
-    const visible = scrollY >= innerHeight &&
-      footer.getBoundingClientRect().top >= backToTop.getBoundingClientRect().bottom;
+    const restingBottom = innerHeight - parseFloat(getComputedStyle(backToTop).bottom);
+    const overFooter = footer.getBoundingClientRect().top < restingBottom;
+    const compactFooter = compactViewport.matches && overFooter;
+    const visible = compactFooter ? scrollY > 0 : scrollY >= innerHeight && !overFooter;
+    backToTop.classList.toggle('over-footer',compactFooter);
     backToTop.classList.toggle('visible',visible);
     backToTop.inert = !visible;
+
+    let lift = 0;
+    if (visible && compactFooter && footerSocials) {
+      const button = backToTop.getBoundingClientRect();
+      const socials = footerSocials.getBoundingClientRect();
+      const gap = 8;
+      const restingTop = restingBottom - button.height;
+      if (button.left < socials.right && button.right > socials.left &&
+          socials.bottom > restingTop && socials.top < restingBottom + gap) {
+        lift = Math.ceil(restingBottom + gap - socials.top);
+      }
+    }
+    const translate = lift ? `0 -${lift}px` : '';
+    if (backToTop.style.translate !== translate) backToTop.style.translate = translate;
     syncRotation(visible);
     if(visible)backToTop.classList.toggle('on-dark',useWhiteVariant());
   }
