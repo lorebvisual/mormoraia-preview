@@ -172,6 +172,7 @@
 .menu-back {display: none}
 
 @media (width > 1024px) {
+  .is-open .masthead .mast-logo img {filter: brightness(0) invert(1)}
   .menu-submenus::before {
     content: "";
     position: absolute;
