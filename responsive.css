@@ -142,7 +142,7 @@
   #n1134,#n1124 {padding:64px var(--gutter)}
   #n1134,#n1135,#n1136 {text-align:left}
   #n1101 > *,#n1134 > *,#n1124 > * {width:100%}
-  #n1103 p,#n1136 p,#n1126 p,#n1148 p,#ds11-3180 > p,#n1748,#n1228,#n1233,#n1234,#n1241,#n1662 {font-size:16px;line-height:1.4;letter-spacing:.04em;white-space:normal}
+  #n1103 p,#n1136 p,#n1126 p,#n1148 p,#ds11-3180 > p,#n1748,#n1228,#n1233,#n1234,#n1241 {font-size:16px;line-height:1.4;letter-spacing:.04em;white-space:normal}
   :is(#n1102,#n1135,#n1125,#n1689,#n1226,#n1231,#n1677) > p {font-size:var(--heading);line-height:1.4;white-space:normal}
   #n1136 {gap:32px}
   #n1099 .intro-photo-slot {width:100%}
@@ -151,7 +151,6 @@
   #n1106 {width:100%;height:100%}
   #n1141,#n1159 {height:650px}
   #n1143,#n1161 {width:min(348px,92%);gap:32px}
-  #n1143 .layout62,#n1161 .layout62 {font-size:40px}
   #n1146,#n1164 {font-size:20px}
   #n1147,#n1165 {padding:64px var(--gutter)}
   #n1148,#ds11-3180,#n1148 > *,#ds11-3180 > * {max-width:100%}
@@ -160,7 +159,6 @@
   .ds-button > span:first-child,.ds-text-link > span:first-child {font-size:16px}
   #n1688,#n1763 {height:auto;display:flex;flex-direction:column;padding:64px 32px}
   #n1689,#n1677 {position:relative;inset:auto;order:-1;width:100%;z-index:1}
-  #n1689 > p,#n1226 > p,#n1231 > p {font-size:48px}
   #n1724,#n1651 {position:relative;inset:auto;width:100%}
   #n1688 {gap:48px}
   #n1724 .inset-gallery {width:calc(100% + 32px)}
@@ -225,7 +223,7 @@
   #ds11-3189 {flex-direction:column;align-items:start;gap:24px}
   #ds11-3367,#ds11-3373 {left:var(--gutter);top:32%;width:calc(100% - 2 * var(--gutter));max-width:400px}
   #n1639,#n1640,#ds11-3376 {font-size:16px}
-  #ds11-3384,#ds11-3382 {top:auto;bottom:0;font-size:clamp(130px,24vw,214px);line-height:1.2}
+  #ds11-3384,#ds11-3382 {top:auto;bottom:0}
   #ds11-3384 {right:0;transform:translateX(50%)}
   #ds11-3382 {left:0;transform:translateX(-50%)}
   #n1631.layout147,#n1636.layout152 {width:200%}
@@ -259,7 +257,7 @@
   #n1763 {padding:128px var(--gutter) 64px}
   #n1651 {--inset:var(--gutter);margin-top:-168px}
   #n1652 {--u:1.21px}
-  #n1662 {white-space:normal}
+  #n1662 {font-size:19.356px;white-space:normal}
   #n1684 {height:auto;min-height:0}
   #n1479 {min-height:0}
   #n1485 {flex-direction:column;gap:16px}
@@ -386,7 +384,7 @@
   #n1631::after {content:"";position:absolute;inset:0;background:rgb(0 0 0 / .2)}
   #ds11-3367,#ds11-3373 {width:400px;left:417px;top:256px}
   #ds11-3373 {left:411px}
-  #ds11-3384,#ds11-3382 {top:501px;bottom:auto;left:758px;right:auto;transform:none;font-size:213px;line-height:1.4}
+  #ds11-3384,#ds11-3382 {top:501px;bottom:auto;left:758px;right:auto;transform:none;font-size:213.39px;line-height:1.4}
   #ds11-3382 {left:-253px}
   #n1594 img {object-position:32.18% center}
   #n1605 img,#n1607 img {object-position:center bottom}
@@ -475,12 +473,6 @@
   .stay-intro-fade {opacity:0}
   .stay-intro-fade.seen {opacity:1;transition:opacity .68s var(--silk) var(--delay)}
 }
-@media (max-width:1024px) {
-  #n1135 > p {
-    font-size:min(var(--heading),calc((100vw - 2 * var(--gutter)) / 9.5));
-    white-space:nowrap;
-  }
-}
 @media (max-width:1024px) and (prefers-reduced-motion:no-preference) {
   #n1135 > .stay-heading-reveal {
     --stay-heading-offset:calc(-1 * var(--stay-heading-travel));
@@ -505,8 +497,6 @@
 }
 @media (max-width:720px) {
   #n1143,#n1161 {padding-inline:32px}
-  #n1143 > p:first-child,#n1161 > p:first-child {font-weight:500}
-  #n1143 .layout62,#n1161 .layout62 {font-size:32px}
 
   #n1139.stay-compact-motion > .reveal {opacity:1;translate:none;transition:none}
   .stay-compact-motion :is(#n1141,#n1159) {
@@ -584,7 +574,7 @@
   .copy-tablet,.copy-desktop-tablet {display:none}
   .copy-desktop-mobile,.copy-mobile,.mobile-copy-break {display:inline}
   #n993 {font-size:min(48px,12.8vw);line-height:1.4}
-  #n993.home-hero-title {text-transform:uppercase}
+  #n993.home-hero-title {font-size:min(64px,17.067vw)}
   #n993 span {display:block}
   #n1011 {height:650px}
   #n1628 {width:max(100%,1204px);height:803px;inset:auto auto 0 50%;transform:translateX(-50%)}

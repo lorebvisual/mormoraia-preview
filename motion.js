@@ -51,8 +51,11 @@ for (const id of [1099,1688,1122,1758,1759,1761,1762,1763]) {
   reveal(node(id),0,'section-enter');
 }
 const cursor=document.createElement('img');cursor.className='gallery-cursor';cursor.alt='';document.body.append(cursor);
+const experienceBooking = document.getElementById('ds11-3182');
+const experienceLink = document.getElementById('ds11-3183');
+const experienceLinks = [experienceLink.getAttribute('href'),'experiences.html#experience-cooking-class','experiences.html#experience-truffle-hunting','#n1761','#n1758','#n1099'];
 const experiences=[
- ['Wine experiences','Taste the estate’s wines in the enoteca and get to know the vineyards behind each glass.','Book a tasting','Explore the wines'],
+ [node(1747).textContent.trim(),node(1748).textContent.trim(),experienceBooking.firstElementChild.textContent.trim(),experienceLink.firstElementChild.textContent.trim()],
  ['Tuscan cooking class','Join our chef in the kitchen and prepare Tuscan recipes with ingredients from the region.','Book a class','Explore the kitchen'],
  ['Truffle hunting','Follow local hunters and their dogs through the estate woodland in search of truffles.','Enquire about a hunt','Explore the experience'],
  ['Aperitivo at sunset','Watch the light change over San Gimignano with a glass of Mormoraia wine and a selection of small bites.','Enquire about aperitivo','Explore the estate'],
@@ -66,18 +69,16 @@ function experienceCopy(index,animate) {
   const content=experiences[index];
   experienceCurrent.textContent = index + 1;
   node(1747).textContent=content[0];node(1748).textContent=content[1];
-  const primary = document.getElementById('ds11-3182');
-  const secondary = document.getElementById('ds11-3183');
-  primary.firstElementChild.textContent = index ? content[2] : 'Book this experience';
-  secondary.firstElementChild.textContent = index ? content[3] : 'Discover more';
-  primary.href = index<2 ? 'https://visit.mormoraia.it/' : email;
-  secondary.href = ['experiences.html','experiences.html#experience-cooking-class','experiences.html#experience-truffle-hunting','#n1761','#n1758','#n1099'][index];
+  experienceBooking.firstElementChild.textContent = content[2];
+  experienceLink.firstElementChild.textContent = content[3];
+  experienceBooking.href = index<2 ? 'https://visit.mormoraia.it/' : email;
+  experienceLink.href = experienceLinks[index];
   experienceFade?.cancel();
   if(animate&&!reduce.matches) {
     experienceFade = node(1745).animate([{opacity:.4},{opacity:1}],{duration:400,easing:'ease-out'});
   }
 }
-experiences[0][1]=node(1748).textContent.trim();node(1747).setAttribute('aria-live','polite');
+node(1747).setAttribute('aria-live','polite');
 // On smaller screens the page itself is the carousel timeline. Touch, wheel,
 // keyboard and scroll restoration all share the same reversible position.
 const tabletLayout = matchMedia('(max-width:1024px)');

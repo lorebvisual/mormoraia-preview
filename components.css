@@ -321,7 +321,7 @@ body {background-color: #fff}
 }
 #n1016{width:min(88%,calc(754 * var(--u)));gap:clamp(20px,2.7778vw,48px);text-align:center;color:white}
 .closing-copy{display:grid;width:100%;gap:clamp(12px,1.389vw,24px)}
-#n1018{margin:0;font:700 calc(128 * var(--u))/1.4 Boska,serif;text-transform:uppercase}
+#n1018{margin:0;font:700 calc(128 * var(--u))/1.4 Boska,serif}
 #n1018 span,#n1018 em{display:block;white-space:nowrap}
 #n1018 em{font-style:italic;font-weight:300}
 #n1019{margin:0;font:400 clamp(14px,.926vw,20px)/1.4 "Satoshi UI",Satoshi,sans-serif;letter-spacing:.08em}
@@ -395,7 +395,8 @@ body {background-color: #fff}
 #n1103 .layout214,#n1126 .layout214 {line-height:22px}
 .experience-lead-photo,.inverted-photo {position:absolute;inset:0}
 #n1617 img,#n1618 img {object-position:center}
-#n1677 {text-transform:uppercase}
+:is(#n1102,#n1135,#n1689,#n1125,#n1226,#n1173,#n1174,#n1231,#n1677) {text-transform:none}
+#ds11-3384,#ds11-3382 {font-weight:100}
 #n1129 .layout101 {inset:50% 0 auto;width:100%;height:200.875%;transform:translateY(-50%);overflow:hidden}
 #n1129 .layout101 img {left:-23.98%;width:124%}
 #n1016 {width:min(94%,calc(1100 * var(--u)))}
