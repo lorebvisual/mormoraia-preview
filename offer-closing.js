@@ -1,6 +1,6 @@
 (() => {
-  const section = document.querySelector('.offer-closing');
-  if (!section) return;
+  const sections = document.querySelectorAll('.offer-closing, [data-letter-intro]');
+  if (!sections.length) return;
 
   const layers = new ResizeObserver(entries => {
     for (const {target,borderBoxSize} of entries) {
@@ -10,15 +10,9 @@
   document.querySelectorAll('[data-offer-sticky]').forEach(layer => layers.observe(layer));
 
   if (reduce.matches) return;
-  const title = section.querySelector('h2');
-  const cta = section.querySelector('.offer-closing-cta');
-  const viewport = window.visualViewport;
-  const entrance = new AbortController();
-  const {signal} = entrance;
-  const sectionSize = new ResizeObserver(schedule);
-  let frame = 0;
+  sections.forEach(setupLetterEntrance);
 
-  function prepareTitle() {
+  function prepareTitle(title) {
     const letters = [];
     title.setAttribute('aria-label', title.textContent.trim().replace(/\s+/g,' '));
     for (const line of title.children) {
@@ -45,54 +39,69 @@
     letters.forEach((letter, index) => {
       letter.style.setProperty('--offer-letter-delay', 440 * index / Math.max(1, letters.length - 1) + 'ms');
     });
-    section.dataset.motion = '';
+    return letters.at(-1);
   }
 
-  function finish() {
-    section.removeAttribute('data-motion');
-  }
+  function setupLetterEntrance(section) {
+    const titles = [...section.querySelectorAll('h1,h2')];
+    const controls = [...section.querySelectorAll('.offer-closing-cta')];
+    const viewport = window.visualViewport;
+    const entrance = new AbortController();
+    const {signal} = entrance;
+    const sectionSize = new ResizeObserver(schedule);
+    let frame = 0;
 
-  function stopWatching() {
-    entrance.abort();
-    sectionSize.disconnect();
-  }
-
-  function checkEntrance() {
-    frame = 0;
-    if (reduce.matches) {
-      finish();
-      stopWatching();
-      return;
+    function finish() {
+      section.removeAttribute('data-motion');
     }
-    if (document.documentElement.hasAttribute('data-site-opening')) return;
 
-    const height = viewport?.height || innerHeight;
-    const top = viewport?.offsetTop || 0;
-    const bottom = top + height;
-    const bounds = section.getBoundingClientRect();
-    const coverage = Math.min(bounds.height, height * (desktopBooking.matches ? .45 : .5));
-    const pastCoverage = bottom - coverage - bounds.top;
-    const titleInView = bottom - Math.min(64, height * .12) - bounds.top - title.offsetTop;
-    if (pastCoverage < 0 || titleInView < 0) return;
+    function stopWatching() {
+      entrance.abort();
+      sectionSize.disconnect();
+    }
 
-    if (bounds.bottom <= top) finish();
-    else section.classList.add('seen');
-    stopWatching();
+    function checkEntrance() {
+      frame = 0;
+      if (reduce.matches) {
+        finish();
+        stopWatching();
+        return;
+      }
+      if (document.documentElement.hasAttribute('data-site-opening')) return;
+
+      const title = titles.find(title => title.offsetHeight);
+      if (!title) return;
+      const height = viewport?.height || innerHeight;
+      const top = viewport?.offsetTop || 0;
+      const bottom = top + height;
+      const bounds = section.getBoundingClientRect();
+      const coverage = Math.min(bounds.height, height * (desktopBooking.matches ? .45 : .5));
+      const pastCoverage = bottom - coverage - bounds.top;
+      const titleInView = bottom - Math.min(64, height * .12) - bounds.top - title.offsetTop;
+      if (pastCoverage < 0 || titleInView < 0) return;
+
+      if (bounds.bottom <= top) finish();
+      else section.classList.add('seen');
+      stopWatching();
+    }
+
+    function schedule() {
+      if (!frame && !signal.aborted) frame = requestAnimationFrame(checkEntrance);
+    }
+
+    const finalLetters = titles.map(prepareTitle);
+    for (const element of controls.length ? controls : finalLetters) {
+      element.addEventListener('animationend', finish, {once:true});
+      element.addEventListener('animationcancel', finish, {once:true});
+    }
+    section.dataset.motion = '';
+    addEventListener('scroll', schedule, {passive:true,signal});
+    addEventListener('resize', schedule, {signal});
+    addEventListener('pageshow', schedule, {signal});
+    viewport?.addEventListener('resize', schedule, {signal});
+    reduce.addEventListener('change', schedule, {signal});
+    sectionSize.observe(section);
+    document.fonts.ready.then(schedule);
+    afterSiteOpening(schedule);
   }
-
-  function schedule() {
-    if (!frame && !signal.aborted) frame = requestAnimationFrame(checkEntrance);
-  }
-
-  prepareTitle();
-  cta.addEventListener('animationend', finish, {once:true});
-  cta.addEventListener('animationcancel', finish, {once:true});
-  addEventListener('scroll', schedule, {passive:true,signal});
-  addEventListener('resize', schedule, {signal});
-  addEventListener('pageshow', schedule, {signal});
-  viewport?.addEventListener('resize', schedule, {signal});
-  reduce.addEventListener('change', schedule, {signal});
-  sectionSize.observe(section);
-  document.fonts.ready.then(schedule);
-  afterSiteOpening(schedule);
 })();

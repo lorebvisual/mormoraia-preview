@@ -337,6 +337,7 @@
     pointer-events:auto;
   }
   .navigation:has(.masthead.dropdown-open) #back-to-top {z-index:49}
+  .quick-links {font-weight:300}
   .quick-links a {font:inherit;letter-spacing:inherit;white-space:nowrap}
   .mast-dropdown {
     position:absolute;
