@@ -7,6 +7,7 @@
 #n1724,#n1724 .inset-gallery {width:100%}
 #n1020 {width:100%;flex-wrap:nowrap;gap:24px}
 #n1020 > .ds-button {width:min(207px,100%)}
+:where(#n1020) .ds-button[data-name="Button primary light"] {color:#000}
 .experience-counter {
   display:flex;align-items:center;justify-content:flex-end;gap:16px;white-space:nowrap;
   font:italic 300 48px/1.4 Boska,serif;color:#798691
@@ -561,7 +562,6 @@
 @media (max-width:1024px) {
   .copy-tablet,.copy-small-screen {display:inline}
   .copy-desktop,.copy-desktop-mobile,.desktop-copy-break {display:none}
-  :where(#n1020) .ds-button[data-name="Button primary light"] {color:#000}
   #n992 {gap:16px}
   #n993 {width:100%;line-height:1;font-size:min(96px,13vw)}
   #n993 span {display:inline}
