@@ -5,7 +5,6 @@
 .discovery-heading {
   margin:0;
   font:700 clamp(42px,4.2vw,60px)/1.4 Boska,serif;
-  text-transform:uppercase;
 }
 .discovery-heading > * {display:block}
 .discovery-heading em,.discovery-card-title em {font-weight:300}
@@ -63,7 +62,7 @@
 .discovery-track {display:flex;position:relative;align-items:stretch}
 .discovery-card {position:relative;flex:none;min-width:0;scroll-snap-align:center}
 .discovery-photo {display:block;overflow:clip}
-.discovery-card-title {margin:0;font:700 48px/1.4 Boska,serif;text-transform:uppercase}
+.discovery-card-title {margin:0;font:700 48px/1.4 Boska,serif}
 .discovery-card-copy {display:grid;justify-items:start;gap:16px}
 .discovery-card-copy .discovery-button {margin-top:24px}
 .discovery-rule {display:none;width:96px;height:1px;background:currentColor}
@@ -108,11 +107,16 @@
 .experience-showcase .discovery-card-title a:focus-visible {outline:1px solid currentColor;outline-offset:4px}
 
 @media (width > 1024px) {
+  .experience-feature-title {font-size:clamp(52px,5.556vw,96px)}
   .experience-showcase .discovery-photo {
     block-size:calc(var(--discovery-card-width) * 420 / 792);
     max-block-size:420px;
     min-block-size:0;
   }
+}
+
+@media (width > 720px) {
+  .experience-feature-title em {font-weight:400}
 }
 
 .offers-discovery-intro {
@@ -325,7 +329,7 @@
   .experience-detail-intro {padding:64px var(--discovery-gutter) 128px}
   .experience-detail-intro .discovery-heading {
     width:calc(100% + 32px);
-    font-size:60px;
+    font-size:min(60px,16vw);
     overflow-wrap:anywhere;
     text-wrap:balance;
   }
@@ -347,7 +351,7 @@
     overflow:visible;
     padding-top:96px;
   }
-  .experience-feature-title {text-align:center}
+  .experience-feature-title {font-size:min(60px,16vw);text-align:center}
   .experience-feature-copy {display:block}
   /* Keep the photos in flow so Safari resolves their height from the image. */
   .experience-feature-frame {aspect-ratio:auto}
@@ -368,6 +372,7 @@
   .experience-showcase .discovery-card-copy {gap:16px;padding:0 0 32px}
   .experience-showcase .discovery-card-title a > * {display:block}
   #experience-wine-tasting .discovery-card-title {line-height:1.2}
+  #experience-wine-tasting .discovery-card-title em {font-weight:400}
   .experience-showcase .discovery-card-copy p {max-width:none;font-weight:400}
   .experience-showcase .discovery-button {
     --cta-state-fill:var(--dark-cta-hover);

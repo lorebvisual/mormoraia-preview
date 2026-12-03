@@ -18,6 +18,7 @@
   height:100%;
 }
 .offer-module-media img {object-fit:cover}
+.offer-module .room-panel h2 {text-transform:none}
 .offer-module .room-panel h2 > * {display:block}
 .offer-module .room-panel h2 em {font-weight:300}
 .offer-module .room-panel .ds-button {

@@ -17,7 +17,6 @@
   margin:0;
   max-width:100%;
   font:700 clamp(46px,4.65vw,60px)/1.4 Boska,serif;
-  text-transform:uppercase;
 }
 .offer-page-title > * {display:block}
 .offer-page-title em {font-weight:300}
