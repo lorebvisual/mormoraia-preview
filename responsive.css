@@ -410,6 +410,7 @@
 }
 @media (max-width:720px) {
   #n1051:not(.expanded) {padding:24px}
+  #n985 #n1051:not(.expanded) {padding:32px}
   #n1051:not(.expanded) > #booking-toggle {width:100%}
   #n1051.expanded {max-height:calc(100svh - 56px)}
   #n1051.expanded:has(#booking-dates:not([hidden])) {z-index:2}
