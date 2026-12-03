@@ -6,8 +6,7 @@
   <meta name="theme-color" content="#ffffff">
   <title>Historic Residence | Mormoraia</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="preload" href="assets/convent-hero.webp" as="image" media="(width > 720px)">
-  <link rel="preload" href="assets/convent-hero-mobile.webp" as="image" media="(max-width:720px)">
+  <link rel="preload" href="assets/eddf6.png" as="image">
   <script src="site-opening.js?v=1"></script>
 <link rel="stylesheet" href="layout.css?v=10">
   <link rel="stylesheet" href="motion.css?v=32">
@@ -19,9 +18,11 @@
       document.documentElement.classList.add('rooms-v2');
     }
   </script>
-  <link rel="stylesheet" href="stay.css?v=12">
-  <script defer src="entrances.js?v=8"></script>
-  <script defer src="stay.js?v=15"></script>
+  <link rel="stylesheet" href="stay.css?v=13">
+  <link rel="stylesheet" href="facilities.css?v=1">
+  <script defer src="entrances.js?v=9"></script>
+  <script defer src="facilities.js?v=1"></script>
+  <script defer src="stay.js?v=16"></script>
   <script defer src="booking.js?v=1"></script>
   <script defer src="footer.js?v=8"></script>
   <script defer src="page-scroll.js?v=44"></script>
@@ -146,13 +147,10 @@
 <main id="n1780">
   <div class="hero-runway stay-hero-runway">
   <section id="n986" class="layout2 opening stay-hero convent-hero" aria-labelledby="n993">
-    <picture>
-      <source media="(max-width:720px)" srcset="assets/convent-hero-mobile.webp">
-      <img class="stay-hero-media" src="assets/convent-hero.webp" alt="" fetchpriority="high">
-    </picture>
+    <video class="stay-hero-media" aria-hidden="true" muted loop playsinline preload="none" poster="assets/eddf6.png" src="assets/historic-residence.mp4"></video>
     <div id="n992" class="layout8">
-      <img class="stay-hero-emblem" src="assets/footer-emblem-45-1632.svg" alt="" width="138" height="71">
-      <h1 id="n993" tabindex="-1">HISTORIC RESIDENCE</h1>
+      <img class="stay-hero-emblem" src="assets/stay-hero-emblem.svg" alt="" width="138" height="71">
+      <h1 id="n993" tabindex="-1"><em>Historic</em> Residence</h1>
       <img class="stay-rule stay-hero-rule" src="assets/9ee91.svg" alt="" width="96" height="1">
       <p id="n1010">In the heart of Mormoraia.</p>
     </div>
@@ -258,7 +256,7 @@
     </div>
     <div class="room-panel-slot panel-slot">
       <div class="room-panel panel-sequence">
-        <h2 id="room-1">CLASSIC</h2>
+        <h2 id="room-1">Classic</h2>
         <div class="room-details">
           <span><img src="assets/stay-size.svg" alt="" width="22" height="22">15 m²</span>
           <span><img src="assets/stay-bed.svg" alt="" width="22" height="22">2 people max</span>
@@ -362,7 +360,7 @@
     </div>
     <div class="room-panel-slot panel-slot">
       <div class="room-panel panel-sequence">
-        <h2 id="room-5">SUITE</h2>
+        <h2 id="room-5">Suite</h2>
         <div class="room-details">
           <span><img src="assets/stay-size.svg" alt="" width="22" height="22">15 m²</span>
           <span><img src="assets/stay-bed.svg" alt="" width="22" height="22">2 people max</span>
@@ -388,7 +386,7 @@
     </div>
     <div class="room-panel-slot panel-slot">
       <div class="room-panel panel-sequence">
-        <h2 id="room-6">SUITE<br>DUPLEX</h2>
+        <h2 id="room-6">Suite<br><em>Duplex</em></h2>
         <div class="room-details">
           <span><img src="assets/stay-size.svg" alt="" width="22" height="22">21 m²</span>
           <span><img src="assets/stay-suite-bed.svg" alt="" width="22" height="22">2 people max</span>
@@ -414,7 +412,7 @@
     </div>
     <div class="room-panel-slot panel-slot">
       <div class="room-panel panel-sequence">
-        <h2 id="room-7">SUITE<br>EXECUTIVE</h2>
+        <h2 id="room-7">Suite<br><em>Executive</em></h2>
         <div class="room-details">
           <span><img src="assets/stay-size.svg" alt="" width="22" height="22">15 m²</span>
           <span><img src="assets/stay-suite-bed.svg" alt="" width="22" height="22">2 people max</span>
@@ -427,20 +425,80 @@
 </section>
   </div>
   <section id="stay-facilities" class="stay-facilities" aria-labelledby="facilities-title">
-    <div class="stay-facilities-image" aria-hidden="true"><img src="assets/e54a6.png" alt="" loading="lazy"></div>
+    <div class="stay-facilities-image" aria-hidden="true"><img src="assets/e54a6.png" alt="" loading="lazy" decoding="async"></div>
     <div class="stay-facilities-content">
       <h2 id="facilities-title">Facilities</h2>
-      <img class="stay-rule" src="assets/9ee91.svg" alt="" width="96" height="1">
-      <ul>
-        <li><img src="assets/palagio-rooms/kettle.svg" alt="" width="24" height="24"><span>Kettle with a selection<br class="stay-facilities-break"> of beverages</span></li>
-        <li><img src="assets/palagio-rooms/ac.svg" alt="" width="24" height="24"><span>Air conditioning<br class="stay-facilities-break"> and heating</span></li>
-        <li><img src="assets/palagio-rooms/tv.svg" alt="" width="24" height="24"><span>Satellite TV</span></li>
-        <li><img src="assets/palagio-rooms/safe.svg" alt="" width="24" height="24"><span>Safe box</span></li>
-        <li><img src="assets/palagio-rooms/toiletries.svg" alt="" width="24" height="24"><span>Courtesy toiletries</span></li>
-        <li><img src="assets/palagio-rooms/mini-bar.svg" alt="" width="24" height="24"><span>Mini bar</span></li>
-        <li><img src="assets/palagio-rooms/pool-towels.svg" alt="" width="24" height="24"><span>Pool towels</span></li>
-        <li><img src="assets/palagio-rooms/hair-dryer.svg" alt="" width="24" height="24"><span>Hair dryer</span></li>
-      </ul>
+      <img class="stay-facilities-rule" src="assets/9ee91.svg" alt="" width="96" height="1">
+      <div class="stay-facilities-grid">
+        <ul>
+          <li class="stay-facility">
+            <button type="button" class="stay-facility-toggle" aria-expanded="false" aria-controls="facility-kettle">
+              <span class="stay-facility-icon"><img src="assets/facilities/kettle.svg" alt="" width="17" height="17"></span>
+              <span>Kettle with a selection<br class="stay-facility-break"> of beverages</span>
+              <img class="stay-facility-chevron" src="assets/facilities/chevron.svg" alt="" width="24" height="24">
+            </button>
+            <p class="stay-facility-description" id="facility-kettle" hidden>Put the kettle on and choose a hot drink to enjoy as you ease into the morning.</p>
+          </li>
+          <li class="stay-facility">
+            <button type="button" class="stay-facility-toggle" aria-expanded="false" aria-controls="facility-mini-bar">
+              <span class="stay-facility-icon"><img src="assets/facilities/mini-bar.svg" alt="" width="24" height="24"></span>
+              <span>Mini bar (paid items)</span>
+              <img class="stay-facility-chevron" src="assets/facilities/chevron.svg" alt="" width="24" height="24">
+            </button>
+            <p class="stay-facility-description" id="facility-mini-bar" hidden>Help yourself to a chilled drink before dinner or whenever you settle in for the evening. Minibar items are charged separately.</p>
+          </li>
+          <li class="stay-facility">
+            <button type="button" class="stay-facility-toggle" aria-expanded="false" aria-controls="facility-tv">
+              <span class="stay-facility-icon"><img src="assets/facilities/tv.svg" alt="" width="21" height="17"></span>
+              <span>Satellite TV</span>
+              <img class="stay-facility-chevron" src="assets/facilities/chevron.svg" alt="" width="24" height="24">
+            </button>
+            <p class="stay-facility-description" id="facility-tv" hidden>Browse the satellite channels and settle in with something to watch when you feel like an evening in.</p>
+          </li>
+          <li class="stay-facility">
+            <button type="button" class="stay-facility-toggle" aria-expanded="false" aria-controls="facility-safe">
+              <span class="stay-facility-icon"><img src="assets/facilities/safe.svg" alt="" width="24" height="24"></span>
+              <span>Safe box</span>
+              <img class="stay-facility-chevron" src="assets/facilities/chevron.svg" alt="" width="24" height="24">
+            </button>
+            <p class="stay-facility-description" id="facility-safe" hidden>Keep your passport, jewellery and other small valuables in your room safe while you’re out for the day.</p>
+          </li>
+        </ul>
+        <ul>
+          <li class="stay-facility">
+            <button type="button" class="stay-facility-toggle" aria-expanded="false" aria-controls="facility-ac">
+              <span class="stay-facility-icon"><img src="assets/facilities/ac.svg" alt="" width="24" height="24"></span>
+              <span>Air conditioning and heating</span>
+              <img class="stay-facility-chevron" src="assets/facilities/chevron.svg" alt="" width="24" height="24">
+            </button>
+            <p class="stay-facility-description" id="facility-ac" hidden>Come back to a cool room after a summer afternoon outdoors, or settle into the warmth on a crisp evening.</p>
+          </li>
+          <li class="stay-facility">
+            <button type="button" class="stay-facility-toggle" aria-expanded="false" aria-controls="facility-toiletries">
+              <span class="stay-facility-icon"><img src="assets/facilities/toiletries.svg" alt="" width="24" height="24"></span>
+              <span>Courtesy toiletries</span>
+              <img class="stay-facility-chevron" src="assets/facilities/chevron.svg" alt="" width="24" height="24">
+            </button>
+            <p class="stay-facility-description" id="facility-toiletries" hidden>You’ll find a selection of complimentary toiletries in your bathroom, so you can leave a little more room in your wash bag.</p>
+          </li>
+          <li class="stay-facility">
+            <button type="button" class="stay-facility-toggle" aria-expanded="false" aria-controls="facility-pool-towels">
+              <span class="stay-facility-icon"><img src="assets/facilities/pool-towels.svg" alt="" width="24" height="24"></span>
+              <span>Pool towels</span>
+              <img class="stay-facility-chevron" src="assets/facilities/chevron.svg" alt="" width="24" height="24">
+            </button>
+            <p class="stay-facility-description" id="facility-pool-towels" hidden>We provide towels for the pool, whether you’re heading out for a morning swim or spending the afternoon by the water.</p>
+          </li>
+          <li class="stay-facility">
+            <button type="button" class="stay-facility-toggle" aria-expanded="false" aria-controls="facility-hair-dryer">
+              <span class="stay-facility-icon"><img src="assets/facilities/hair-dryer.svg" alt="" width="18" height="18"></span>
+              <span>Hair dryer</span>
+              <img class="stay-facility-chevron" src="assets/facilities/chevron.svg" alt="" width="24" height="24">
+            </button>
+            <p class="stay-facility-description" id="facility-hair-dryer" hidden>Leave your hair dryer at home. You’ll find one in your room when it’s time to get ready for dinner.</p>
+          </li>
+        </ul>
+      </div>
     </div>
   </section>
   <footer id="n1433" class="site-footer">

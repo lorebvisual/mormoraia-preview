@@ -3,10 +3,9 @@
   const media = hero.querySelector('.stay-hero-media');
   const desktop = matchMedia('(width > 1024px)');
   const narrow = matchMedia('(max-width:720px)');
-  const mobilePoster = hero.querySelector('.palagio-mobile-hero-image source');
   if (media instanceof HTMLVideoElement) playWhenVisible(media);
   const poster = media instanceof HTMLVideoElement ? media.poster : media.currentSrc || media.src;
-  presentHero(hero, narrow.matches && mobilePoster ? mobilePoster.srcset : poster);
+  presentHero(hero, poster);
   const roomsV2 = document.documentElement.classList.contains('rooms-v2');
 
   if (roomsV2) {
@@ -17,10 +16,6 @@
 
 
   const updateIntro = trackEditorialIntro(document.getElementById('stay-intro-title'));
-
-  const facilities = document.querySelector('.stay-facilities-content');
-  [...facilities.children].forEach((element, index) =>
-    reveal(element, index * .2, 'reveal', facilities));
 
   const scenes = [...document.querySelectorAll('.room-scene')];
   const shades = scenes.map(() => 0);

@@ -5,10 +5,11 @@
 }
 .stay-hero-media {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .stay-hero:is(.convent-hero,:has(video))::before {content:"";position:absolute;inset:0;background:rgb(0 0 0 / .35);z-index:-1}
-.stay-page #n992 {gap:clamp(18px,2.78vw,48px)}
-.stay-page #n993 {font-size:clamp(34px,5.56vw,96px)}
+.stay-page #n992 {gap:clamp(24px,6svh,48px)}
+.stay-page #n993 {font:700 clamp(38px,5.556vw,96px)/1.4 Boska,serif}
+.stay-page #n993 em {font-weight:400}
 .stay-page #n1010 {font-size:clamp(16px,1.16vw,20px);line-height:1.4;letter-spacing:.04em}
-.stay-hero-emblem {width:clamp(86px,8vw,138px);height:auto;filter:brightness(0) invert(1)}
+.stay-hero-emblem {width:138px;height:auto}
 .stay-rule {width:96px;height:1px;display:block}
 @media (prefers-reduced-motion:no-preference) {
   .stay-hero :is(.stay-hero-emblem,.stay-hero-rule) {opacity:0}
@@ -27,6 +28,7 @@
 }
 .stay-intro h2 > * {display:block}
 .stay-intro h2 em {font-weight:300}
+.stay-page .stay-intro h2 {text-transform:none}
 .stay-intro-copy {
   display:grid;gap:clamp(16px,1.85vw,32px);width:min(100%,650px);
   font:400 16px/1.4 "Satoshi UI",sans-serif;letter-spacing:.04em;
@@ -144,37 +146,13 @@
   margin:0;text-transform:uppercase;
   font:700 clamp(42px,5.56vw,96px)/1.4 Boska,serif;letter-spacing:normal;
 }
+.stay-page .room-panel h2 {text-transform:none}
+.stay-page .room-panel h2 em {font-weight:400}
 .room-details {display:flex;flex-wrap:wrap;gap:12px clamp(14px,1.85vw,32px)}
 .room-details span {display:inline-flex;align-items:center;gap:clamp(7px,.69vw,12px)}
 .room-details img {flex:none}
 .room-panel .ds-button {padding:12px 32px}
 .room-panel .ds-button > span {font:400 16px/1.4 "Satoshi UI",sans-serif;letter-spacing:.08em;color:white}
-
-.stay-facilities {
-  position:relative;isolation:isolate;overflow:clip;min-height:900px;
-  background:#43505b;color:white;display:grid;place-items:center;padding:80px 32px;
-}
-.stay-facilities-image {position:absolute;inset:0;z-index:-1;overflow:hidden}
-.stay-facilities-image img {
-  position:absolute;top:-17.44%;left:50%;translate:-52.55% 0;
-  width:auto;min-width:105.38%;max-width:none;height:134.89%;object-fit:cover;
-}
-.stay-facilities-image::before,.stay-facilities-image::after {content:"";position:absolute;inset:0;background:#43505b;z-index:1}
-.stay-facilities-image::before {mix-blend-mode:screen}
-.stay-facilities-image::after {mix-blend-mode:multiply}
-.stay-facilities-content {display:grid;justify-items:center;gap:48px;width:100%}
-.stay-facilities h2 {
-  margin:0;text-transform:uppercase;text-align:center;
-  font:400 clamp(44px,5.56vw,96px)/1.4 Boska,serif;letter-spacing:.08em;
-}
-.stay-facilities ul {
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;row-gap:32px;
-  width:min(716px,100%);margin:0;padding:0 8px;list-style:none;text-align:center;
-  font:400 14px/1.4 "Satoshi UI",sans-serif;letter-spacing:.04em;
-}
-.stay-facilities li {display:grid;justify-items:center;gap:10px}
-.stay-facilities li img {display:block}
-.stay-facilities-break {display:none}
 
 @media (max-width:1024px) {
   .stay-page .hero-runway {height:100svh}
@@ -191,11 +169,6 @@
   .room-panel {padding:32px 24px 32px 36px}
   .room-scene-right .room-panel {padding-inline:24px 36px}
   .room-panel h2 {font-size:clamp(36px,6vw,64px)}
-  .stay-facilities {min-height:575px;align-items:start;padding:64px 24px}
-  .stay-facilities-content {gap:24px}
-  .stay-facilities h2 {font-size:min(48px,12.8vw)}
-  .stay-facilities ul {width:min(327px,100%);column-gap:11px}
-  .stay-facilities-break {display:inline}
 }
 @media (720px < width <= 1024px) and (prefers-reduced-motion:no-preference) {
   .room-scene::before {
@@ -207,7 +180,9 @@
 }
 @media (max-width:720px) {
   .stay-page #n992 {width:calc(100% - 48px);top:50%}
-  .stay-page #n993 {font-size:clamp(33px,12.8vw,48px)}
+  .stay-page #n993 {font-size:clamp(36px,min(17.067vw,8.5svh),64px)}
+  .stay-page .convent-hero #n993 em {display:block}
+  .stay-page #n1010 {font-size:clamp(16px,5.333vw,20px)}
   .stay-intro {gap:48px;padding:64px 32px}
   .stay-intro h2 {font-size:clamp(36px,12.8vw,48px)}
   .stay-intro-motion {--intro-travel:44px}

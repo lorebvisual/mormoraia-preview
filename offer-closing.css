@@ -56,7 +56,7 @@
   .offer-closing[data-motion]:not(.seen) .offer-closing-cta {pointer-events:none}
   :is(.offer-closing,[data-letter-intro])[data-motion].seen .offer-closing-letter {
     --closing-rise:var(--heading-enter-y,14px);
-    animation:offer-closing-in .36s var(--silk) var(--offer-letter-delay) backwards;
+    animation:offer-closing-in var(--heading-letter-duration,.36s) var(--silk) var(--offer-letter-delay) backwards;
   }
   .offer-closing[data-motion].seen p {animation:offer-closing-in .42s var(--silk) .76s backwards}
   .offer-closing[data-motion].seen .offer-closing-cta {

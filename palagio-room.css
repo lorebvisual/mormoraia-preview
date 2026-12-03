@@ -47,6 +47,15 @@
   opacity: calc(.8 * var(--room-scroll-progress, 0));
 }
 
+.room-detail-emblem {
+  position: absolute;
+  z-index: -1;
+  inset: clamp(56px, 5.15vw, 89px) auto auto 0;
+  width: min(67.42vw, 1165px);
+  pointer-events: none;
+}
+.room-detail-emblem img {display: block; width: 100%; height: auto}
+
 .room-detail-copy {
   display: grid;
   justify-items: center;
@@ -212,7 +221,14 @@
   }
 
   .room-detail-copy {font-size: 14px}
-  .room-detail-copy h1 {font-size: min(48px, 12.8vw)}
+  .room-detail-copy h1 {
+    font-size: min(48px, 12.8vw);
+    text-transform: none;
+  }
+  .room-detail-emblem {
+    inset: auto auto 0 0;
+    width: min(82.4vw, 309px);
+  }
 
   .room-detail-gallery {
     gap: 128px;

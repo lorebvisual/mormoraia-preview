@@ -12,7 +12,7 @@
   if (reduce.matches) return;
   sections.forEach(setupLetterEntrance);
 
-  function prepareTitle(title) {
+  function prepareTitle(title, spread) {
     const letters = [];
     title.setAttribute('aria-label', title.textContent.trim().replace(/\s+/g,' '));
     for (const line of title.children) {
@@ -37,7 +37,7 @@
       line.replaceChildren(fragment);
     }
     letters.forEach((letter, index) => {
-      letter.style.setProperty('--offer-letter-delay', 440 * index / Math.max(1, letters.length - 1) + 'ms');
+      letter.style.setProperty('--offer-letter-delay', spread * index / Math.max(1, letters.length - 1) + 'ms');
     });
     return letters.at(-1);
   }
@@ -89,7 +89,8 @@
       if (!frame && !signal.aborted) frame = requestAnimationFrame(checkEntrance);
     }
 
-    const finalLetters = titles.map(prepareTitle);
+    const spread = section.hasAttribute('data-letter-intro') ? 660 : 440;
+    const finalLetters = titles.map(title => prepareTitle(title, spread));
     for (const element of controls.length ? controls : finalLetters) {
       element.addEventListener('animationend', finish, {once:true});
       element.addEventListener('animationcancel', finish, {once:true});

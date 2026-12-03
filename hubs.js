@@ -9,10 +9,10 @@
     const cards = [...main.querySelectorAll('.stay-hub-card')];
     for (const card of cards) {
       [...card.querySelectorAll('[data-card-fade]')].forEach((item, index) => {
-        item.style.setProperty('--stay-card-item-delay', (150 + index * 175) + 'ms');
+        item.style.setProperty('--stay-card-item-delay', (230 + index * 260) + 'ms');
       });
     }
-    revealInOrder(cards.map(card => ({element:card, anchor:card, after:220})), 'stay-hub-card-motion');
+    revealInOrder(cards.map(card => ({element:card, anchor:card, after:360})), 'stay-hub-card-motion');
     return;
   }
 

@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="safe-box">
+<path id="Vector" d="M3 19V5C3 3.89543 3.89543 3 5 3H19C20.1046 3 21 3.89543 21 5V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19Z" stroke="white"/>
+<path id="Vector_2" d="M9.99998 15C8.34313 15 6.99998 13.6569 6.99998 12C6.99998 10.3431 8.34313 9 9.99998 9C11.6569 9 13 10.3431 13 12C13 13.6569 11.6569 15 9.99998 15Z" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_3" d="M18 14V9.99998" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_4" d="M12.5 9.49998L13.5 8.49998" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_5" d="M7.50002 9.49998L6.50002 8.49998" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_6" d="M6.50002 15.5L7.50002 14.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_7" d="M13.5 15.5L12.5 14.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_8" d="M2.00002 8.00002H3.00002" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_9" d="M2.00002 6H3.00002" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_10" d="M3.00002 16H2.00002" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_11" d="M3.00002 18H2.00002" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+</svg>

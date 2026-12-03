@@ -75,12 +75,14 @@ function mountDisclosure(button, content, breakpoint) {
     button.setAttribute('aria-expanded', open);
     panel.inert = !open;
   }
-  button.addEventListener('click', () => {
-    expanded = !expanded;
+  function setExpanded(next) {
+    expanded = next;
     sync();
-  });
+  }
+  button.addEventListener('click', () => setExpanded(!expanded));
   breakpoint?.addEventListener('change', sync);
   sync();
+  return setExpanded;
 }
 
 // Match the CSS carousel easing for explicit steps on native scroll tracks.
