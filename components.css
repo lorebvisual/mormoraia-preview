@@ -2,6 +2,22 @@
 @font-face{font-family:Zodiak;src:url(assets/Zodiak-Variable.ttf) format("truetype");font-weight:100 900;font-display:swap}
 @font-face{font-family:Boska;src:url(assets/Boska-BoldItalic.otf) format("opentype");font-weight:700;font-style:italic;font-display:swap}
 :root{--silk:cubic-bezier(.45,.03,.18,1);--ink:#43505b;--stone:#98897b;--chalk:#f5f4f2;scrollbar-gutter:stable}
+body {background-color: #fff}
+.browser-chrome-edge {display: none}
+@supports (-webkit-touch-callout: none) {
+  /* iOS WebKit extends the color of fixed edges into the browser bars. */
+  .browser-chrome-edge {
+    display: block;
+    position: fixed;
+    inset-inline: 0;
+    height: 12px;
+    z-index: 101;
+    background-color: #fff;
+    pointer-events: none;
+  }
+  .browser-chrome-edge--top {top: -5px}
+  .browser-chrome-edge--bottom {bottom: -5px}
+}
 @media (max-width:720px), (any-pointer:coarse) {
   :root{-webkit-tap-highlight-color:transparent}
 }
