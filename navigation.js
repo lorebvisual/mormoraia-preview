@@ -134,6 +134,9 @@
   const winery = menuGroups.get('winery');
   const packages = menuGroups.get('offers');
 
+  const [historicResidence, ilPalagio, stayPackages, wellness, facilities, gallery] = stay.choices.children;
+  stay.choices.replaceChildren(historicResidence, ilPalagio, wellness, stayPackages);
+
   function menuChoice(label, href) {
     const item = document.createElement('li');
     const link = document.createElement('a');
@@ -149,7 +152,7 @@
   dinner.firstElementChild.textContent = 'Dinner for Two';
   sunset.firstElementChild.textContent = 'Sunset Aperitivo';
   experiences.choices.replaceChildren(
-    menuChoice('View all', experiences.title.href), wineTasting,
+    wineTasting,
     experienceLinks.get('experience-cooking-class.html'),
     experienceLinks.get('experience-truffle-hunting.html'),
     experienceLinks.get('experience-elopement-wedding.html'),
@@ -164,6 +167,7 @@
 
   for (const group of [stay, experiences, restaurant, winery]) {
     const {row, panel, choices} = group;
+    const hub = group === stay || group === experiences ? group.title.href : null;
     const button = document.createElement('button');
     button.type = 'button';
     button.className = group.title.className;
@@ -177,7 +181,14 @@
     row.append(panel);
     setExpanded(button, panel, false);
     choices.querySelectorAll('a').forEach(markCurrentLink);
-    button.addEventListener('click', () => showGroup(currentGroup === group ? null : group));
+    button.addEventListener('click', () => {
+      if (currentGroup === group && hub) {
+        showMenu(false);
+        location.assign(hub);
+      } else {
+        showGroup(currentGroup === group ? null : group);
+      }
+    });
     button.addEventListener('keydown', event => {
       if (event.key !== 'ArrowDown') return;
       event.preventDefault();
@@ -202,17 +213,20 @@
 
   const auxiliary = document.createElement('nav');
   auxiliary.className = 'menu-utility';
-  auxiliary.setAttribute('aria-label', 'Gallery and contact');
-  const gallery = stay.choices.querySelector('a[href$="/gallery/"]').cloneNode(true);
-  gallery.textContent = 'Photogallery';
+  auxiliary.setAttribute('aria-label', 'Visitor information');
+  const galleryLink = gallery.firstElementChild;
+  galleryLink.textContent = 'Photogallery';
   const policies = menuFooter.querySelector('.menu-bottom');
-  auxiliary.append(gallery, policies.querySelector('a'));
+  auxiliary.append(galleryLink, facilities.firstElementChild, policies.querySelector('a'));
   const [faq, cookie, privacy] = policies.children;
   const credits = document.createElement('span');
   credits.textContent = 'Credits';
   credits.setAttribute('aria-disabled', 'true');
   policies.replaceChildren(faq, privacy, cookie, credits);
-  menuFooter.prepend(auxiliary);
+  const supportingLinks = document.createElement('div');
+  supportingLinks.className = 'menu-supporting-links';
+  supportingLinks.append(auxiliary, policies);
+  menuFooter.prepend(supportingLinks);
   menuFooter.append(menuContent.querySelector('.menu-tagline'));
   menuContent.replaceChildren(menuItems);
 

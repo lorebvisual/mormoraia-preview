@@ -145,7 +145,7 @@ function editorialGallery(section, track, slides) {
   function sync() {
     model.active = tabletLayout.matches;
     if(model.active && section.id==='n1758'){
-      const ids = compact.matches ? [1563,1566,1564] : [1563,1565,1566];
+      const ids = compact.matches ? [1563,1566] : [1563,1565,1566];
       activeSlides = ids.map(id => slides.find(slide => slide.id === 'n'+id));
     }else activeSlides = slides;
     if(!model.active && section.id==='n1762'){

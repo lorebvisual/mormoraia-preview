@@ -73,12 +73,12 @@
 .menu-body {
   position: absolute;
   inset: var(--drawer-header-height,var(--menu-header-height)) 0 0;
-  padding: 24px 32px;
+  padding: var(--menu-body-inset,24px) 32px;
   overflow: auto;
   overscroll-behavior: contain;
   overflow-anchor: none;
   scrollbar-width: none;
-  scroll-padding-block: 24px;
+  scroll-padding-block: var(--menu-body-inset,24px);
 }
 .menu-items {
   display: grid;
@@ -137,21 +137,18 @@
 .estate-menu .menu-choices a:focus-visible {outline-offset: 3px}
 
 .menu-footer {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-block-start: 48px;
+  display: contents;
   text-align: center;
 }
 .menu-utility, .menu-bottom {
   display: grid;
-  gap: 8px;
+  gap: var(--menu-link-gap,8px);
   color: var(--menu-muted);
   font: 400 var(--menu-small-size)/normal "Satoshi UI",sans-serif;
   letter-spacing: .04em;
 }
-.menu-bottom {margin-block-start: 8px}
-.menu-socials, .menu-tagline {margin: 48px 0 0}
+.menu-bottom {margin-block-start: var(--menu-link-gap,8px)}
+.menu-socials, .menu-tagline {margin: 0}
 .menu-socials {display: flex; flex-wrap: wrap; gap: 10.815px}
 .menu-socials img {display: block; width: 24px; height: 24px}
 .menu-tagline {color: var(--menu-muted); font: 700 var(--menu-tagline-size)/normal Boska,serif}
@@ -161,6 +158,25 @@
   :is(.menu-title,.menu-choices a,.menu-utility a):hover {color: var(--menu-selected)}
   :is(.menu-title,.menu-choices a):hover::after {transform: scaleX(1)}
   .menu-socials a:hover {opacity: .68}
+}
+
+@media (max-width: 1024px) {
+  .navigation {
+    --menu-height-offset: calc(100dvh - 900px);
+    --menu-title-size: clamp(22px,calc(32px + (100dvh - 800px) * .05),32px);
+    --menu-title-gap: clamp(6px,calc(24px + var(--menu-height-offset) * .1),24px);
+    --menu-link-gap: clamp(4px,calc(8px + var(--menu-height-offset) * .04),8px);
+    --menu-body-inset: clamp(12px,calc(24px + var(--menu-height-offset) * .07),24px);
+  }
+  .menu-body {
+    display: grid;
+    grid-auto-rows: max-content;
+    align-content: space-between;
+    justify-items: center;
+    row-gap: 8px;
+  }
+  .menu-body:has(.menu-panel[aria-hidden="false"]) {row-gap: 48px}
+  .menu-content {width: 100%}
 }
 
 @media (width > 1024px) {
@@ -215,8 +231,9 @@
   .estate-menu[data-menu-photo="our-story"] .menu-photos [data-menu-photo="our-story"],
   .estate-menu[data-menu-photo="packages"] .menu-photos [data-menu-photo="packages"] {opacity: .1}
 
-  .menu-footer {display: contents; text-align: left}
-  .menu-footer > * {position: absolute; inset-inline-start: var(--menu-inset); margin: 0}
+  .menu-footer {text-align: left}
+  .menu-supporting-links {display: contents}
+  :is(.menu-utility,.menu-bottom,.menu-socials,.menu-tagline) {position: absolute; inset-inline-start: var(--menu-inset); margin: 0}
   .menu-utility, .menu-bottom {gap: calc(16 * var(--menu-unit))}
   .menu-utility {top: calc(var(--drawer-header-height,var(--menu-header-height)) + var(--menu-fade))}
   .menu-socials {
@@ -240,7 +257,7 @@
     overflow: auto;
     padding: 12px 8px 16px 0;
   }
-  .menu-footer > * {position: static; transform: none}
+  :is(.menu-utility,.menu-bottom,.menu-socials,.menu-tagline) {position: static; transform: none}
   .menu-utility, .menu-bottom {gap: 8px}
 }
 
@@ -249,7 +266,8 @@
     --menu-header-height: 72px;
     --menu-header-top: 24px;
     --menu-inset: 24px;
-    --menu-title-size: 24px;
+    --menu-height-offset: calc(100dvh - 812px);
+    --menu-title-size: clamp(20px,calc(24px + (100dvh - 640px) * .06),24px);
   }
   .is-open .masthead .mast-logo img {content: url(assets/menu-wordmark-mobile.svg); width: 120px; height: 12px}
   .is-open .masthead .language button {font-size: 12px}
@@ -288,12 +306,12 @@
   .menu-footer > * {--menu-entry-order: 6}
   .menu-socials {--menu-entry-order: 7}
   .menu-tagline {--menu-entry-order: 8}
-  :is(.menu-heading,.menu-items > .menu-title,.menu-footer > *) {
+  :is(.menu-heading,.menu-items > .menu-title,.menu-utility,.menu-bottom,.menu-socials,.menu-tagline) {
     opacity: 0;
     translate: 0 8px;
     transition: opacity .2s var(--menu-ease), translate .28s var(--menu-ease), color .36s var(--menu-ease);
   }
-  .is-open :is(.menu-heading,.menu-items > .menu-title,.menu-footer > *) {
+  .is-open :is(.menu-heading,.menu-items > .menu-title,.menu-utility,.menu-bottom,.menu-socials,.menu-tagline) {
     --menu-entry-delay: calc(var(--menu-entry-start) + var(--menu-entry-order,0) * var(--menu-entry-stagger));
     opacity: 1;
     translate: none;
@@ -302,10 +320,11 @@
                 color .36s var(--menu-ease);
   }
   .is-open .estate-menu:has(:focus-visible),
-  .is-open :is(.menu-heading,.menu-items > .menu-title,.menu-footer > *):focus-within,
+  .is-open :is(.menu-heading,.menu-items > .menu-title,.menu-utility,.menu-bottom,.menu-socials,.menu-tagline):focus-within,
   .menu-panel:focus-within, .menu-panel:focus-within .menu-choices {transition-duration: 0s; transition-delay: 0s}
 
   @media (max-width: 1024px) {
+    .menu-body {transition: row-gap .68s var(--menu-ease)}
     .estate-menu {
       --menu-entry-start: var(--menu-curtain-duration);
       opacity: 1;
