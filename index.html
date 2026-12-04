@@ -4,7 +4,10 @@
 <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg">
 <script src="site-opening.js?v=1"></script>
 <link rel="stylesheet" href="layout.css?v=10"><link rel="stylesheet" href="motion.css?v=35"><script defer src="entrances.js?v=8"></script><script defer src="motion.js?v=67"></script><script defer src="booking.js?v=1"></script><script defer src="footer.js?v=8"></script><link rel="stylesheet" href="components.css?v=54"><link rel="stylesheet" href="responsive.css?v=79">
-<link rel="stylesheet" href="navigation.css?v=31"><script defer src="page-scroll.js?v=45"></script><script defer src="navigation.js?v=53"></script><script defer src="bottles.js?v=17"></script><noscript><style>.mast-row>*,.opening :is(#n993,#n1010){opacity:1}.mast-rule{transform:none}.opening #n1051{--booking-entrance:1}</style></noscript></head><body><div data-name="Home-test" id="n985" class="layout0">
+<link rel="stylesheet" href="navigation.css?v=31"><script defer src="page-scroll.js?v=45"></script><script defer src="navigation.js?v=53"></script><script defer src="bottles.js?v=17"></script>
+<link rel="stylesheet" href="gift-popup.css?v=1">
+<script defer src="gift-popup.js?v=1"></script>
+<noscript><style>.mast-row>*,.opening :is(#n993,#n1010){opacity:1}.mast-rule{transform:none}.opening #n1051{--booking-entrance:1}</style></noscript></head><body><div data-name="Home-test" id="n985" class="layout0">
       <div class="navigation">
 <header class="masthead" aria-label="Mormoraia">
  <div class="mast-row">
@@ -863,4 +866,39 @@
       </div>
 <div class="browser-chrome-edge browser-chrome-edge--top" aria-hidden="true"></div>
 <div class="browser-chrome-edge browser-chrome-edge--bottom" aria-hidden="true"></div>
+<dialog id="gift-popup" class="gift-popup" aria-labelledby="gift-popup-title">
+  <div class="gift-popup-surface">
+    <picture class="gift-popup-ribbon gift-popup-ribbon--top" aria-hidden="true">
+      <source media="(max-width: 1024px)" srcset="assets/gift-popup/top-ribbon-mobile.png">
+      <img src="assets/gift-popup/top-ribbon-desktop.png" width="2121" height="2105" alt="" fetchpriority="low">
+    </picture>
+    <picture class="gift-popup-ribbon gift-popup-ribbon--bottom" aria-hidden="true">
+      <source media="(max-width: 1024px)" srcset="assets/gift-popup/bottom-ribbon-mobile.png">
+      <img src="assets/gift-popup/bottom-ribbon-desktop.png" width="1633" height="1620" alt="" fetchpriority="low">
+    </picture>
+    <div class="gift-popup-layout" tabindex="-1" autofocus>
+      <picture class="gift-popup-logo" data-gift-stage="logo">
+        <source media="(max-width: 1024px)" srcset="assets/gift-popup/wordmark-mobile.svg" width="180" height="18">
+        <img src="assets/gift-popup/wordmark-desktop.svg" width="480" height="48" alt="Mormoraia">
+      </picture>
+      <div class="gift-popup-card">
+        <div class="gift-popup-art" data-gift-stage="image" aria-hidden="true">
+          <img src="assets/gift-popup/estate.jpg" width="1920" height="1280" alt="" fetchpriority="low">
+        </div>
+        <div class="gift-popup-message" data-gift-stage="message">
+          <h2 id="gift-popup-title">Gift a <em>Unique Moment</em></h2>
+          <a class="gift-popup-cta gift-popup-cta--desktop ds-button" data-name="Button primary light" href="offers.html">
+            <span>Explore our packages</span>
+          </a>
+        </div>
+      </div>
+      <div class="gift-popup-mobile-action" data-gift-stage="message">
+        <a class="gift-popup-cta gift-popup-cta--mobile ds-button" data-name="Button primary light" href="https://www.simplebooking.it/ibe/hotelbooking/search?hid=8435&amp;lang=en">
+          <span>Check availability</span>
+        </a>
+      </div>
+      <button class="gift-popup-close" type="button" data-gift-stage="message">Close</button>
+    </div>
+  </div>
+</dialog>
 </body></html>
