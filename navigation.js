@@ -1,16 +1,13 @@
 (() => {
+  const desktopDropdownsEnabled = false;
   const shell = document.querySelector('.navigation');
   const mast = shell.querySelector('.masthead');
-  const dropdownScrim = document.createElement('div');
-  dropdownScrim.className = 'mast-dropdown-scrim';
-  dropdownScrim.setAttribute('aria-hidden', 'true');
-  mast.before(dropdownScrim);
   const toggle = shell.querySelector('.burger');
   const menu = document.getElementById('estate-menu');
   const page = document.getElementById('n1780');
   const quick = shell.querySelector('.quick-links');
   const dropdown = shell.querySelector('.mast-dropdown');
-  const dropdownClip = dropdown.firstElementChild;
+  const quickLinks = quick.querySelectorAll('[data-nav-section]');
   const desktop = matchMedia('(width > 1024px)');
   const compact = matchMedia('(max-width:720px)');
   const desktopTopZone = 200;
@@ -64,38 +61,66 @@
     if (section) setExpanded(section.link, section.panel, true);
     mast.classList.toggle('dropdown-open', Boolean(section));
   }
-  for (const link of quick.querySelectorAll('[data-nav-section]')) {
-    const key = link.dataset.navSection;
-    const title = document.createElement('a');
-    title.className = 'mast-dropdown-title';
-    title.href = link.href;
-    title.textContent = link.textContent;
-    const list = menuGroups.get(key).choices.cloneNode(true);
-    list.className = 'mast-dropdown-links';
-    list.querySelectorAll('[data-drawer-only]').forEach(item => item.remove());
-    list.querySelectorAll('a').forEach(markCurrentLink);
-    const panel = document.createElement('div');
-    panel.className = 'mast-dropdown-panel';
-    panel.id = link.getAttribute('aria-controls');
-    panel.append(title, list);
-    dropdownClip.append(panel);
-    setExpanded(link, panel, false);
-    const section = {link,panel};
-    sections.set(link, section);
-    link.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'mouse') showDropdown(section);
+  dropdown.hidden = !desktopDropdownsEnabled;
+  if (desktopDropdownsEnabled) {
+    const dropdownScrim = document.createElement('div');
+    dropdownScrim.className = 'mast-dropdown-scrim';
+    dropdownScrim.setAttribute('aria-hidden', 'true');
+    mast.before(dropdownScrim);
+    const dropdownClip = dropdown.firstElementChild;
+
+    for (const link of quickLinks) {
+      const key = link.dataset.navSection;
+      const title = document.createElement('a');
+      title.className = 'mast-dropdown-title';
+      title.href = link.href;
+      title.textContent = link.textContent;
+      const list = menuGroups.get(key).choices.cloneNode(true);
+      list.className = 'mast-dropdown-links';
+      list.querySelectorAll('[data-drawer-only]').forEach(item => item.remove());
+      list.querySelectorAll('a').forEach(markCurrentLink);
+      const panel = document.createElement('div');
+      panel.className = 'mast-dropdown-panel';
+      panel.id = 'quick-' + key;
+      link.setAttribute('aria-controls', panel.id);
+      panel.append(title, list);
+      dropdownClip.append(panel);
+      setExpanded(link, panel, false);
+      const section = {link,panel};
+      sections.set(link, section);
+      link.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse') showDropdown(section);
+      });
+      link.addEventListener('keydown', event => {
+        if (event.key !== 'ArrowDown') return;
+        event.preventDefault();
+        showDropdown(section);
+        if (currentSection === section) list.querySelector('a').focus();
+      });
+    }
+
+    // The backdrop follows the revealed height, including when a list wraps.
+    new ResizeObserver(([entry]) => {
+      mast.style.setProperty('--mast-dropdown-height', entry.contentRect.height + 'px');
+    }).observe(dropdown);
+    mast.addEventListener('pointerleave', event => {
+      if (event.pointerType !== 'mouse') return;
+      if (currentSection?.panel.contains(document.activeElement)) return;
+      showDropdown(null);
     });
-    link.addEventListener('keydown', event => {
-      if (event.key !== 'ArrowDown') return;
-      event.preventDefault();
-      showDropdown(section);
-      if (currentSection === section) list.querySelector('a').focus();
+    document.addEventListener('focusin', event => {
+      if (sections.has(event.target) || dropdown.contains(event.target)) return;
+      showDropdown(null);
     });
+    document.addEventListener('pointerdown', event => {
+      if (!mast.contains(event.target)) showDropdown(null);
+    });
+  } else {
+    for (const link of quickLinks) {
+      link.removeAttribute('aria-expanded');
+      link.removeAttribute('aria-controls');
+    }
   }
-  // The backdrop follows the revealed height, including when a list wraps.
-  new ResizeObserver(([entry]) => {
-    mast.style.setProperty('--mast-dropdown-height', entry.contentRect.height + 'px');
-  }).observe(dropdown);
   new ResizeObserver(([entry]) => {
     const height = entry.borderBoxSize[0].blockSize;
     shell.style.setProperty('--drawer-header-height', height + 'px');
@@ -160,8 +185,8 @@
       choices.querySelector('a').focus();
     });
   }
-  packages.title.dataset.menuPhoto = 'winery';
-  menuItems.querySelector(':scope > .menu-title').dataset.menuPhoto = 'winery';
+  packages.title.dataset.menuPhoto = 'packages';
+  menuItems.querySelector(':scope > .menu-title').dataset.menuPhoto = 'our-story';
   for (const title of menuItems.querySelectorAll('.menu-title')) {
     title.addEventListener('pointerenter', event => {
       if (!desktop.matches || event.pointerType !== 'mouse') return;
@@ -197,25 +222,13 @@
   const photos = document.createElement('div');
   photos.className = 'menu-photos';
   photos.setAttribute('aria-hidden', 'true');
-  for (const key of ['stay','experiences','restaurant','winery']) {
+  for (const key of ['stay','experiences','restaurant','winery','our-story','packages']) {
     const photo = document.createElement('div');
     photo.dataset.menuPhoto = key;
     photos.append(photo);
   }
   menu.replaceChildren(photos, menuBody);
 
-  mast.addEventListener('pointerleave', event => {
-    if (event.pointerType !== 'mouse') return;
-    if (currentSection?.panel.contains(document.activeElement)) return;
-    showDropdown(null);
-  });
-  document.addEventListener('focusin', event => {
-    if (sections.has(event.target) || dropdown.contains(event.target)) return;
-    showDropdown(null);
-  });
-  document.addEventListener('pointerdown', event => {
-    if (!mast.contains(event.target)) showDropdown(null);
-  });
   desktop.addEventListener('change', () => {
     showDropdown(null);
     hoveredTitle = null;

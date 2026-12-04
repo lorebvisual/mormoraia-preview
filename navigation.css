@@ -206,10 +206,14 @@
   .menu-photos [data-menu-photo="experiences"] {background-image: url(assets/menu-photo-experiences.webp)}
   .menu-photos [data-menu-photo="restaurant"] {background-image: url(assets/menu-photo-restaurant.webp)}
   .menu-photos [data-menu-photo="winery"] {background-image: url(assets/menu-photo-winery.webp)}
+  .menu-photos [data-menu-photo="our-story"] {background-image: url(assets/menu-photo-our-story.webp)}
+  .menu-photos [data-menu-photo="packages"] {background-image: url(assets/menu-photo-packages.webp)}
   .estate-menu[data-menu-photo="stay"] .menu-photos [data-menu-photo="stay"],
   .estate-menu[data-menu-photo="experiences"] .menu-photos [data-menu-photo="experiences"],
   .estate-menu[data-menu-photo="restaurant"] .menu-photos [data-menu-photo="restaurant"],
-  .estate-menu[data-menu-photo="winery"] .menu-photos [data-menu-photo="winery"] {opacity: .1}
+  .estate-menu[data-menu-photo="winery"] .menu-photos [data-menu-photo="winery"],
+  .estate-menu[data-menu-photo="our-story"] .menu-photos [data-menu-photo="our-story"],
+  .estate-menu[data-menu-photo="packages"] .menu-photos [data-menu-photo="packages"] {opacity: .1}
 
   .menu-footer {display: contents; text-align: left}
   .menu-footer > * {position: absolute; inset-inline-start: var(--menu-inset); margin: 0}
@@ -330,7 +334,7 @@
 .experience-anchors span {position: absolute; top: 0; left: 0}
 
 /* Desktop header submenus */
-.mast-dropdown,.mast-dropdown-scrim {display:none}
+.mast-dropdown,.mast-dropdown-scrim,.mast-dropdown[hidden] {display:none}
 @media (width > 1024px) {
   .masthead {isolation:isolate}
   .mast-dropdown-scrim {
@@ -348,11 +352,7 @@
     pointer-events:auto;
   }
   .navigation:has(.masthead.dropdown-open) #back-to-top {z-index:49}
-  .quick-links {font-weight:300}
-  #n985 .quick-links {font-size:14px;letter-spacing:.16em}
-  #n985 .mast-row :is(.nav-left,.quick-links) {
-    gap:clamp(14px,calc(12vw - 108px),var(--desktop-nav-gap));
-  }
+  .quick-links {font-size:14px;font-weight:300;letter-spacing:.16em}
   .quick-links a {font:inherit;letter-spacing:inherit;white-space:nowrap}
   .mast-dropdown {
     position:absolute;
