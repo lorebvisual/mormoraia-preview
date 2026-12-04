@@ -9,6 +9,13 @@
 .discovery-heading > * {display:block}
 .discovery-heading em,.discovery-card-title em {font-weight:300}
 .discovery-copy {font:400 16px/1.4 "Satoshi UI",sans-serif;letter-spacing:.04em}
+.discovery-eyebrow {
+  margin:0;
+  color:#644c36;
+  font:400 12px/1.4 "Satoshi UI",sans-serif;
+  letter-spacing:.32em;
+  text-transform:uppercase;
+}
 .discovery-page .discovery-button {
   display:inline-flex;
   align-items:center;
@@ -36,9 +43,9 @@
 .experience-feature-copy {
   grid-area:copy;
   display:grid;
-  width:min(calc(100% - 64px),450px);
+  width:min(calc(100% - 64px),350px);
   justify-self:center;
-  gap:24px;
+  gap:clamp(24px,3.704vw,64px);
   text-align:center;
 }
 .experience-feature-spa {grid-area:spa}
@@ -86,7 +93,15 @@
   gap:clamp(64px,7.407vw,128px);
   padding-block:clamp(64px,7.407vw,128px) clamp(100px,14.815vw,256px);
 }
-.experience-showcase > .discovery-heading {text-align:center;padding-inline:24px}
+.experience-showcase-heading,.experience-offers-heading {
+  display:grid;
+  justify-items:center;
+  gap:64px;
+  overflow:clip;
+  text-align:center;
+}
+.experience-showcase-heading {padding-inline:24px}
+.experience-showcase-heading .discovery-heading,.experience-offers-heading .discovery-heading {font-size:60px}
 .experience-scroll-runway {display:contents}
 .experience-showcase[data-scroll-carousel] .experience-scroll-runway {display:block;min-width:0}
 .experience-showcase[data-scroll-carousel] .experience-scroll-runway::after {
@@ -107,7 +122,9 @@
 .experience-showcase .discovery-card-title a:focus-visible {outline:1px solid currentColor;outline-offset:4px}
 
 @media (width > 1024px) {
+  .experiences-v2 .navigation:not(.is-open) .masthead .mast-rule {display:none}
   .experience-feature-title {font-size:clamp(52px,5.556vw,96px)}
+  .experience-showcase .discovery-card-copy .discovery-copy {font-size:20px}
   .experience-showcase .discovery-photo {
     block-size:calc(var(--discovery-card-width) * 420 / 792);
     max-block-size:420px;
@@ -118,6 +135,59 @@
 @media (width > 720px) {
   .experience-feature-title em {font-weight:400}
 }
+
+.experience-offers .offer-separator {display:none}
+.experience-offers-intro {
+  display:grid;
+  justify-items:center;
+  gap:64px;
+  padding:64px var(--discovery-gutter) clamp(96px,9.259vw,160px);
+  overflow:clip;
+}
+.experience-offers-copy {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,450px));
+  gap:64px;
+}
+.experience-offers-copy p,.experience-package-copy p {margin:0}
+.experience-offer-packages .offer-card {
+  display:flex;
+  justify-content:space-between;
+  gap:24px;
+  padding:32px var(--discovery-gutter);
+  text-align:left;
+}
+.experience-offer-packages .offer-card-photo::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgb(0 0 0 / .35);
+}
+.experience-package-copy {
+  display:grid;
+  gap:16px;
+  font:400 16px/1.4 "Satoshi UI",sans-serif;
+  letter-spacing:.04em;
+}
+.experience-package-copy h3 {
+  margin:0;
+  font:700 60px/1.4 Boska,serif;
+  letter-spacing:normal;
+}
+.experience-package-copy h3 em {font-weight:400}
+.experience-package-rule {display:none}
+.experience-package-cta {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px 64px;
+  background:#fff;
+  color:#000;
+  font:400 16px/normal "Satoshi UI",sans-serif;
+  letter-spacing:.08em;
+  text-align:center;
+}
+.experience-package-cta:focus-visible {outline:1px solid #fff;outline-offset:4px}
 
 .offers-discovery-intro {
   display:grid;
@@ -273,8 +343,10 @@
   .experience-feature-title {padding:0;text-align:left}
   .experience-feature-copy {width:100%;justify-self:stretch;text-align:left}
   .experience-feature-frame {aspect-ratio:311 / 288}
-  .experience-showcase {display:block;padding:0}
-  .experience-showcase > .discovery-heading {display:none}
+  .experience-showcase {display:block;height:auto;padding:0}
+  .experience-showcase-heading {gap:32px;padding-block:64px 32px}
+  .experience-showcase-heading .discovery-heading {font-size:min(48px,12.8vw)}
+  .experience-showcase .discovery-viewport {height:var(--discovery-screen-height)}
   .experience-showcase .discovery-track {width:100%;padding:0;gap:0}
   .experience-showcase .discovery-card {
     display:grid;
@@ -357,7 +429,9 @@
   .experience-feature-frame {aspect-ratio:auto}
   .experience-feature-photo {position:static;overflow:visible}
   .experience-feature-photo img {height:auto}
-  .experience-showcase {height:auto;padding:0 var(--discovery-gutter) 128px}
+  .experience-showcase {padding-inline:var(--discovery-gutter)}
+  .experience-showcase-heading {padding:24px 0 0}
+  .discovery-eyebrow {font-size:14px}
   .experience-showcase .discovery-viewport {height:auto;overflow:visible;scroll-snap-type:none}
   .experience-showcase .discovery-track {display:block;height:auto}
   .experience-showcase .discovery-card {
@@ -370,6 +444,7 @@
   }
   .experience-showcase .discovery-loop-copy,.experience-showcase .discovery-carousel-controls {display:none}
   .experience-showcase .discovery-card-copy {gap:16px;padding:0 0 32px}
+  .experience-showcase .discovery-card-title {font-size:24px}
   .experience-showcase .discovery-card-title a > * {display:block}
   #experience-wine-tasting .discovery-card-title {line-height:1.2}
   #experience-wine-tasting .discovery-card-title em {font-weight:400}
@@ -381,6 +456,25 @@
   }
   .experience-showcase .discovery-photo {order:0;position:static;z-index:auto;overflow:hidden}
   .experience-showcase .discovery-photo img {height:auto}
+  .experience-offers {padding-top:48px}
+  .experience-offers .offer-separator {display:grid}
+  .experience-offers-intro {gap:32px;padding-bottom:96px;text-align:center}
+  .experience-offers-heading {gap:48px}
+  .experience-offers-heading .discovery-heading,.experience-package-copy h3 {font-size:min(60px,16vw)}
+  .experience-offers-copy {grid-template-columns:minmax(0,450px);gap:24px}
+  .experience-offer-packages .offer-card {
+    display:grid;
+    align-content:center;
+    justify-content:stretch;
+    justify-items:center;
+    gap:clamp(16px,4svh,32px);
+    text-align:center;
+  }
+  .experience-package-copy {display:contents}
+  .experience-package-copy p {font:400 16px/1.4 "Satoshi UI",sans-serif;letter-spacing:.04em}
+  .experience-package-copy h3 > * {display:block}
+  .experience-package-rule {display:block}
+  .experience-package-cta {padding-inline:32px}
   .experience-detail-intro {position:relative;padding-block:96px 64px}
   .experience-back {position:absolute;top:24px;left:24px;padding:2px 4px;background:transparent}
   .experience-back img {width:12px;height:12px}

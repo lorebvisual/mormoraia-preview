@@ -59,6 +59,73 @@ function sequence(ids, step, trigger) {
 const smooth = t => t*t*(3-2*t);
 const phase = (progress,start,end) => smooth(clamp((progress-start)/(end-start)));
 
+function mountScrollCurtains(stack) {
+  const stage = stack.querySelector('.curtain-stage');
+  const panels = [...stage.children];
+  const curtains = panels.slice(0, -1);
+  let frame = 0, panelHeight, pinTop, previous;
+
+  curtains.forEach((panel, index) => {
+    panel.style.setProperty('--curtain-layer', curtains.length - index);
+  });
+
+  function paint() {
+    frame = 0;
+    const progress = (pinTop - stack.getBoundingClientRect().top) / panelHeight;
+    const position = Math.max(0, Math.min(curtains.length, progress));
+    if (position !== previous) {
+      curtains.forEach((panel, index) => {
+        panel.style.setProperty('--curtain-progress', (clamp(position - index) * 100) + '%');
+      });
+      previous = position;
+    }
+    return position;
+  }
+
+  function schedule() {
+    if (!reduce.matches && !frame) frame = requestAnimationFrame(paint);
+  }
+
+  function measure() {
+    if (reduce.matches) return;
+    cancelAnimationFrame(frame);
+    panelHeight = Math.max(1, stage.offsetHeight);
+    pinTop = Math.min(0, innerHeight - panelHeight);
+    stack.style.setProperty('--curtain-runway', (panelHeight * curtains.length) + 'px');
+    stack.style.setProperty('--curtain-top', pinTop + 'px');
+    paint();
+  }
+
+  function sync() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    stack.toggleAttribute('data-scroll-curtain', !reduce.matches);
+    measure();
+  }
+
+  // Bring a covered link into view when navigating between panels by keyboard.
+  stage.addEventListener('focusin', ({target}) => {
+    if (reduce.matches || !target.matches(':focus-visible')) return;
+    const index = panels.findIndex(panel => panel.contains(target));
+    cancelAnimationFrame(frame);
+    const progress = paint();
+    const bottom = stage.getBoundingClientRect().bottom;
+    const bounds = target.getBoundingClientRect();
+    const coveredAbove = index > 0 && bounds.top < bottom - panelHeight * clamp(progress - index + 1);
+    const clippedBelow = index < curtains.length && bounds.bottom > bottom - panelHeight * clamp(progress - index);
+    if (!coveredAbove && !clippedBelow) return;
+    scrollBy({top:stack.getBoundingClientRect().top - pinTop + index * panelHeight, behavior:'instant'});
+    schedule();
+  });
+
+  addEventListener('scroll', schedule, {passive:true});
+  addEventListener('resize', measure);
+  addEventListener('pageshow', schedule);
+  new ResizeObserver(measure).observe(stage);
+  reduce.addEventListener('change', sync);
+  sync();
+}
+
 function mountDisclosure(button, content, breakpoint) {
   const panel = document.createElement('div');
   panel.className = 'disclosure-panel';

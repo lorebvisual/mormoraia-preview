@@ -98,8 +98,9 @@
     reduce.addEventListener('change', scheduleFeature);
     scheduleFeature();
 
-    const heading = main.querySelector('.experience-showcase > .discovery-heading');
-    revealHeading(heading);
+    const heading = main.querySelector('.experience-showcase-heading');
+    reveal(heading.querySelector('.discovery-eyebrow'), 0, 'stay-intro-fade', heading);
+    revealHeading(heading.querySelector('h2'), 0, heading);
     const carouselEntrance = new IntersectionObserver((entries, observer) => {
       for (const {target, isIntersecting} of entries) {
         if (!isIntersecting) continue;
@@ -112,6 +113,20 @@
       if (index === 1) card.style.setProperty('--delay', '.16s');
       carouselEntrance.observe(card);
     });
+  }
+
+  const experienceOffers = main.querySelector('.experience-offers');
+  if (experienceOffers) {
+    const heading = experienceOffers.querySelector('.experience-offers-heading');
+    const separator = experienceOffers.querySelector('.offer-separator');
+    separator.dataset.motion = '';
+    reveal(separator, 0, 'offer-separator');
+    reveal(heading.querySelector('.discovery-eyebrow'), 0, 'stay-intro-fade', heading);
+    revealHeading(heading.querySelector('h2'), 0, heading);
+    experienceOffers.querySelectorAll('.experience-offers-copy p').forEach((paragraph, index) => {
+      reveal(paragraph, 1.12 + index * .36, 'stay-intro-fade', heading);
+    });
+    mountScrollCurtains(experienceOffers.querySelector('.curtain-stack'));
   }
 
   const offers = main.querySelector('.offers-discovery-intro');

@@ -577,9 +577,9 @@
   #n993 {font-size:min(48px,12.8vw);line-height:1.4}
   #n993.home-hero-title {font-size:min(64px,17.067vw)}
   #n993 span {display:block}
-  #n1011 {height:650px}
-  #n1628 {width:max(100%,1204px);height:803px;inset:auto auto 0 50%;transform:translateX(-50%)}
-  #n1016 {width:calc(100% - 64px)}
+  #n1011 {height:750px}
+  #n1628 {width:max(100%,1278px);height:853px;inset:auto auto 0 50%;transform:translateX(-50%)}
+  #n1016 {top:50%;width:calc(100% - 64px)}
   #n1018 {font-size:min(48px,12.8vw)}
   #n1019 {line-height:22px}
   #n1129 .layout101 {

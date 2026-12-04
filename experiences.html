@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Find your experience at Mormoraia, from the wine cellar and cooking class to an evening for two.">
+  <meta name="description" content="Find your moment at Mormoraia, from the wine cellar and cooking class to an evening for two.">
   <title>Experiences | Mormoraia</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <script src="site-opening.js?v=1"></script>
@@ -13,10 +13,11 @@
   <link rel="stylesheet" href="components.css?v=52">
   <link rel="stylesheet" href="responsive.css?v=75">
   <link rel="stylesheet" href="navigation.css?v=26">
-  <link rel="stylesheet" href="hubs.css?v=3">
-  <link rel="stylesheet" href="discovery.css?v=17">
-  <script defer src="entrances.js?v=8"></script>
-  <script defer src="discovery.js?v=13"></script>
+  <link rel="stylesheet" href="hubs.css?v=7">
+  <link rel="stylesheet" href="offer-hub.css?v=9">
+  <link rel="stylesheet" href="discovery.css?v=18">
+  <script defer src="entrances.js?v=10"></script>
+  <script defer src="discovery.js?v=14"></script>
   <script defer src="footer.js?v=8"></script>
   <script defer src="page-scroll.js?v=45"></script>
   <script defer src="navigation.js?v=50"></script>
@@ -140,8 +141,8 @@
 <main id="n1780">
   <section class="experience-feature" aria-labelledby="experiences-title">
     <h1 class="discovery-heading experience-feature-title" id="experiences-title">
-      <span><span class="experience-wide-text">An appetite</span><span class="experience-mobile-text">Let us</span></span>
-      <em><span class="experience-wide-text">For discovery.</span><span class="experience-mobile-text">Show you</span></em>
+      <span>Let us</span>
+      <em>Show you</em>
     </h1>
     <div class="experience-feature-frame experience-feature-spa">
       <picture class="experience-feature-photo">
@@ -162,8 +163,11 @@
         </picture>
     </div>
   </section>
-  <section class="discovery-carousel experience-showcase" aria-label="Find your experience">
-    <h2 class="discovery-heading"><span>Find your</span> <em>experience</em></h2>
+  <section class="discovery-carousel experience-showcase" aria-labelledby="experience-showcase-title">
+    <div class="experience-showcase-heading">
+      <p class="discovery-eyebrow">Experiences</p>
+      <h2 class="discovery-heading" id="experience-showcase-title"><span>Find your</span> <em>moment</em></h2>
+    </div>
     <div id="experience-slides" class="discovery-viewport" role="region" aria-label="Experiences" tabindex="0">
       <div class="discovery-track">
         <article class="discovery-card" id="experience-wine-tasting">
@@ -220,10 +224,10 @@
         </article>
         <article class="discovery-card" id="experience-romantic-dinner">
           <div class="discovery-card-copy">
-            <h3 class="discovery-card-title"><a href="experience-romantic-dinner.html"><span>Dinner</span> <em>for Two</em></a></h3>
+            <h3 class="discovery-card-title"><a href="experience-romantic-dinner.html"><span><span class="experience-wide-text">Romantic</span><span class="experience-mobile-text">Dinner</span></span> <em><span class="experience-wide-text">Dinner</span><span class="experience-mobile-text">for Two</span></em></a></h3>
             <div class="discovery-rule" aria-hidden="true"></div>
             <p class="discovery-copy">An evening in the chef’s hands.</p>
-            <a class="discovery-button ds-button" href="experience-romantic-dinner.html" aria-label="Explore Dinner for Two">Explore</a>
+            <a class="discovery-button ds-button" href="experience-romantic-dinner.html" aria-label="Explore the private dinner">Explore</a>
           </div>
           <picture class="discovery-photo">
             <source media="(max-width:720px)" srcset="assets/experiences/hub-dinner-mobile.jpg" width="311" height="311">
@@ -235,7 +239,7 @@
           <div class="discovery-card-copy">
             <h3 class="discovery-card-title"><a href="experience-sunset-aperitif.html"><span>Sunset</span> <em>Aperitivo</em></a></h3>
             <div class="discovery-rule" aria-hidden="true"></div>
-            <p class="discovery-copy">The hour before dinner.</p>
+            <p class="discovery-copy"><span class="experience-wide-text">An evening in the chef’s hands.</span><span class="experience-mobile-text">The hour before dinner.</span></p>
             <a class="discovery-button ds-button" href="experience-sunset-aperitif.html" aria-label="Explore Sunset Aperitivo">Explore</a>
           </div>
           <picture class="discovery-photo">
@@ -254,6 +258,61 @@
       <button type="button" data-slide-step="1" aria-controls="experience-slides" aria-label="Next slide">
         <img src="assets/experiences/v2-next.svg" alt="" width="48" height="48">
       </button>
+    </div>
+  </section>
+  <section class="experience-offers" aria-labelledby="experience-offers-title">
+    <div class="offer-separator" aria-hidden="true">
+      <span></span><img src="assets/offers/v3/hub-emblem.svg" width="93" height="48" alt=""><span></span>
+    </div>
+    <div class="experience-offers-intro">
+      <div class="experience-offers-heading">
+        <p class="discovery-eyebrow">Offers</p>
+        <h2 class="discovery-heading" id="experience-offers-title">
+          <span>Three<br class="experience-mobile-text"> Reasons</span>
+          <em>to Stay</em>
+        </h2>
+      </div>
+      <div class="experience-offers-copy discovery-copy">
+        <p>Our signature offers pair an overnight stay at Mormoraia with something worth making time for. Each brings everything together in one booking.</p>
+        <p>Choose <em>From Cellar to Table</em> if you plan your travels around food and wine, <em>Time for Two</em> for a date worth celebrating, or <em>The Spa Retreat</em> for the pleasure of slowing down.</p>
+      </div>
+    </div>
+    <div class="curtain-stack experience-offer-packages">
+      <div class="curtain-stage">
+        <article class="offer-card" aria-labelledby="experience-package-taste">
+          <picture class="offer-card-photo" aria-hidden="true">
+            <img src="assets/experiences/package-taste.webp" width="1440" height="2160" alt="" loading="lazy" decoding="async">
+          </picture>
+          <div class="experience-package-copy">
+            <h3 id="experience-package-taste"><span>Taste</span> <em>of Tuscany</em></h3>
+            <img class="experience-package-rule" src="assets/9ee91.svg" width="96" height="1" alt="">
+            <p>A journey<br>through the flavors<br>of Mormoraia</p>
+          </div>
+          <a class="experience-package-cta ds-button" data-name="Button primary light" href="offer-taste-of-tuscany.html" aria-label="Explore this package, Taste of Tuscany">Explore this package</a>
+        </article>
+        <article class="offer-card" aria-labelledby="experience-package-time">
+          <picture class="offer-card-photo" aria-hidden="true">
+            <img src="assets/experiences/package-time.webp" width="1728" height="1152" alt="" loading="lazy" decoding="async">
+          </picture>
+          <div class="experience-package-copy">
+            <h3 id="experience-package-time"><span>Time</span> <em>for Two</em></h3>
+            <img class="experience-package-rule" src="assets/9ee91.svg" width="96" height="1" alt="">
+            <p>Dedicated<br>to couples</p>
+          </div>
+          <a class="experience-package-cta ds-button" data-name="Button primary light" href="offer-just-the-two-of-you.html" aria-label="Explore this package, Time for Two">Explore this package</a>
+        </article>
+        <article class="offer-card" aria-labelledby="experience-package-spa">
+          <picture class="offer-card-photo" aria-hidden="true">
+            <img src="assets/experiences/package-spa.webp" width="1728" height="1152" alt="" loading="lazy" decoding="async">
+          </picture>
+          <div class="experience-package-copy">
+            <h3 id="experience-package-spa"><span>Spa</span> <em>Retreat</em></h3>
+            <img class="experience-package-rule" src="assets/9ee91.svg" width="96" height="1" alt="">
+            <p>Wellness<br>getaway</p>
+          </div>
+          <a class="experience-package-cta ds-button" data-name="Button primary light" href="offer-the-spa-retreat.html" aria-label="Explore this package, Spa Retreat">Explore this package</a>
+        </article>
+      </div>
     </div>
   </section>
   <footer id="n1433" class="site-footer">

@@ -191,13 +191,12 @@
 .stay-hub-intro h1 {max-width:957px}
 :is(.stay-hub-intro h1,.stay-hub-film h2,.stay-hub-closing h2) em {font-weight:400}
 
-.stay-hub-films {--stay-hub-film-height:100svh}
 .stay-hub-film {
   position:relative;
   isolation:isolate;
   display:grid;
   place-items:center;
-  min-height:var(--stay-hub-film-height);
+  min-height:100svh;
   overflow:clip;
   padding:24px;
   background:#a4b1bd;
@@ -398,16 +397,17 @@
 }
 
 @media (prefers-reduced-motion:no-preference) {
-  .stay-hub-films[data-curtain] {min-height:calc(2 * var(--stay-hub-film-height))}
-  .stay-hub-films[data-curtain] .stay-hub-stage {
+  .curtain-stack[data-scroll-curtain] {isolation:isolate}
+  .curtain-stack[data-scroll-curtain]::after {content:"";display:block;height:var(--curtain-runway,0px)}
+  .curtain-stack[data-scroll-curtain] .curtain-stage {
     position:sticky;
-    top:0;
+    top:var(--curtain-top,0px);
     display:grid;
   }
-  .stay-hub-films[data-curtain] .stay-hub-film {grid-area:1 / 1}
-  .stay-hub-films[data-curtain] .stay-hub-residence {
-    z-index:1;
-    clip-path:inset(0 0 var(--stay-curtain,0%) 0);
+  .curtain-stack[data-scroll-curtain] .curtain-stage > * {grid-area:1 / 1}
+  .curtain-stack[data-scroll-curtain] .curtain-stage > :not(:last-child) {
+    z-index:var(--curtain-layer);
+    clip-path:inset(0 0 var(--curtain-progress,0%) 0);
   }
   .stay-hub-card-motion {
     --stay-card-ease:cubic-bezier(.25,.65,.25,1);
