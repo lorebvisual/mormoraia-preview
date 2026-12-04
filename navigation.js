@@ -1,13 +1,10 @@
 (() => {
   const shell = document.querySelector('.navigation');
   const mast = shell.querySelector('.masthead');
-  const drawerScrim = document.createElement('div');
-  drawerScrim.className = 'estate-menu-scrim';
-  drawerScrim.setAttribute('aria-hidden', 'true');
   const dropdownScrim = document.createElement('div');
   dropdownScrim.className = 'mast-dropdown-scrim';
   dropdownScrim.setAttribute('aria-hidden', 'true');
-  mast.before(drawerScrim, dropdownScrim);
+  mast.before(dropdownScrim);
   const toggle = shell.querySelector('.burger');
   const menu = document.getElementById('estate-menu');
   const page = document.getElementById('n1780');
@@ -18,14 +15,17 @@
   const compact = matchMedia('(max-width:720px)');
   const desktopTopZone = 200;
   const menuContent = menu.querySelector('.menu-content');
+  const menuItems = menuContent.querySelector('.menu-items');
+  const menuFooter = menuContent.querySelector('.menu-footer');
   const menuGroups = new Map([...menuContent.querySelectorAll('[data-menu-group]')].map(row => {
     const key = row.dataset.menuGroup;
     const panel = document.getElementById('full-' + key);
-    return [key, {title:row.querySelector('.menu-title'), panel, back:panel.querySelector('.menu-back')}];
+    return [key, {key, row, title:row.querySelector('.menu-title'), panel, choices:panel.querySelector('.menu-choices')}];
   }));
   const sections = new Map();
   let currentGroup = null;
   let currentSection = null;
+  let hoveredTitle = null;
 
   function setExpanded(control, panel, expanded) {
     control.setAttribute('aria-expanded', String(expanded));
@@ -37,41 +37,24 @@
     if (group === currentGroup) return;
     if (currentGroup) setExpanded(currentGroup.title, currentGroup.panel, false);
     currentGroup = group;
-    menu.classList.toggle('has-submenu', Boolean(group));
-    menuContent.inert = Boolean(group) && !desktop.matches;
-    if (group) {
-      setExpanded(group.title, group.panel, true);
-      group.panel.scrollTop = 0;
-      if (!desktop.matches) group.back.focus({preventScroll:true});
-    }
+    if (group) setExpanded(group.title, group.panel, true);
+    syncMenuPhoto();
   }
   function returnToMenu() {
     const title = currentGroup?.title;
     showGroup(null);
-    title?.focus({preventScroll:true});
+    title?.focus();
   }
-  for (const group of menuGroups.values()) {
-    const choices = group.panel.querySelector('.menu-choices');
-    group.title.setAttribute('aria-expanded', 'false');
-    group.title.setAttribute('aria-controls', group.panel.id);
-    group.back.addEventListener('click', returnToMenu);
-    for (const link of choices.querySelectorAll('a')) {
-      if (link.origin === location.origin && link.pathname === location.pathname && link.hash === location.hash) {
-        link.setAttribute('aria-current', link.hash ? 'location' : 'page');
-      }
+  function syncMenuPhoto() {
+    const preview = hoveredTitle?.dataset.menuPhoto ?? currentGroup?.key;
+    if (desktop.matches && preview) menu.dataset.menuPhoto = preview;
+    else delete menu.dataset.menuPhoto;
+  }
+
+  function markCurrentLink(link) {
+    if (link.origin === location.origin && link.pathname === location.pathname && link.hash === location.hash) {
+      link.setAttribute('aria-current', link.hash ? 'location' : 'page');
     }
-    group.title.addEventListener('click', event => {
-      if (!open || currentGroup === group || event.defaultPrevented ||
-          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      showGroup(group);
-    });
-    group.title.addEventListener('keydown', event => {
-      if (event.key !== 'ArrowDown') return;
-      event.preventDefault();
-      showGroup(group);
-      choices.querySelector('a').focus({preventScroll:true});
-    });
   }
 
   function showDropdown(section) {
@@ -87,9 +70,10 @@
     title.className = 'mast-dropdown-title';
     title.href = link.href;
     title.textContent = link.textContent;
-    const list = menuGroups.get(key).panel.querySelector('.menu-choices').cloneNode(true);
+    const list = menuGroups.get(key).choices.cloneNode(true);
     list.className = 'mast-dropdown-links';
     list.querySelectorAll('[data-drawer-only]').forEach(item => item.remove());
+    list.querySelectorAll('a').forEach(markCurrentLink);
     const panel = document.createElement('div');
     panel.className = 'mast-dropdown-panel';
     panel.id = link.getAttribute('aria-controls');
@@ -117,6 +101,109 @@
     shell.style.setProperty('--drawer-header-height', height + 'px');
   }).observe(mast, {box: 'border-box'});
 
+  // The quick navigation uses the original lists. The full-screen menu lays out
+  // the same destinations inline, with the additional choices from its design.
+  const stay = menuGroups.get('stay');
+  const experiences = menuGroups.get('experiences');
+  const restaurant = menuGroups.get('restaurant');
+  const winery = menuGroups.get('winery');
+  const packages = menuGroups.get('offers');
+
+  function menuChoice(label, href) {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.textContent = label;
+    link.href = href;
+    item.append(link);
+    return item;
+  }
+  const experienceLinks = new Map([...experiences.choices.children].map(item => [item.firstElementChild.getAttribute('href'), item]));
+  const wineTasting = experienceLinks.get('experience-wine-tasting.html');
+  const dinner = experienceLinks.get('experience-romantic-dinner.html');
+  const sunset = experienceLinks.get('experience-sunset-aperitif.html');
+  dinner.firstElementChild.textContent = 'Dinner for Two';
+  sunset.firstElementChild.textContent = 'Sunset Aperitivo';
+  experiences.choices.replaceChildren(
+    menuChoice('View all', experiences.title.href), wineTasting,
+    experienceLinks.get('experience-cooking-class.html'),
+    experienceLinks.get('experience-truffle-hunting.html'),
+    experienceLinks.get('experience-elopement-wedding.html'),
+    dinner, sunset, menuChoice('Stay Packages', packages.title.href)
+  );
+  const [bookTable, restaurantMenu] = restaurant.choices.querySelectorAll('a');
+  bookTable.textContent = 'Book a table';
+  restaurantMenu.textContent = 'Chef’s Creations';
+  const shop = winery.choices.firstElementChild;
+  winery.choices.replaceChildren(menuChoice('Winery', winery.title.href), wineTasting.cloneNode(true), shop);
+  packages.title.textContent = 'Packages';
+
+  for (const group of [stay, experiences, restaurant, winery]) {
+    const {row, panel, choices} = group;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = group.title.className;
+    button.textContent = group.title.textContent;
+    button.id = panel.getAttribute('aria-labelledby');
+    button.setAttribute('aria-controls', panel.id);
+    group.title.replaceWith(button);
+    group.title = button;
+    button.dataset.menuPhoto = group.key;
+    panel.firstElementChild.replaceChildren(choices);
+    row.append(panel);
+    setExpanded(button, panel, false);
+    choices.querySelectorAll('a').forEach(markCurrentLink);
+    button.addEventListener('click', () => showGroup(currentGroup === group ? null : group));
+    button.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowDown') return;
+      event.preventDefault();
+      showGroup(group);
+      choices.querySelector('a').focus();
+    });
+  }
+  packages.title.dataset.menuPhoto = 'winery';
+  menuItems.querySelector(':scope > .menu-title').dataset.menuPhoto = 'winery';
+  for (const title of menuItems.querySelectorAll('.menu-title')) {
+    title.addEventListener('pointerenter', event => {
+      if (!desktop.matches || event.pointerType !== 'mouse') return;
+      hoveredTitle = title;
+      syncMenuPhoto();
+    });
+    title.addEventListener('pointerleave', () => {
+      if (hoveredTitle !== title) return;
+      hoveredTitle = null;
+      syncMenuPhoto();
+    });
+  }
+
+  const auxiliary = document.createElement('nav');
+  auxiliary.className = 'menu-utility';
+  auxiliary.setAttribute('aria-label', 'Gallery and contact');
+  const gallery = stay.choices.querySelector('a[href$="/gallery/"]').cloneNode(true);
+  gallery.textContent = 'Photogallery';
+  const policies = menuFooter.querySelector('.menu-bottom');
+  auxiliary.append(gallery, policies.querySelector('a'));
+  const [faq, cookie, privacy] = policies.children;
+  const credits = document.createElement('span');
+  credits.textContent = 'Credits';
+  credits.setAttribute('aria-disabled', 'true');
+  policies.replaceChildren(faq, privacy, cookie, credits);
+  menuFooter.prepend(auxiliary);
+  menuFooter.append(menuContent.querySelector('.menu-tagline'));
+  menuContent.replaceChildren(menuItems);
+
+  const menuBody = document.createElement('div');
+  menuBody.className = 'menu-body';
+  menuBody.append(menuContent, menuFooter);
+  const photos = document.createElement('div');
+  photos.className = 'menu-photos';
+  photos.setAttribute('aria-hidden', 'true');
+  for (const key of ['stay','experiences','restaurant','winery']) {
+    const photo = document.createElement('div');
+    photo.dataset.menuPhoto = key;
+    photos.append(photo);
+  }
+  menu.replaceChildren(photos, menuBody);
+
   mast.addEventListener('pointerleave', event => {
     if (event.pointerType !== 'mouse') return;
     if (currentSection?.panel.contains(document.activeElement)) return;
@@ -131,14 +218,10 @@
   });
   desktop.addEventListener('change', () => {
     showDropdown(null);
-    if (!currentGroup) return;
+    hoveredTitle = null;
+    syncMenuPhoto();
     const focused = document.activeElement;
-    menuContent.inert = !desktop.matches;
-    if (menuContent.inert && menuContent.contains(focused)) {
-      currentGroup.back.focus({preventScroll:true});
-    } else if (desktop.matches && focused === currentGroup.back) {
-      currentGroup.title.focus({preventScroll:true});
-    }
+    if (open && menuBody.contains(focused)) focused.scrollIntoView({block:'nearest'});
   });
 
   const gentleHeader = matchMedia('(max-width:1024px) and (prefers-reduced-motion:no-preference)');
@@ -199,7 +282,11 @@
     if (next === open) return;
     open = next;
     if (open) showDropdown(null);
-    else showGroup(null);
+    else {
+      hoveredTitle = null;
+      showGroup(null);
+      syncMenuPhoto();
+    }
     headerMotion?.cancel();
     if (!open && returnFocus) toggle.focus({preventScroll:true});
     shell.classList.toggle('is-open', open);
@@ -210,11 +297,12 @@
     menu.setAttribute('aria-hidden', String(!open));
     quick.inert = open;
     page.inert = open;
-    if (open) menuContent.scrollTop = 0;
-    else syncHeader();
+    if (open) {
+      mast.inert = false;
+      menuBody.scrollTop = menuContent.scrollTop = 0;
+    } else syncHeader();
   }
   toggle.addEventListener('click', () => showMenu(!open));
-  drawerScrim.addEventListener('click', () => showMenu(false));
   shell.querySelector('#back-to-top').addEventListener('click', () => showMenu(false, false), {capture:true});
   shell.addEventListener('click', event => {
     if (event.defaultPrevented) return;
