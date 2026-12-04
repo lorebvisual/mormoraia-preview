@@ -31,7 +31,7 @@ body {background-color: #fff}
 .nav-left,.nav-right,.quick-links,.utility{display:flex;align-items:center}
 .nav-left,.nav-right,.quick-links{gap:clamp(14px,1.85vw,32px)}
 .nav-right{justify-content:flex-end}
-.mast-row,.language button{font:400 16px/1.4 "Satoshi UI",sans-serif;letter-spacing:.08em}
+.mast-row{font:400 16px/1.4 "Satoshi UI",sans-serif;letter-spacing:.08em}
 .mast-logo img{display:block;width:auto;height:auto;max-height:18px}
 .scrolled .mast-logo img,.scrolled .utility img{filter:brightness(0)}
 .utility{gap:clamp(4px,.46vw,8px);font-weight:300}
@@ -46,10 +46,38 @@ body {background-color: #fff}
 .burger span+span{transform:translateY(4px)}
 .is-open .burger span{transform:rotate(45deg)}
 .is-open .burger span+span{transform:rotate(-45deg)}
-.language{display:flex;position:relative;gap:16px;isolation:isolate}
-.language button{width:22px;min-height:32px;font-weight:300;letter-spacing:.08em}
-.language::after{content:"";position:absolute;pointer-events:none;left:-5px;top:50%;width:32px;height:26px;border:.5px solid currentColor;transform:translate(0,-50%);transition:transform .85s var(--silk)}
-.language.italian::after{transform:translate(38px,-50%)}
+.language {
+  display: flex;
+  position: relative;
+  align-items: center;
+  gap: 16px;
+  isolation: isolate;
+}
+.language button {
+  position: relative;
+  flex: none;
+  width: 22px;
+  min-height: 24px;
+  font: 300 14px/normal "Satoshi UI",sans-serif;
+  font-synthesis: none;
+  letter-spacing: .08em;
+  text-align: center;
+}
+.language button:first-child {width: 19px}
+.language::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  left: -5px;
+  top: 50%;
+  width: 30px;
+  height: 23px;
+  box-sizing: border-box;
+  border: .5px solid currentColor;
+  transform: translate(0,-50%);
+  transition: transform .85s var(--silk);
+}
+.language.italian::after {transform: translate(36px,-50%)}
 .mast-rule{height:1px;margin-top:clamp(12px,1.39vw,24px);background:rgba(255,255,255,.8);transform:scaleX(0)}
 .masthead.scrolled .mast-rule{display:none}
 .mast-row>*{opacity:0}
@@ -187,9 +215,9 @@ body {background-color: #fff}
 
 /* Figma specifies the variable family for controls, including its Regular instance. */
 @font-face{font-family:"Satoshi UI";src:url(assets/Satoshi-Variable.ttf) format("truetype");font-weight:300 900;font-display:swap}
-.mast-row,.language button,.ds-button>span:first-child,.ds-text-link>span:first-child{font-family:"Satoshi UI",sans-serif;font-synthesis:none}
+.mast-row,.ds-button>span:first-child,.ds-text-link>span:first-child{font-family:"Satoshi UI",sans-serif;font-synthesis:none}
 .ds-button>span:first-child{font-weight:400}
-.utility,.language button{font-weight:300}
+.utility{font-weight:300}
 
 .ds-button>span:first-child,.ds-text-link>span:first-child{font-size:16px;letter-spacing:.08em}
 .ds-button{padding:12px 32px}

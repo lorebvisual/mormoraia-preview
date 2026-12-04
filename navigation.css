@@ -61,11 +61,6 @@
   background: transparent url(assets/menu-close-stroke.svg) center no-repeat;
   opacity: 1;
 }
-.is-open .masthead .language button {
-  min-height: 24px;
-  font-size: var(--menu-small-size);
-  line-height: normal;
-}
 .is-open .masthead :is(.quick-links,.utility,.sticky-booking,.mast-rule),
 .is-open #back-to-top {display: none}
 
@@ -270,7 +265,6 @@
     --menu-title-size: clamp(20px,calc(24px + (100dvh - 640px) * .06),24px);
   }
   .is-open .masthead .mast-logo img {content: url(assets/menu-wordmark-mobile.svg); width: 120px; height: 12px}
-  .is-open .masthead .language button {font-size: 12px}
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -372,7 +366,29 @@
   }
   .navigation:has(.masthead.dropdown-open) #back-to-top {z-index:49}
   .quick-links {font-size:14px;font-weight:300;letter-spacing:.16em}
-  .quick-links a {font:inherit;letter-spacing:inherit;white-space:nowrap}
+  .quick-links a {
+    position: relative;
+    font: inherit;
+    letter-spacing: inherit;
+    white-space: nowrap;
+  }
+  .quick-links a::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -3px;
+    height: 1px;
+    background: currentColor;
+    pointer-events: none;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  .quick-links a:focus-visible::after {transform: scaleX(1)}
+  @media (hover: hover) {
+    .quick-links a:hover::after {transform: scaleX(1)}
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .quick-links a::after {transition: transform .42s var(--silk)}
+  }
   .mast-dropdown {
     position:absolute;
     inset:100% 0 auto;

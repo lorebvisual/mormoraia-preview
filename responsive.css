@@ -59,7 +59,6 @@
   .mast-row :is(.nav-left,.quick-links,.nav-right) {gap:var(--desktop-nav-gap)}
   .quick-links {text-transform:uppercase}
   .masthead .burger {height:24px}
-  .masthead .language button {min-height:24px;line-height:normal}
   .masthead .mast-logo img {content:url(assets/381e6.svg);width:180px;height:18px}
   .navigation:not(.is-open) .masthead:is(.scrolled,.masthead-light) .mast-logo img {content:url(assets/020b1.svg)}
   .utility img {display:block;width:24px;height:24px}
@@ -277,10 +276,6 @@
   .masthead .mast-logo img {content:url(assets/236ce.svg);max-height:12px}
   .masthead.scrolled .mast-logo img {filter:brightness(0)}
   .mast-rule {margin-top:24px}
-  .masthead .language {gap:16px}
-  .masthead .language button {position:relative;width:17px;min-height:24px;font-size:12px;line-height:16px}
-  .masthead .language::after {left:-4px;width:25px;height:20px;box-sizing:border-box}
-  .masthead .language.italian::after {transform:translate(33px,-50%)}
   .masthead .language button::before,.masthead .burger::before {content:"";position:absolute;inset:-10px -4px}
   #n993 {font-size:48px}
   #n1010 {font-size:16px;line-height:1.6}
